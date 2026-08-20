@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ba-llb-honours",
+    "category": "5-Year Integrated Degree",
+    "title": "B.A., LL.B. (Hons.)",
+    "description": "A comprehensive five-year integrated undergraduate law programme combining humanities, political science, and sociology with core legal study, moot court practice, and clinical internships.",
+    "duration": "5 years (10 semesters)",
+    "eligibility": "Pass in Higher Secondary (10+2) or equivalent with a minimum of 45% aggregate (40% for SC/ST). Admission based on university merit standards.",
+    "slug": "/courses/ba-llb-honours",
+    "subjects": [
+      "Political Science & Legal History",
+      "Constitutional Law of India",
+      "Indian Penal Code & Criminal Procedure",
+      "Law of Contracts & Torts",
+      "Clinical Legal Training & Moot Court"
+    ],
+    "careerOptions": [
+      "Litigation Advocate",
+      "Judicial Services Officer",
+      "Corporate Legal Advisor",
+      "Public Prosecutor"
+    ]
+  },
+  {
+    "id": "llb-three-year",
+    "category": "3-Year Degree",
+    "title": "LL.B. (Three Year Degree)",
+    "description": "The professional three-year LL.B. degree for university graduates seeking entry into statutory legal practice, litigation, and judicial examinations.",
+    "duration": "3 years (6 semesters)",
+    "eligibility": "Bachelor's Degree in any discipline (B.A., B.Sc., B.Com., etc.) from a recognized university with minimum 45% marks (40% for SC/ST).",
+    "slug": "/courses/llb-three-year",
+    "subjects": [
+      "Jurisprudence & Legal Theory",
+      "Civil Procedure Code & Limitation Act",
+      "Law of Evidence",
+      "Property Law & Transfer of Property",
+      "Alternative Dispute Resolution (ADR)"
+    ],
+    "careerOptions": [
+      "High Court & District Court Advocate",
+      "Legal Advisor for PSU / Government",
+      "Magistrate / Civil Judge",
+      "Legal Officer"
+    ]
+  }
+]

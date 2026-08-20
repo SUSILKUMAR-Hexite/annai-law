@@ -1,0 +1,60 @@
+{
+  "hero": {
+    "tagline": "Building the Next Generation of Legal Professionals",
+    "title": "Build your future in law",
+    "subhead": "Begin your journey towards a rewarding legal career with Annai College of Law.",
+    "exploreCoursesCta": "Explore Courses",
+    "applyNowCta": "Apply Now",
+    "highlights": [
+      "Academic Excellence",
+      "Modern Campus",
+      "Legal Education",
+      "Student Development",
+      "Affiliation: [Affiliation to be confirmed]",
+      "Recognition: [Recognition to be confirmed]"
+    ]
+  },
+  "about": {
+    "sectionTag": "About the college",
+    "headline": "Shape your future in legal education",
+    "paragraph1": "Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.",
+    "paragraph2": "Teaching combines classroom instruction with moot court practice, drafting exercises, internships and legal aid work, so students graduate able to read a statute, argue a position and serve a client responsibly.",
+    "ctaText": "Discover Annai College of Law"
+  },
+  "whyChoose": {
+    "sectionTag": "Why choose Annai",
+    "headline": "An institution built around legal practice",
+    "cards": [
+      {
+        "title": "Academic Excellence",
+        "description": "A structured curriculum covering substantive law, procedure, and professional ethics."
+      },
+      {
+        "title": "Experienced Faculty",
+        "description": "Teaching and clinical supervision by the college's faculty of law."
+      },
+      {
+        "title": "Moot Court Training",
+        "description": "Memorial drafting and oral advocacy practice before faculty benches."
+      },
+      {
+        "title": "Legal Research",
+        "description": "Library-based research method, citation practice and seminar papers."
+      },
+      {
+        "title": "Student Development",
+        "description": "Legal aid camps, clubs, committees and seminars beyond the classroom."
+      },
+      {
+        "title": "Campus Experience",
+        "description": "Law library, moot court hall, lecture classrooms and student amenities."
+      }
+    ]
+  },
+  "contactInfo": {
+    "phone": "+91 90000 00888",
+    "email": "admissions@annaicollegeoflaw.eg",
+    "address": "Annai College of Law, [Street address to be added], Kumbakonam, Thanjavur District, Tamil Nadu, India",
+    "hours": "Monday to Saturday, 9:30 AM – 5:00 PM IST"
+  }
+}

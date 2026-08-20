@@ -1,0 +1,443 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Search,
+  Handshake,
+} from "lucide-react";
+
+interface HeaderProps {
+  onOpenApplyModal?: () => void;
+  onOpenSearchModal?: () => void;
+}
+
+export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+
+  const closeAll = () => {
+    setMobileMenuOpen(false);
+    setActiveDropdown(null);
+  };
+
+  return (
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-[#E5E0D8] shadow-xs">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          
+          {/* LEFT: Institution Brand Logo */}
+          <Link href="/" onClick={closeAll} className="flex items-center gap-3 shrink-0 py-1 group">
+            <img
+              src="/images/logo.png"
+              alt="Annai College of Law Logo"
+              className="h-12 sm:h-14 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+            />
+          </Link>
+
+          {/* MIDDLE: Horizontal Nav Links (Desktop) */}
+          <nav className="hidden xl:flex items-center gap-1 text-xs font-semibold text-[#0B132B]">
+            <Link
+              href="/"
+              className="px-3 py-2 rounded-md hover:text-[#C5A059] transition"
+            >
+              Home
+            </Link>
+
+            {/* 1. About Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown("about")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+                About <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </button>
+              {activeDropdown === "about" && (
+                <div className="absolute top-full left-0 w-60 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    href="/about/college-profile"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    College Profile
+                  </Link>
+                  <Link
+                    href="/about/vision-mission"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Vision & Mission
+                  </Link>
+                  <Link
+                    href="/about/management"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Management
+                  </Link>
+                  <Link
+                    href="/about/principal-message"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Principal's Message
+                  </Link>
+                  <Link
+                    href="/about/recognition-affiliation"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Recognition & Affiliation
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* 2. Academics Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown("academics")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+                Academics <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </button>
+              {activeDropdown === "academics" && (
+                <div className="absolute top-full left-0 w-52 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    href="/courses"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Courses
+                  </Link>
+                  <Link
+                    href="/academics/research"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Research
+                  </Link>
+                  <Link
+                    href="/academics/academic-calendar"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Academic Calendar
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* 3. Admissions Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown("admissions")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+                Admissions <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </button>
+              {activeDropdown === "admissions" && (
+                <div className="absolute top-full left-0 w-56 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    href="/admissions/eligibility"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Eligibility
+                  </Link>
+                  <Link
+                    href="/admissions/process"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Admission Process
+                  </Link>
+                  <Link
+                    href="/admissions/fees"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Fees
+                  </Link>
+                  <Link
+                    href="/admissions/documents"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Documents
+                  </Link>
+                  <Link
+                    href="/admissions/scholarships"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Scholarships
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* 4. Campus Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown("campus")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+                Campus <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </button>
+              {activeDropdown === "campus" && (
+                <div className="absolute top-full left-0 w-48 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    href="/campus/library"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Library
+                  </Link>
+                  <Link
+                    href="/campus/moot-court"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Moot Court
+                  </Link>
+                  <Link
+                    href="/campus/classrooms"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Classrooms
+                  </Link>
+                  <Link
+                    href="/campus/hostel"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Hostel
+                  </Link>
+                  <Link
+                    href="/campus/sports"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Sports
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* 5. Student Life Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown("studentLife")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+                Student Life <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </button>
+              {activeDropdown === "studentLife" && (
+                <div className="absolute top-full left-0 w-52 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    href="/student-life/clubs"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Clubs & Committees
+                  </Link>
+                  <Link
+                    href="/student-life/seminars"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Seminars
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* 6. News & Events Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown("news")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+                News & Events <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </button>
+              {activeDropdown === "news" && (
+                <div className="absolute top-full left-0 w-44 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    href="/news"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    News
+                  </Link>
+                  <Link
+                    href="/events"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Events
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Blog Direct Link */}
+            <Link
+              href="/blog"
+              className="px-3 py-2 rounded-md hover:text-[#C5A059] transition"
+            >
+              Blog
+            </Link>
+
+            {/* Contact Direct Link */}
+            <Link
+              href="/contact"
+              className="px-3 py-2 rounded-md hover:text-[#C5A059] transition"
+            >
+              Contact
+            </Link>
+          </nav>
+
+          {/* RIGHT: Action Buttons */}
+          <div className="hidden sm:flex items-center gap-2.5">
+            {/* Legal Aid Cell Button */}
+            <Link
+              href="/legal-aid"
+              className="bg-[#C5A059] hover:bg-[#b38f4d] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded flex items-center gap-1.5 shadow-xs transition"
+            >
+              <Handshake className="w-3.5 h-3.5" /> LEGAL AID CELL
+            </Link>
+
+            {/* Enquire Now Button */}
+            <button
+              onClick={onOpenApplyModal}
+              className="bg-white hover:bg-[#FAF8F5] text-[#0B132B] border border-[#E5E0D8] text-[11px] font-bold px-4 py-2.5 rounded transition"
+            >
+              Enquire Now
+            </button>
+
+            {/* Apply Now Button */}
+            <button
+              onClick={onOpenApplyModal}
+              className="bg-[#C5A059] hover:bg-[#b38f4d] text-white text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded shadow-xs transition"
+            >
+              APPLY NOW
+            </button>
+          </div>
+
+          {/* Mobile Menu Toggle Button */}
+          <div className="flex xl:hidden items-center gap-2">
+            <button
+              onClick={onOpenSearchModal}
+              className="p-2 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8] text-[#0B132B]"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-lg bg-[#0B132B] text-white"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-[#C5A059]" />}
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      {/* MOBILE DRAWER */}
+      {mobileMenuOpen && (
+        <div className="xl:hidden bg-white border-b-4 border-[#C5A059] px-6 py-6 space-y-6 font-sans text-xs max-h-[80vh] overflow-y-auto">
+          {/* About Section */}
+          <div className="space-y-1.5 border-b pb-3">
+            <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">About</p>
+            <div className="flex flex-col space-y-1 pl-2">
+              <Link href="/about/college-profile" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">College Profile</Link>
+              <Link href="/about/vision-mission" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Vision & Mission</Link>
+              <Link href="/about/management" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Management</Link>
+              <Link href="/about/principal-message" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Principal's Message</Link>
+              <Link href="/about/recognition-affiliation" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Recognition & Affiliation</Link>
+            </div>
+          </div>
+
+          {/* Academics Section */}
+          <div className="space-y-1.5 border-b pb-3">
+            <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Academics</p>
+            <div className="flex flex-col space-y-1 pl-2">
+              <Link href="/courses" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Courses</Link>
+              <Link href="/academics/research" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Research</Link>
+              <Link href="/academics/academic-calendar" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Academic Calendar</Link>
+            </div>
+          </div>
+
+          {/* Admissions Section */}
+          <div className="space-y-1.5 border-b pb-3">
+            <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Admissions</p>
+            <div className="flex flex-col space-y-1 pl-2">
+              <Link href="/admissions/eligibility" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Eligibility</Link>
+              <Link href="/admissions/process" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Admission Process</Link>
+              <Link href="/admissions/fees" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Fees</Link>
+              <Link href="/admissions/documents" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Documents</Link>
+              <Link href="/admissions/scholarships" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Scholarships</Link>
+            </div>
+          </div>
+
+          {/* Campus Section */}
+          <div className="space-y-1.5 border-b pb-3">
+            <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Campus</p>
+            <div className="flex flex-col space-y-1 pl-2">
+              <Link href="/campus/library" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Library</Link>
+              <Link href="/campus/moot-court" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Moot Court</Link>
+              <Link href="/campus/classrooms" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Classrooms</Link>
+              <Link href="/campus/hostel" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Hostel</Link>
+              <Link href="/campus/sports" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Sports</Link>
+            </div>
+          </div>
+
+          {/* Student Life Section */}
+          <div className="space-y-1.5 border-b pb-3">
+            <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Student Life</p>
+            <div className="flex flex-col space-y-1 pl-2">
+              <Link href="/student-life/clubs" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Clubs & Committees</Link>
+              <Link href="/student-life/seminars" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Seminars</Link>
+            </div>
+          </div>
+
+          {/* News & Events Section */}
+          <div className="space-y-1.5 border-b pb-3">
+            <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">News & Events</p>
+            <div className="flex flex-col space-y-1 pl-2">
+              <Link href="/news" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">News</Link>
+              <Link href="/events" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Events</Link>
+            </div>
+          </div>
+
+          <div className="pt-2 flex flex-col gap-2">
+            <Link
+              href="/legal-aid"
+              onClick={closeAll}
+              className="bg-[#C5A059] text-white text-center py-2.5 rounded font-bold uppercase tracking-wider"
+            >
+              🤝 LEGAL AID CELL
+            </Link>
+            <button
+              onClick={() => { closeAll(); onOpenApplyModal?.(); }}
+              className="bg-[#0B132B] text-white py-2.5 rounded font-bold uppercase tracking-wider"
+            >
+              APPLY NOW
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

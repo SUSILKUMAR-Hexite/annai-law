@@ -1,0 +1,23 @@
+[
+  {
+    "id": "news-1",
+    "type": "announcement",
+    "title": "Admissions open for the current academic year",
+    "description": "Applications are being accepted for the law programmes offered by Annai College of Law. Dates and intake follow the official admission notification.",
+    "date": "5 Jan 2026"
+  },
+  {
+    "id": "news-2",
+    "type": "news",
+    "title": "Intra-college moot court competition announced",
+    "description": "The moot court committee has announced an intra-college mooting competition for students across all semesters.",
+    "date": "5 Jan 2026"
+  },
+  {
+    "id": "news-3",
+    "type": "news",
+    "title": "Legal aid awareness camp planned in nearby villages",
+    "description": "The legal aid cell is planning an awareness camp covering fundamental rights, consumer protection and access to free legal services.",
+    "date": "5 Jan 2026"
+  }
+]

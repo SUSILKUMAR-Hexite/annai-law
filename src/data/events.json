@@ -1,0 +1,29 @@
+[
+  {
+    "id": "event-1",
+    "day": "15",
+    "month": "Jun",
+    "category": "Admissions",
+    "title": "Admission counselling session",
+    "description": "An on-campus counselling session for prospective students and parents covering programmes, eligibility and the admission process.",
+    "location": "Annai College of Law campus, Tamil Nadu"
+  },
+  {
+    "id": "event-2",
+    "day": "20",
+    "month": "Jul",
+    "category": "Seminar",
+    "title": "Seminar on constitutional developments",
+    "description": "A faculty and student seminar discussing recent constitutional developments and their significance for legal practice.",
+    "location": "Seminar hall, Annai College of Law"
+  },
+  {
+    "id": "event-3",
+    "day": "10",
+    "month": "Aug",
+    "category": "Workshop",
+    "title": "Workshop on drafting and pleading",
+    "description": "A practical workshop on drafting plaints, written statements, notices and agreements for senior-semester students.",
+    "location": "Moot court hall, Annai College of Law"
+  }
+]

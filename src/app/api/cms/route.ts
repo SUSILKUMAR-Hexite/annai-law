@@ -2,41 +2,52 @@ import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 
+// Static imports so Next.js bundles JSON content into Vercel serverless functions
+import siteData from "@/data/site.json";
+import aboutData from "@/data/about.json";
+import academicsData from "@/data/academics.json";
+import admissionsData from "@/data/admissions.json";
+import campusData from "@/data/campus.json";
+import studentLifeData from "@/data/student_life.json";
+import programmesData from "@/data/programmes.json";
+import blogsData from "@/data/blogs.json";
+import newsData from "@/data/news.json";
+import eventsData from "@/data/events.json";
+import galleryData from "@/data/gallery.json";
+import faqsData from "@/data/faqs.json";
+
 export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
 
 const SECRET_KEY = "ANNAI_ADMIN_2026";
 const SECRET_PIN = "9000";
 
-const ALLOWED_SECTIONS = [
-  "site",
-  "about",
-  "academics",
-  "admissions",
-  "campus",
-  "student_life",
-  "programmes",
-  "blogs",
-  "news",
-  "events",
-  "gallery",
-  "faqs",
-];
+const DEFAULT_DATA: Record<string, any> = {
+  site: siteData,
+  about: aboutData,
+  academics: academicsData,
+  admissions: admissionsData,
+  campus: campusData,
+  student_life: studentLifeData,
+  programmes: programmesData,
+  blogs: blogsData,
+  news: newsData,
+  events: eventsData,
+  gallery: galleryData,
+  faqs: faqsData,
+};
 
-const DATA_DIR = path.join(process.cwd(), "src", "data");
+const ALLOWED_SECTIONS = Object.keys(DEFAULT_DATA);
 const TMP_DIR = path.join("/tmp", "annai_data");
 
 async function readSectionFile(section: string): Promise<any> {
   // 1. Try reading from /tmp if updated in runtime instance
-  const tmpPath = path.join(TMP_DIR, `${section}.json`);
   try {
+    const tmpPath = path.join(TMP_DIR, `${section}.json`);
     const tmpContent = await fs.readFile(tmpPath, "utf-8");
     return JSON.parse(tmpContent);
   } catch {
-    // 2. Fall back to reading from src/data
-    const filePath = path.join(DATA_DIR, `${section}.json`);
-    const content = await fs.readFile(filePath, "utf-8");
-    return JSON.parse(content);
+    // 2. Fall back to bundled static JSON data
+    return DEFAULT_DATA[section] || null;
   }
 }
 
@@ -164,20 +175,23 @@ export async function POST(request: Request) {
     let savedLocally = false;
     let githubCommitted = false;
 
-    // 1. Attempt local file system write (works in local dev)
+    // 1. Attempt writing to local disk (works in local dev)
     try {
-      const filePath = path.join(DATA_DIR, `${section}.json`);
+      const dataDir = path.join(process.cwd(), "src", "data");
+      const filePath = path.join(dataDir, `${section}.json`);
       await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf-8");
       savedLocally = true;
     } catch (fsErr) {
-      // 2. Fallback to /tmp on Vercel read-only filesystem
-      try {
-        await fs.mkdir(TMP_DIR, { recursive: true });
-        const tmpPath = path.join(TMP_DIR, `${section}.json`);
-        await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf-8");
-      } catch (tmpErr) {
-        console.error("Failed writing to /tmp:", tmpErr);
-      }
+      // Ignore local write failure on Vercel read-only filesystem
+    }
+
+    // 2. Write to /tmp for runtime memory persistence on Vercel
+    try {
+      await fs.mkdir(TMP_DIR, { recursive: true });
+      const tmpPath = path.join(TMP_DIR, `${section}.json`);
+      await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf-8");
+    } catch (tmpErr) {
+      console.error("Failed writing to /tmp:", tmpErr);
     }
 
     // 3. Attempt commit to GitHub repo if GITHUB_TOKEN environment variable is set
@@ -192,7 +206,7 @@ export async function POST(request: Request) {
     if (githubCommitted) {
       messageStr = `Section '${section}' saved & committed to GitHub repo! Vercel will rebuild automatically.`;
     } else if (!savedLocally) {
-      messageStr = `Section '${section}' updated in server memory! (Add GITHUB_TOKEN in Vercel settings to auto-commit to GitHub).`;
+      messageStr = `Section '${section}' updated live in server memory! (Add GITHUB_TOKEN in Vercel settings to auto-commit to GitHub).`;
     }
 
     return NextResponse.json({
@@ -209,5 +223,6 @@ export async function POST(request: Request) {
     );
   }
 }
+
 
 

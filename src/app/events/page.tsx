@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ApplyModal from "@/components/ApplyModal";
@@ -9,22 +9,12 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import defaultEvents from "../../data/events.json";
 import { Calendar } from "lucide-react";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function EventsPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const [events, setEvents] = useState<any[]>(defaultEvents);
-
-  useEffect(() => {
-    fetch("/api/cms?section=events")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data)) {
-          setEvents(data.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const events = useCmsData("events", defaultEvents);
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
@@ -51,7 +41,7 @@ export default function EventsPage() {
                   {evt.category || "Event"}
                 </span>
                 <span className="text-xs text-[#64748B] flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> {evt.date}
+                  <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> {(evt as any).date || `${evt.month || ""} ${evt.day || ""}`}
                 </span>
               </div>
               <h2 className="text-xl font-bold font-serif text-[#0B132B]">

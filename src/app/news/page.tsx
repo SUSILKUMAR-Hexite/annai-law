@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ApplyModal from "@/components/ApplyModal";
@@ -8,22 +8,12 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import defaultNews from "../../data/news.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function NewsPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const [news, setNews] = useState<any[]>(defaultNews);
-
-  useEffect(() => {
-    fetch("/api/cms?section=news")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data)) {
-          setNews(data.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const news = useCmsData("news", defaultNews);
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

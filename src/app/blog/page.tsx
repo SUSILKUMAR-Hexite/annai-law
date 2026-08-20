@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
@@ -11,22 +11,12 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import defaultBlogs from "../../data/blogs.json";
 import { BookOpen, User, Calendar, Clock, ArrowRight } from "lucide-react";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function BlogPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const [blogs, setBlogs] = useState<any[]>(defaultBlogs);
-
-  useEffect(() => {
-    fetch("/api/cms?section=blogs")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data)) {
-          setBlogs(data.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const blogs = useCmsData("blogs", defaultBlogs);
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

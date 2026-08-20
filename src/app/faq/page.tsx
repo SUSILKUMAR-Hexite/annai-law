@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ApplyModal from "@/components/ApplyModal";
@@ -9,25 +9,14 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import defaultFaqs from "../../data/faqs.json";
 import { HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function FaqPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const [faqs, setFaqs] = useState<any[]>(
-    Array.isArray(defaultFaqs) ? defaultFaqs : (defaultFaqs as any).items || []
-  );
+  const rawFaqs = useCmsData("faqs", defaultFaqs);
+  const faqs = Array.isArray(rawFaqs) ? rawFaqs : (rawFaqs as any)?.items || [];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  useEffect(() => {
-    fetch("/api/cms?section=faqs")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data)) {
-          setFaqs(data.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
@@ -44,7 +33,7 @@ export default function FaqPage() {
 
       <section className="py-16 bg-[#F8F6F0] flex-grow">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          {faqs.map((faq, idx) => (
+          {faqs.map((faq: any, idx: number) => (
             <div
               key={faq.id || idx}
               className="bg-white border border-[#E5E0D8] rounded-xl overflow-hidden shadow-sm"

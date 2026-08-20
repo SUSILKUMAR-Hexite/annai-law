@@ -6,7 +6,9 @@ export function useCmsData<T>(sectionKey: string, initialData: T): T {
   const [data, setData] = useState<T>(initialData);
 
   useEffect(() => {
-    fetch(`/api/cms?section=${sectionKey}`)
+    fetch(`/api/cms?section=${sectionKey}&t=${Date.now()}`, {
+      cache: "no-store",
+    })
       .then((res) => res.json())
       .then((resData) => {
         if (resData.success && resData.data) {

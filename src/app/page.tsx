@@ -58,7 +58,7 @@ export default function Home() {
   // Fetch dynamic content from server API
   const fetchAllCmsData = async () => {
     try {
-      const res = await fetch("/api/cms?section=all");
+      const res = await fetch(`/api/cms?section=all&t=${Date.now()}`, { cache: "no-store" });
       const result = await res.json();
       if (result.success && result.data) {
         if (result.data.site) setSiteData(result.data.site);

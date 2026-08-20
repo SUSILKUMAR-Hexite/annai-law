@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,22 +10,12 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import defaultProgrammes from "../../data/programmes.json";
 import { GraduationCap, CheckCircle2, BookOpen, Briefcase, Award, Clock } from "lucide-react";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function CoursesPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const [programmes, setProgrammes] = useState<any[]>(defaultProgrammes);
-
-  useEffect(() => {
-    fetch("/api/cms?section=programmes")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data)) {
-          setProgrammes(data.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const programmes = useCmsData("programmes", defaultProgrammes);
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

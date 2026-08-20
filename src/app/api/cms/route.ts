@@ -103,6 +103,12 @@ async function writeToGitHub(section: string, data: any) {
   return true;
 }
 
+const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+  Pragma: "no-cache",
+  Expires: "0",
+};
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -117,22 +123,22 @@ export async function GET(request: Request) {
           allData[sec] = null;
         }
       }
-      return NextResponse.json({ success: true, data: allData });
+      return NextResponse.json({ success: true, data: allData }, { headers: NO_CACHE_HEADERS });
     }
 
     if (!section || !ALLOWED_SECTIONS.includes(section)) {
       return NextResponse.json(
         { success: false, message: "Invalid section specified" },
-        { status: 400 }
+        { status: 400, headers: NO_CACHE_HEADERS }
       );
     }
 
     const data = await readSectionFile(section);
-    return NextResponse.json({ success: true, section, data });
+    return NextResponse.json({ success: true, section, data }, { headers: NO_CACHE_HEADERS });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, message: error?.message || "Failed to read content" },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }
@@ -209,17 +215,20 @@ export async function POST(request: Request) {
       messageStr = `Section '${section}' updated live in server memory! (Add GITHUB_TOKEN in Vercel settings to auto-commit to GitHub).`;
     }
 
-    return NextResponse.json({
-      success: true,
-      message: messageStr,
-      section,
-      data,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        message: messageStr,
+        section,
+        data,
+      },
+      { headers: NO_CACHE_HEADERS }
+    );
   } catch (error: any) {
     console.error("Save section error:", error);
     return NextResponse.json(
       { success: false, message: error?.message || "Failed to save section content" },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }

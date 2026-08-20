@@ -31,7 +31,7 @@ export default function SingleBlogPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/cms?section=blogs")
+    fetch(`/api/cms?section=blogs&t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.data)) {

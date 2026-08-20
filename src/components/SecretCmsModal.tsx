@@ -113,7 +113,7 @@ export default function SecretCmsModal({
 
       const data = await res.json();
       if (data.success) {
-        setMessage({ type: "success", text: `Changes saved live to '${backendSec}.json' successfully!` });
+        setMessage({ type: "success", text: data.message || `Changes saved live to '${backendSec}.json' successfully!` });
         if (onContentUpdated) onContentUpdated();
       } else {
         setMessage({ type: "error", text: data.message || "Failed to save updates" });
@@ -123,6 +123,19 @@ export default function SecretCmsModal({
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleDownloadJson = () => {
+    if (!selectedSection || !sectionData) return;
+    const backendSec = getBackendSection(selectedSection);
+    const jsonStr = JSON.stringify(sectionData, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${backendSec}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, callback: (url: string) => void) => {
@@ -2132,14 +2145,24 @@ export default function SecretCmsModal({
               ← Back to Section Dashboard
             </button>
 
-            <button
-              onClick={handleSaveSection}
-              disabled={saving}
-              className="gold-btn px-6 py-2.5 rounded font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg"
-            >
-              <Save className="w-4 h-4" />
-              {saving ? "Saving to Server..." : "Save Live Updates"}
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handleDownloadJson}
+                className="px-4 py-2.5 rounded border border-[#C5A059]/40 text-[#C5A059] hover:bg-[#C5A059]/10 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition"
+                title="Download updated JSON file to commit to git manually"
+              >
+                📥 Download JSON
+              </button>
+
+              <button
+                onClick={handleSaveSection}
+                disabled={saving}
+                className="gold-btn px-6 py-2.5 rounded font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg"
+              >
+                <Save className="w-4 h-4" />
+                {saving ? "Saving..." : "Save Live Updates"}
+              </button>
+            </div>
           </div>
         )}
       </div>

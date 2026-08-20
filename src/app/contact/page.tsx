@@ -9,11 +9,13 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Phone, Mail, MapPin } from "lucide-react";
 import siteData from "@/data/site.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function ContactPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const contact = siteData.contactInfo;
+  const site = useCmsData("site", siteData);
+  const contact = site.contactInfo;
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

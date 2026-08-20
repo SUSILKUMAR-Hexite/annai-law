@@ -10,11 +10,13 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Calendar, ChevronRight, Info } from "lucide-react";
 import academicsData from "@/data/academics.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function AcademicCalendarPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const data = academicsData.academicCalendar;
+  const fullAcademics = useCmsData("academics", academicsData);
+  const data = fullAcademics.academicCalendar;
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

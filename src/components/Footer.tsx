@@ -4,13 +4,15 @@ import React from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ExternalLink, Clock } from "lucide-react";
 import siteData from "@/data/site.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 interface FooterProps {
   onOpenApplyModal?: () => void;
 }
 
 export default function Footer({ onOpenApplyModal }: FooterProps) {
-  const contact = siteData.contactInfo;
+  const site = useCmsData("site", siteData);
+  const contact = site.contactInfo;
 
   return (
     <footer className="bg-[#0B132B] text-slate-300 text-xs border-t-4 border-[#C5A059]">

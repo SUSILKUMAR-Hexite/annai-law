@@ -10,11 +10,13 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { BookOpen, CheckCircle2, ChevronRight, Info } from "lucide-react";
 import academicsData from "@/data/academics.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function ResearchPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const data = academicsData.research;
+  const fullAcademics = useCmsData("academics", academicsData);
+  const data = fullAcademics.research;
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

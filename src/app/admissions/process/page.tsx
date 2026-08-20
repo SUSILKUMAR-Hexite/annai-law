@@ -10,11 +10,13 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { FileCheck, ChevronRight, CheckCircle2 } from "lucide-react";
 import admissionsData from "@/data/admissions.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function AdmissionProcessPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const data = admissionsData.admissionProcess;
+  const fullAdmissions = useCmsData("admissions", admissionsData);
+  const data = fullAdmissions.admissionProcess;
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

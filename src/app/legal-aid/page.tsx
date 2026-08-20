@@ -10,11 +10,13 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Scale, ChevronRight, Info } from "lucide-react";
 import studentLifeData from "@/data/student_life.json";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function LegalAidPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const data = studentLifeData.legalAid;
+  const fullStudentLife = useCmsData("student_life", studentLifeData);
+  const data = fullStudentLife.legalAid;
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const SECRET_KEY = "ANNAI_ADMIN_2026";
 const SECRET_PIN = "9000";
 
@@ -125,8 +128,17 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { key, pin, section, data } = body;
+    let body: any;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, message: "Invalid JSON body provided" },
+        { status: 400 }
+      );
+    }
+
+    const { key, pin, section, data } = body || {};
 
     if (key !== SECRET_KEY || pin !== SECRET_PIN) {
       return NextResponse.json(
@@ -197,4 +209,5 @@ export async function POST(request: Request) {
     );
   }
 }
+
 

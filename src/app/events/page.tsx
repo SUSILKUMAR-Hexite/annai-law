@@ -7,14 +7,14 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
-import defaultEvents from "../../data/events.json";
 import { Calendar } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function EventsPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const events = useCmsData("events", defaultEvents);
+  const rawEvents = useCmsData<any[]>("events", []);
+  const events = Array.isArray(rawEvents) ? rawEvents : [];
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

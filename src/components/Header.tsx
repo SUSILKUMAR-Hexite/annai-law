@@ -6,16 +6,17 @@ import {
   Menu,
   X,
   ChevronDown,
-  Search,
   Handshake,
+  Send,
 } from "lucide-react";
 
 interface HeaderProps {
   onOpenApplyModal?: () => void;
+  onOpenEnquiryModal?: () => void;
   onOpenSearchModal?: () => void;
 }
 
-export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderProps) {
+export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSearchModal }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
@@ -26,8 +27,8 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-[#E5E0D8] shadow-xs">
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+      <div className="w-full mx-auto px-3 sm:px-5 lg:px-6">
+        <div className="flex items-center justify-between h-20 gap-2 2xl:gap-4">
           
           {/* LEFT: Institution Brand Logo */}
           <Link href="/" onClick={closeAll} className="flex items-center gap-3 shrink-0 py-1 group">
@@ -39,10 +40,10 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
           </Link>
 
           {/* MIDDLE: Horizontal Nav Links (Desktop) */}
-          <nav className="hidden xl:flex items-center gap-1 text-xs font-semibold text-[#0B132B]">
+          <nav className="hidden xl:flex items-center gap-1 2xl:gap-2 text-[11px] xl:text-xs 2xl:text-[13px] font-bold text-[#0B132B] ml-2 2xl:ml-4 shrink-0">
             <Link
               href="/"
-              className="px-3 py-2 rounded-md hover:text-[#C5A059] transition"
+              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
             >
               Home
             </Link>
@@ -53,7 +54,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
               onMouseEnter={() => setActiveDropdown("about")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
                 About <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "about" && (
@@ -103,7 +104,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
               onMouseEnter={() => setActiveDropdown("academics")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
                 Academics <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "academics" && (
@@ -139,7 +140,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
               onMouseEnter={() => setActiveDropdown("admissions")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
                 Admissions <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "admissions" && (
@@ -189,7 +190,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
               onMouseEnter={() => setActiveDropdown("campus")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
                 Campus <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "campus" && (
@@ -239,7 +240,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
               onMouseEnter={() => setActiveDropdown("studentLife")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
                 Student Life <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "studentLife" && (
@@ -268,7 +269,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
               onMouseEnter={() => setActiveDropdown("news")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-md hover:text-[#C5A059] transition">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
                 News & Events <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "news" && (
@@ -294,7 +295,7 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
             {/* Blog Direct Link */}
             <Link
               href="/blog"
-              className="px-3 py-2 rounded-md hover:text-[#C5A059] transition"
+              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
             >
               Blog
             </Link>
@@ -302,53 +303,44 @@ export default function Header({ onOpenApplyModal, onOpenSearchModal }: HeaderPr
             {/* Contact Direct Link */}
             <Link
               href="/contact"
-              className="px-3 py-2 rounded-md hover:text-[#C5A059] transition"
+              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
             >
               Contact
             </Link>
           </nav>
 
-          {/* RIGHT: Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            {/* Legal Aid Cell Button */}
-            <Link
-              href="/legal-aid"
-              className="bg-[#C5A059] hover:bg-[#b38f4d] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded flex items-center gap-1.5 shadow-xs transition"
-            >
-              <Handshake className="w-3.5 h-3.5" /> LEGAL AID CELL
-            </Link>
+          {/* RIGHT: Action Buttons & Mobile Menu Toggle */}
+          <div className="flex items-center gap-1.5 xl:gap-2 2xl:gap-3 ml-auto shrink-0 justify-end">
+            <div className="hidden sm:flex items-center gap-1.5 xl:gap-2 2xl:gap-2.5 shrink-0">
+              {/* Legal Aid Cell Button */}
+              <Link
+                href="/legal-aid"
+                className="bg-[#C5A059] hover:bg-[#b38f4d] text-white text-[10px] xl:text-[11px] 2xl:text-xs font-bold uppercase tracking-wider px-3.5 xl:px-4 h-9 xl:h-10 rounded inline-flex items-center justify-center gap-1.5 shadow-xs transition whitespace-nowrap"
+              >
+                <Handshake className="w-3.5 h-3.5 shrink-0" />
+                <span>LEGAL AID CELL</span>
+              </Link>
 
-            {/* Enquire Now Button */}
-            <button
-              onClick={onOpenApplyModal}
-              className="bg-white hover:bg-[#FAF8F5] text-[#0B132B] border border-[#E5E0D8] text-[11px] font-bold px-4 py-2.5 rounded transition"
-            >
-              Enquire Now
-            </button>
+              {/* Apply Now Button */}
+              <button
+                type="button"
+                onClick={onOpenApplyModal}
+                className="npfWidgetButton npfWidget-d42233417c945f8b51ec2c32bdf74b76 bg-[#C5A059] hover:bg-[#b38f4d] text-white text-[10px] xl:text-[11px] 2xl:text-xs font-bold uppercase tracking-wider px-3.5 xl:px-4 h-9 xl:h-10 rounded inline-flex items-center justify-center gap-1.5 shadow-xs transition whitespace-nowrap"
+              >
+                <Send className="w-3.5 h-3.5 shrink-0" />
+                <span>APPLY NOW</span>
+              </button>
+            </div>
 
-            {/* Apply Now Button */}
-            <button
-              onClick={onOpenApplyModal}
-              className="bg-[#C5A059] hover:bg-[#b38f4d] text-white text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded shadow-xs transition"
-            >
-              APPLY NOW
-            </button>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex xl:hidden items-center gap-2">
-            <button
-              onClick={onOpenSearchModal}
-              className="p-2 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8] text-[#0B132B]"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-[#0B132B] text-white"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-[#C5A059]" />}
-            </button>
+            {/* Mobile Menu Toggle Button */}
+            <div className="flex xl:hidden items-center">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 rounded-lg bg-[#0B132B] text-white"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-[#C5A059]" />}
+              </button>
+            </div>
           </div>
 
         </div>

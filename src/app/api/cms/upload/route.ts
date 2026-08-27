@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 
-const SECRET_KEY = "ANNAI_ADMIN_2026";
+const SECRET_KEY = "annai2026";
 const SECRET_PIN = "9000";
 
 export async function POST(request: Request) {

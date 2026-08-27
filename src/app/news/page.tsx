@@ -7,13 +7,13 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
-import defaultNews from "../../data/news.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function NewsPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const news = useCmsData("news", defaultNews);
+  const rawNews = useCmsData<any[]>("news", []);
+  const news = Array.isArray(rawNews) ? rawNews : [];
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

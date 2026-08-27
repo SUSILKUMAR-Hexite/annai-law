@@ -32,6 +32,16 @@ import {
   Type,
   Info,
   Edit3,
+  UserCheck,
+  Mail,
+  Download,
+  Eye,
+  EyeOff,
+  Monitor,
+  Smartphone,
+  Clock,
+  ChevronRight,
+  Home,
 } from "lucide-react";
 
 interface SecretCmsModalProps {
@@ -47,14 +57,21 @@ export default function SecretCmsModal({
   credentials,
   onContentUpdated,
 }: SecretCmsModalProps) {
+  const [cmsMainTab, setCmsMainTab] = useState<"view" | "edit">("edit");
   const [selectedSection, setSelectedSection] = useState<string | null>(null);
   const [activeSubTab, setActiveSubTab] = useState<string | null>(null);
   const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
   const [blogSearchQuery, setBlogSearchQuery] = useState("");
+  const [blogEditView, setBlogEditView] = useState<"edit" | "preview">("edit");
+  const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [sectionData, setSectionData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [applications, setApplications] = useState<any[]>([]);
+  const [enquiries, setEnquiries] = useState<any[]>([]);
+  const [appSearch, setAppSearch] = useState("");
+  const [enquirySearch, setEnquirySearch] = useState("");
 
   const getBackendSection = (secId: string) => {
     if (secId === "pages_about") return "about";
@@ -67,8 +84,7 @@ export default function SecretCmsModal({
 
   useEffect(() => {
     if (selectedSection && isOpen) {
-      const backendSec = getBackendSection(selectedSection);
-      fetchSectionData(backendSec);
+      fetchSectionData(selectedSection);
     }
   }, [selectedSection, isOpen]);
 
@@ -77,8 +93,44 @@ export default function SecretCmsModal({
   const fetchSectionData = async (sec: string) => {
     setLoading(true);
     setMessage(null);
+
+    if (sec === "applications_view") {
+      try {
+        const res = await fetch("/api/apply");
+        const data = await res.json();
+        if (data.success) {
+          setApplications(data.data || []);
+        } else {
+          setMessage({ type: "error", text: data.message || "Failed to load applications" });
+        }
+      } catch (err) {
+        setMessage({ type: "error", text: "Error loading applications" });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    if (sec === "enquiries_view") {
+      try {
+        const res = await fetch("/api/enquiry");
+        const data = await res.json();
+        if (data.success) {
+          setEnquiries(data.data || []);
+        } else {
+          setMessage({ type: "error", text: data.message || "Failed to load enquiries" });
+        }
+      } catch (err) {
+        setMessage({ type: "error", text: "Error loading enquiries" });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    const backendSec = getBackendSection(sec);
     try {
-      const res = await fetch(`/api/cms?section=${sec}`);
+      const res = await fetch(`/api/cms?section=${backendSec}`);
       const data = await res.json();
       if (data.success) {
         setSectionData(data.data);
@@ -90,6 +142,55 @@ export default function SecretCmsModal({
     } finally {
       setLoading(false);
     }
+  };
+
+  const downloadApplicationsCsv = () => {
+    if (applications.length === 0) return;
+    const headers = ["Ref ID", "Full Name", "Phone", "Email", "Target Programme", "Qualification", "Percentage", "City", "Status", "Date Submitted"];
+    const rows = applications.map((app) => [
+      `"${app.refId || ""}"`,
+      `"${(app.fullName || "").replace(/"/g, '""')}"`,
+      `"${(app.phone || "").replace(/"/g, '""')}"`,
+      `"${(app.email || "").replace(/"/g, '""')}"`,
+      `"${(app.course || "").replace(/"/g, '""')}"`,
+      `"${(app.qualification || "").replace(/"/g, '""')}"`,
+      `"${(app.percentage || "").replace(/"/g, '""')}"`,
+      `"${(app.city || "").replace(/"/g, '""')}"`,
+      `"${(app.status || "").replace(/"/g, '""')}"`,
+      `"${new Date(app.createdAt).toLocaleString("en-IN")}"`,
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `admission_applications_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const downloadEnquiriesCsv = () => {
+    if (enquiries.length === 0) return;
+    const headers = ["Name", "Phone", "Email", "Subject", "Message", "Status", "Date Submitted"];
+    const rows = enquiries.map((enq) => [
+      `"${(enq.name || "").replace(/"/g, '""')}"`,
+      `"${(enq.phone || "").replace(/"/g, '""')}"`,
+      `"${(enq.email || "").replace(/"/g, '""')}"`,
+      `"${(enq.subject || "").replace(/"/g, '""')}"`,
+      `"${(enq.message || "").replace(/"/g, '""').replace(/\n/g, " ")}"`,
+      `"${(enq.status || "").replace(/"/g, '""')}"`,
+      `"${new Date(enq.createdAt).toLocaleString("en-IN")}"`,
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `contact_enquiries_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const handleSaveSection = async () => {
@@ -113,7 +214,8 @@ export default function SecretCmsModal({
 
       const data = await res.json();
       if (data.success) {
-        setMessage({ type: "success", text: data.message || `Changes saved live to '${backendSec}.json' successfully!` });
+        setMessage({ type: "success", text: data.message || "Content updated live successfully!" });
+        window.dispatchEvent(new CustomEvent("cms-updated"));
         if (onContentUpdated) onContentUpdated();
       } else {
         setMessage({ type: "error", text: data.message || "Failed to save updates" });
@@ -123,19 +225,6 @@ export default function SecretCmsModal({
     } finally {
       setSaving(false);
     }
-  };
-
-  const handleDownloadJson = () => {
-    if (!selectedSection || !sectionData) return;
-    const backendSec = getBackendSection(selectedSection);
-    const jsonStr = JSON.stringify(sectionData, null, 2);
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${backendSec}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, callback: (url: string) => void) => {
@@ -165,16 +254,39 @@ export default function SecretCmsModal({
     }
   };
 
-  const SECTIONS = [
+interface CmsSectionItem {
+  id: string;
+  title: string;
+  icon: any;
+  desc: string;
+  subTabs?: { id: string; label: string }[];
+}
+
+  const VIEW_SECTIONS: CmsSectionItem[] = [
+    {
+      id: "applications_view",
+      title: "📝 Online Admission Applications",
+      icon: UserCheck,
+      desc: "View candidate online admission form submissions.",
+    },
+    {
+      id: "enquiries_view",
+      title: "📩 Contact & General Enquiries",
+      icon: Mail,
+      desc: "View visitor contact messages and general enquiries.",
+    },
+  ];
+
+  const EDIT_SECTIONS: CmsSectionItem[] = [
     {
       id: "site",
-      title: "🏠 Home Landing Page (site.json)",
+      title: "🏠 Home Landing Page",
       icon: Building,
       desc: "Hero tagline, landing titles, subheads, phone, email & office hours.",
     },
     {
       id: "pages_about",
-      title: "🏛️ About Us Pages (about.json)",
+      title: "🏛️ About Us Pages",
       icon: Users,
       desc: "College Profile, Vision & Mission, Management, Principal's Message, Recognition.",
       subTabs: [
@@ -187,13 +299,13 @@ export default function SecretCmsModal({
     },
     {
       id: "programmes",
-      title: "📚 Academic Programmes (programmes.json)",
+      title: "📚 Academic Programmes",
       icon: GraduationCap,
       desc: "Degree courses (B.A. LL.B., B.Com. LL.B., LL.B. 3-Year), duration, eligibility.",
     },
     {
       id: "pages_academics",
-      title: "🔬 Research & Academic Calendar (academics.json)",
+      title: "🔬 Research & Academic Calendar",
       icon: BookOpen,
       desc: "Legal research focus areas and annual academic calendar milestone schedules.",
       subTabs: [
@@ -203,7 +315,7 @@ export default function SecretCmsModal({
     },
     {
       id: "pages_admissions",
-      title: "📋 Admissions Desk (admissions.json)",
+      title: "📋 Admissions Desk",
       icon: ShieldCheck,
       desc: "Eligibility criteria, Admission Process steps, Fees, Documents & Scholarships.",
       subTabs: [
@@ -216,7 +328,7 @@ export default function SecretCmsModal({
     },
     {
       id: "pages_campus",
-      title: "🏫 Campus Infrastructure (campus.json)",
+      title: "🏫 Campus Infrastructure",
       icon: Award,
       desc: "Law Library, Moot Court Hall, Classrooms, Hostel & Sports facilities.",
       subTabs: [
@@ -229,7 +341,7 @@ export default function SecretCmsModal({
     },
     {
       id: "pages_studentLife",
-      title: "🤝 Student Life & Legal Aid (student_life.json)",
+      title: "🤝 Student Life & Legal Aid",
       icon: Scale,
       desc: "Clubs & Committees, Seminars & Workshops, Legal Aid Cell activity.",
       subTabs: [
@@ -240,35 +352,37 @@ export default function SecretCmsModal({
     },
     {
       id: "news",
-      title: "📰 News & Announcements (news.json)",
+      title: "📰 News & Announcements",
       icon: Newspaper,
       desc: "Campus news items, official announcements, dates & descriptions.",
     },
     {
       id: "events",
-      title: "🗓️ Upcoming Events (events.json)",
+      title: "🗓️ Upcoming Events",
       icon: Calendar,
       desc: "Scheduled campus events, dates, locations, categories & agendas.",
     },
     {
       id: "blogs",
-      title: "📖 Knowledge Center / Blogs (blogs.json + SEO)",
+      title: "📖 Knowledge Center & Blogs",
       icon: FileText,
       desc: "Guidance articles with FULL SEO Metadata, Meta titles, Descriptions, Keywords & Quick Answers.",
     },
     {
       id: "gallery",
-      title: "🖼️ Campus Photo Gallery (gallery.json)",
+      title: "🖼️ Campus Photo Gallery",
       icon: ImageIcon,
       desc: "Campus photo gallery, categories, descriptions & image uploads.",
     },
     {
       id: "faqs",
-      title: "❓ FAQs & Quick Answers (faqs.json)",
+      title: "❓ FAQs & Quick Answers",
       icon: HelpCircle,
       desc: "Quick answer text box & accordion collapsible Q&A items.",
     },
   ];
+
+  const SECTIONS = [...VIEW_SECTIONS, ...EDIT_SECTIONS];
 
   const currentSectionMeta = SECTIONS.find((s) => s.id === selectedSection);
 
@@ -297,7 +411,7 @@ export default function SecretCmsModal({
               <p className="text-xs text-slate-300">
                 {selectedSection
                   ? "Edit fields below and click 'Save Live Updates' to publish instantly"
-                  : "Select a distinct category card below to edit its JSON content live"}
+                  : "Select View Submissions or Edit Content to get started"}
               </p>
             </div>
           </div>
@@ -345,19 +459,19 @@ export default function SecretCmsModal({
         {/* Modal Main Body */}
         <div className="flex-1 overflow-y-auto p-6 bg-[#FAF8F5]">
           {!selectedSection ? (
-            /* CMS DASHBOARD CATEGORY CARDS */
+            /* CMS DASHBOARD MAIN CONTENT EDITING SECTIONS */
             <div className="space-y-6">
               <div className="text-center max-w-xl mx-auto space-y-1">
                 <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest block">
-                  Live Secret CMS Panel
+                  Live Content Management
                 </span>
                 <h3 className="text-2xl font-bold font-serif text-[#0B132B]">
-                  Select Content File to Edit
+                  Select Content Section to Edit
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {SECTIONS.map((sec) => {
+                {EDIT_SECTIONS.map((sec) => {
                   const Icon = sec.icon;
                   return (
                     <button
@@ -383,7 +497,7 @@ export default function SecretCmsModal({
                       </div>
 
                       <div className="pt-2 text-xs font-bold text-[#C5A059] uppercase tracking-wider flex items-center gap-1 group-hover:underline">
-                        Edit Content ➔
+                        {cmsMainTab === "view" ? "View Records ➔" : "Edit Content ➔"}
                       </div>
                     </button>
                   );
@@ -402,7 +516,7 @@ export default function SecretCmsModal({
               {/* SUB-TAB NAVIGATOR FOR PAGES SECTIONS */}
               {currentSectionMeta?.subTabs && (
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#E5E0D8]">
-                  {currentSectionMeta.subTabs.map((tab) => (
+                  {currentSectionMeta.subTabs.map((tab: { id: string; label: string }) => (
                     <button
                       key={tab.id}
                       onClick={() => setActiveSubTab(tab.id)}
@@ -415,6 +529,183 @@ export default function SecretCmsModal({
                       {tab.label}
                     </button>
                   ))}
+                </div>
+              )}
+
+              {/* 0. ONLINE ADMISSION APPLICATIONS VIEW (DATABASE) */}
+              {selectedSection === "applications_view" && (
+                <div className="space-y-6 bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+                    <div>
+                      <h3 className="font-bold text-lg font-serif text-[#0B132B] flex items-center gap-2">
+                        <UserCheck className="w-5 h-5 text-[#C5A059]" />
+                        Student Online Admission Applications
+                      </h3>
+                      <p className="text-xs text-[#64748B]">
+                        Live student applications ({applications.length} total entries).
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <div className="relative flex-1 sm:w-64">
+                        <input
+                          type="text"
+                          placeholder="Search applicant name, phone, refId..."
+                          value={appSearch}
+                          onChange={(e) => setAppSearch(e.target.value)}
+                          className="w-full pl-9 pr-3 py-2 text-xs border border-[#E5E0D8] rounded-xl bg-[#FAF8F5] focus:outline-none focus:border-[#C5A059]"
+                        />
+                        <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-2.5" />
+                      </div>
+                      <button
+                        onClick={downloadApplicationsCsv}
+                        disabled={applications.length === 0}
+                        className="px-3.5 py-2 bg-[#C5A059] hover:bg-[#b38f4d] disabled:opacity-50 text-white rounded-xl font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition shrink-0 cursor-pointer"
+                        title="Export Applications to CSV"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        Download CSV
+                      </button>
+                    </div>
+                  </div>
+
+                  {applications.length === 0 ? (
+                    <div className="text-center py-12 text-[#64748B] space-y-2">
+                      <p className="font-bold text-sm">No Admission Applications Found</p>
+                      <p className="text-xs">When candidates submit forms via the site modal, they will display here in real-time.</p>
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr className="bg-[#0B132B] text-white">
+                            <th className="p-3 font-bold rounded-tl-lg">Ref ID</th>
+                            <th className="p-3 font-bold">Applicant Name</th>
+                            <th className="p-3 font-bold">Mobile & Email</th>
+                            <th className="p-3 font-bold">Target Programme</th>
+                            <th className="p-3 font-bold">Qualification & Marks</th>
+                            <th className="p-3 font-bold">City</th>
+                            <th className="p-3 font-bold rounded-tr-lg">Submitted Date</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#E5E0D8]">
+                          {applications
+                            .filter((app) =>
+                              appSearch === ""
+                                ? true
+                                : (app.fullName + app.phone + app.email + app.refId + app.course)
+                                    .toLowerCase()
+                                    .includes(appSearch.toLowerCase())
+                            )
+                            .map((app) => (
+                              <tr key={app.id} className="hover:bg-[#FAF8F5]">
+                                <td className="p-3 font-mono font-bold text-[#C5A059]">{app.refId}</td>
+                                <td className="p-3 font-bold text-[#0B132B]">{app.fullName}</td>
+                                <td className="p-3">
+                                  <div className="font-semibold text-[#0B132B]">{app.phone}</div>
+                                  <div className="text-[11px] text-[#64748B]">{app.email}</div>
+                                </td>
+                                <td className="p-3 font-medium text-[#0B132B]">{app.course}</td>
+                                <td className="p-3">
+                                  <div className="font-semibold text-[#0B132B]">{app.percentage}</div>
+                                  <div className="text-[11px] text-[#64748B]">{app.qualification}</div>
+                                </td>
+                                <td className="p-3 font-medium">{app.city}</td>
+                                <td className="p-3 text-[#64748B] text-[11px]">
+                                  {new Date(app.createdAt).toLocaleDateString("en-IN", {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })}
+                                </td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* 0B. CONTACT & GENERAL ENQUIRIES VIEW (DATABASE) */}
+              {selectedSection === "enquiries_view" && (
+                <div className="space-y-6 bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+                    <div>
+                      <h3 className="font-bold text-lg font-serif text-[#0B132B] flex items-center gap-2">
+                        <Mail className="w-5 h-5 text-[#C5A059]" />
+                        Contact & Visitor Enquiries
+                      </h3>
+                      <p className="text-xs text-[#64748B]">
+                        General contact messages and questions ({enquiries.length} total entries).
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <div className="relative flex-1 sm:w-64">
+                        <input
+                          type="text"
+                          placeholder="Search name, email, message..."
+                          value={enquirySearch}
+                          onChange={(e) => setEnquirySearch(e.target.value)}
+                          className="w-full pl-9 pr-3 py-2 text-xs border border-[#E5E0D8] rounded-xl bg-[#FAF8F5] focus:outline-none focus:border-[#C5A059]"
+                        />
+                        <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-2.5" />
+                      </div>
+                      <button
+                        onClick={downloadEnquiriesCsv}
+                        disabled={enquiries.length === 0}
+                        className="px-3.5 py-2 bg-[#C5A059] hover:bg-[#b38f4d] disabled:opacity-50 text-white rounded-xl font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition shrink-0 cursor-pointer"
+                        title="Export Enquiries to CSV"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        Download CSV
+                      </button>
+                    </div>
+                  </div>
+
+                  {enquiries.length === 0 ? (
+                    <div className="text-center py-12 text-[#64748B] space-y-2">
+                      <p className="font-bold text-sm">No Contact Enquiries Found</p>
+                      <p className="text-xs">When visitors submit messages via the contact page form, they will appear here.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {enquiries
+                        .filter((enq) =>
+                          enquirySearch === ""
+                            ? true
+                            : (enq.name + enq.phone + enq.email + enq.subject + enq.message)
+                                .toLowerCase()
+                                .includes(enquirySearch.toLowerCase())
+                        )
+                        .map((enq) => (
+                          <div key={enq.id} className="p-4 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D8] pb-2">
+                              <div>
+                                <span className="font-bold text-sm text-[#0B132B]">{enq.name}</span>
+                                <span className="text-xs text-[#64748B] ml-2">({enq.phone} • {enq.email})</span>
+                              </div>
+                              <span className="text-[11px] text-[#64748B]">
+                                {new Date(enq.createdAt).toLocaleDateString("en-IN", {
+                                  day: "numeric",
+                                  month: "short",
+                                  year: "numeric",
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                })}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="text-xs font-bold text-[#C5A059] block">Subject: {enq.subject}</span>
+                              <p className="text-xs text-[#0B132B] mt-1 leading-relaxed bg-white p-3 rounded-lg border border-[#E5E0D8]">
+                                "{enq.message}"
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -597,7 +888,7 @@ export default function SecretCmsModal({
                       </p>
                     </div>
                     <span className="text-xs font-mono font-bold text-[#0B132B] bg-[#FAF8F5] px-3 py-1 rounded-lg border border-[#E5E0D8]">
-                      {getBackendSection(selectedSection)}.json ➔ [{activeSubTab}]
+                      Active Page: [{activeSubTab}]
                     </span>
                   </div>
 
@@ -1107,677 +1398,941 @@ export default function SecretCmsModal({
 
                       return (
                         <div className="space-y-6">
-                          {/* TOP BAR: BACK TO BLOGS LIST */}
-                          <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-[#E5E0D8] shadow-sm">
+                          {/* TOP BAR: BACK TO BLOGS LIST & MODE SWITCHER */}
+                          <div className="flex flex-wrap items-center justify-between bg-white p-4 rounded-xl border border-[#E5E0D8] shadow-sm gap-3">
                             <button
                               type="button"
-                              onClick={() => setEditingBlogId(null)}
+                              onClick={() => {
+                                setEditingBlogId(null);
+                                setBlogEditView("edit");
+                              }}
                               className="px-3 py-1.5 bg-[#FAF8F5] hover:bg-[#0B132B] hover:text-[#C5A059] text-[#0B132B] border border-[#E5E0D8] rounded-lg text-xs font-bold transition flex items-center gap-1.5"
                             >
                               <ArrowLeft className="w-4 h-4" /> Back to All Articles List
                             </button>
+
+                            {/* TAB SWITCHER: EDIT MODE vs LIVE PREVIEW */}
+                            <div className="flex items-center bg-[#FAF8F5] p-1 rounded-lg border border-[#E5E0D8]">
+                              <button
+                                type="button"
+                                onClick={() => setBlogEditView("edit")}
+                                className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${
+                                  blogEditView === "edit"
+                                    ? "bg-[#0B132B] text-[#C5A059] shadow-xs"
+                                    : "text-[#0B132B] hover:bg-slate-200"
+                                }`}
+                              >
+                                <Edit3 className="w-3.5 h-3.5" /> Edit Content
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setBlogEditView("preview")}
+                                className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${
+                                  blogEditView === "preview"
+                                    ? "bg-[#0B132B] text-[#C5A059] shadow-xs"
+                                    : "text-[#0B132B] hover:bg-slate-200"
+                                }`}
+                              >
+                                <Eye className="w-3.5 h-3.5 text-[#C5A059]" /> Live Preview
+                              </button>
+                            </div>
+
                             <span className="text-xs font-mono font-bold text-[#C5A059] bg-[#0B132B] px-3 py-1 rounded-lg">
                               Article #{blogIndex + 1} ID: {activeBlog.id}
                             </span>
                           </div>
 
-                          {/* SECTION 1: SEO METADATA & ARTICLE HEADER SETTINGS */}
-                          <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
-                            <h4 className="font-bold text-xs uppercase tracking-wider text-[#C5A059] border-b border-[#E5E0D8] pb-2 font-serif flex items-center justify-between">
-                              <span>1. Article Header & Search Engine SEO Metadata</span>
-                              <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                                🔍 Google SEO Optimized
-                              </span>
-                            </h4>
-
-                            <div className="space-y-3 text-xs">
-                              <div>
-                                <label className="font-bold text-[#0B132B] block mb-1">Article Title (H1)</label>
-                                <input
-                                  type="text"
-                                  value={activeBlog.title || ""}
-                                  onChange={(e) => updateBlogField("title", e.target.value)}
-                                  className="w-full p-2.5 border-2 border-[#C5A059]/50 rounded-lg font-bold text-sm bg-white"
-                                />
-                              </div>
-
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div>
-                                  <label className="font-bold text-[#0B132B] block mb-1">Permalink / Slug</label>
-                                  <input
-                                    type="text"
-                                    value={activeBlog.slug || activeBlog.id || ""}
-                                    onChange={(e) => updateBlogField("slug", e.target.value)}
-                                    className="w-full p-2.5 border border-[#E5E0D8] rounded-lg font-mono bg-[#FAF8F5]"
-                                  />
-                                </div>
-                                <div>
-                                  <label className="font-bold text-[#0B132B] block mb-1">Category Badge</label>
-                                  <input
-                                    type="text"
-                                    value={activeBlog.category || ""}
-                                    onChange={(e) => updateBlogField("category", e.target.value)}
-                                    className="w-full p-2.5 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
-                                  />
-                                </div>
-                              </div>
-
-                              {/* SEO METADATA HIGHLIGHT BOX */}
-                              <div className="p-4 bg-emerald-50/80 border border-emerald-300 rounded-xl space-y-3">
-                                <div className="flex items-center gap-2 border-b border-emerald-200 pb-1.5">
-                                  <Search className="w-4 h-4 text-emerald-700" />
-                                  <label className="font-bold text-xs text-emerald-950 uppercase tracking-wider">
-                                    SEO Meta Tags (Google Search Snippets)
-                                  </label>
-                                </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  <div className="md:col-span-2">
-                                    <label className="font-bold text-emerald-950 block mb-1">SEO Title Tag (Meta Title)</label>
-                                    <input
-                                      type="text"
-                                      value={activeBlog.metaTitle || activeBlog.title || ""}
-                                      onChange={(e) => updateBlogField("metaTitle", e.target.value)}
-                                      className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
-                                    />
-                                  </div>
-                                  <div className="md:col-span-2">
-                                    <label className="font-bold text-emerald-950 block mb-1">SEO Meta Description</label>
-                                    <textarea
-                                      rows={2}
-                                      value={activeBlog.metaDescription || activeBlog.excerpt || ""}
-                                      onChange={(e) => updateBlogField("metaDescription", e.target.value)}
-                                      className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
-                                    />
-                                  </div>
-                                  <div>
-                                    <label className="font-bold text-emerald-950 block mb-1">Target Keywords</label>
-                                    <input
-                                      type="text"
-                                      value={activeBlog.metaKeywords || ""}
-                                      onChange={(e) => updateBlogField("metaKeywords", e.target.value)}
-                                      className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
-                                    />
-                                  </div>
-                                  <div>
-                                    <label className="font-bold text-emerald-950 block mb-1">Author Name</label>
-                                    <input
-                                      type="text"
-                                      value={activeBlog.author || ""}
-                                      onChange={(e) => updateBlogField("author", e.target.value)}
-                                      className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
-                                    />
-                                  </div>
-                                </div>
-                              </div>
-
-                              {/* IMAGE & EXCERPT */}
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div>
-                                  <label className="font-bold text-[#0B132B] block mb-1">Featured Hero Image URL</label>
-                                  <div className="flex gap-2">
-                                    <input
-                                      type="text"
-                                      value={activeBlog.image || ""}
-                                      onChange={(e) => updateBlogField("image", e.target.value)}
-                                      className="flex-1 p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
-                                    />
-                                    <label className="px-3 py-2 bg-[#0B132B] text-[#C5A059] rounded-lg text-xs font-bold cursor-pointer hover:bg-slate-800 transition shrink-0 flex items-center gap-1">
-                                      <Upload className="w-3.5 h-3.5" /> Upload
-                                      <input
-                                        type="file"
-                                        accept="image/*"
-                                        className="hidden"
-                                        onChange={(e) =>
-                                          handleFileUpload(e, (url) => updateBlogField("image", url))
-                                        }
-                                      />
-                                    </label>
-                                  </div>
-                                </div>
-                                <div>
-                                  <label className="font-bold text-[#0B132B] block mb-1">Estimated Read Time</label>
-                                  <input
-                                    type="text"
-                                    value={activeBlog.readTime || "~10 min read"}
-                                    onChange={(e) => updateBlogField("readTime", e.target.value)}
-                                    className="w-full p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
-                                  />
-                                </div>
-                              </div>
-                              <div>
-                                <label className="font-bold text-[#0B132B] block mb-1">Short Excerpt / Card Summary</label>
-                                <textarea
-                                  rows={2}
-                                  value={activeBlog.excerpt || ""}
-                                  onChange={(e) => updateBlogField("excerpt", e.target.value)}
-                                  className="w-full p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
-                                />
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* SECTION 2: INTERACTIVE BLOCK BUILDER (DECIDE ORDER OF QUICK ANSWER, TABLE, HEADINGS, IMAGES) */}
-                          <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5E0D8] pb-3 gap-2">
-                              <div>
-                                <h4 className="font-bold text-xs uppercase tracking-wider text-[#C5A059] font-serif flex items-center gap-2">
-                                  <span>2. Dynamic Article Content Block Builder</span>
-                                </h4>
-                                <p className="text-[11px] text-[#64748B]">
-                                  Add and reorder elements (Quick Answer, Headings, Paragraphs, Data Tables, Images, Callouts) in any custom sequence you decide.
-                                </p>
-                              </div>
-                              <span className="text-xs font-mono font-bold text-[#0B132B] bg-[#FAF8F5] px-2.5 py-1 rounded border border-[#E5E0D8] shrink-0">
-                                {blocks.length} Content Blocks
-                              </span>
-                            </div>
-
-                            {/* BLOCKS LIST */}
+                          {blogEditView === "preview" ? (
+                            /* LIVE ARTICLE PREVIEW MODE */
                             <div className="space-y-4">
-                              {blocks.map((blk: any, blkIdx: number) => {
-                                const moveUp = () => {
-                                  if (blkIdx === 0) return;
-                                  const updated = [...blocks];
-                                  const temp = updated[blkIdx - 1];
-                                  updated[blkIdx - 1] = updated[blkIdx];
-                                  updated[blkIdx] = temp;
-                                  updateBlocks(updated);
-                                };
+                              {/* PREVIEW TOOLBAR & DEVICE SELECTOR */}
+                              <div className="flex flex-wrap items-center justify-between bg-[#0B132B] text-white p-3.5 rounded-xl border border-[#C5A059]/40 shadow-sm text-xs gap-3">
+                                <div className="flex items-center gap-2">
+                                  <Eye className="w-4 h-4 text-[#C5A059] shrink-0" />
+                                  <div>
+                                    <span className="font-bold text-white block">Real-Time Article Live Preview</span>
+                                    <span className="text-[10px] text-slate-300">
+                                      This is how visitors will see this blog post on your website.
+                                    </span>
+                                  </div>
+                                </div>
 
-                                const moveDown = () => {
-                                  if (blkIdx === blocks.length - 1) return;
-                                  const updated = [...blocks];
-                                  const temp = updated[blkIdx + 1];
-                                  updated[blkIdx + 1] = updated[blkIdx];
-                                  updated[blkIdx] = temp;
-                                  updateBlocks(updated);
-                                };
-
-                                const deleteBlock = () => {
-                                  const updated = blocks.filter((_, i) => i !== blkIdx);
-                                  updateBlocks(updated);
-                                };
-
-                                return (
-                                  <div
-                                    key={blk.id || blkIdx}
-                                    className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] space-y-3 relative shadow-xs"
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Device View:</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewDevice("desktop")}
+                                    className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
+                                      previewDevice === "desktop"
+                                        ? "bg-[#C5A059] text-[#0B132B]"
+                                        : "bg-slate-800 text-slate-300 hover:text-white"
+                                    }`}
                                   >
-                                    {/* BLOCK ITEM TOOLBAR HEADER */}
-                                    <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-2 text-xs">
-                                      <div className="flex items-center gap-2">
-                                        <span className="w-5 h-5 rounded-full bg-[#0B132B] text-[#C5A059] font-bold text-[10px] flex items-center justify-center font-mono">
-                                          {blkIdx + 1}
-                                        </span>
-                                        <span className="font-bold text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
-                                          {blk.type === "quickAnswer" && (
-                                            <>
-                                              <Zap className="w-3.5 h-3.5 text-[#C5A059]" /> ⚡ Quick Answer Box
-                                            </>
-                                          )}
-                                          {blk.type === "heading" && (
-                                            <>
-                                              <Heading className="w-3.5 h-3.5 text-blue-600" /> Heading ({blk.level || "H2"})
-                                            </>
-                                          )}
-                                          {blk.type === "paragraph" && (
-                                            <>
-                                              <Type className="w-3.5 h-3.5 text-slate-700" /> Paragraph Text
-                                            </>
-                                          )}
-                                          {blk.type === "table" && (
-                                            <>
-                                              <Table className="w-3.5 h-3.5 text-purple-600" /> Data Table
-                                            </>
-                                          )}
-                                          {blk.type === "image" && (
-                                            <>
-                                              <ImageIcon className="w-3.5 h-3.5 text-emerald-600" /> Image Block
-                                            </>
-                                          )}
-                                          {blk.type === "callout" && (
-                                            <>
-                                              <Info className="w-3.5 h-3.5 text-amber-600" /> Callout / Note
-                                            </>
-                                          )}
-                                        </span>
-                                      </div>
+                                    <Monitor className="w-3.5 h-3.5" /> Desktop
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewDevice("mobile")}
+                                    className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
+                                      previewDevice === "mobile"
+                                        ? "bg-[#C5A059] text-[#0B132B]"
+                                        : "bg-slate-800 text-slate-300 hover:text-white"
+                                    }`}
+                                  >
+                                    <Smartphone className="w-3.5 h-3.5" /> Mobile
+                                  </button>
+                                </div>
+                              </div>
 
-                                      {/* REORDER & DELETE CONTROLS */}
-                                      <div className="flex items-center gap-1">
-                                        <button
-                                          type="button"
-                                          onClick={moveUp}
-                                          disabled={blkIdx === 0}
-                                          className="p-1 rounded bg-white hover:bg-slate-200 text-slate-700 disabled:opacity-30 border border-[#E5E0D8]"
-                                          title="Move Up"
-                                        >
-                                          <ArrowUp className="w-3.5 h-3.5" />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          onClick={moveDown}
-                                          disabled={blkIdx === blocks.length - 1}
-                                          className="p-1 rounded bg-white hover:bg-slate-200 text-slate-700 disabled:opacity-30 border border-[#E5E0D8]"
-                                          title="Move Down"
-                                        >
-                                          <ArrowDown className="w-3.5 h-3.5" />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          onClick={deleteBlock}
-                                          className="p-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 ml-1"
-                                          title="Delete Block"
-                                        >
-                                          <Trash2 className="w-3.5 h-3.5" />
-                                        </button>
+                              {/* PREVIEW CARD CONTAINER */}
+                              <div
+                                className={`mx-auto transition-all duration-300 ${
+                                  previewDevice === "mobile"
+                                    ? "max-w-sm border-4 border-slate-800 rounded-3xl p-3 bg-slate-900 shadow-2xl"
+                                    : "max-w-4xl"
+                                }`}
+                              >
+                                <div className="bg-[#FAF8F5] text-[#0B132B] rounded-2xl overflow-hidden border border-[#E5E0D8] p-4 sm:p-8 space-y-6 shadow-sm">
+                                  {/* PREVIEW HEADER / BREADCRUMB */}
+                                  <nav className="flex items-center gap-2 text-xs text-[#64748B] flex-wrap pb-3 border-b border-[#E5E0D8]">
+                                    <span className="inline-flex items-center gap-1 text-[#0B132B] font-medium">
+                                      <Home className="w-3.5 h-3.5 text-[#C5A059]" /> Home
+                                    </span>
+                                    <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+                                    <span className="text-[#0B132B] font-medium">Blogs</span>
+                                    <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+                                    <span className="text-[#C5A059] font-semibold truncate max-w-[200px]">
+                                      {activeBlog.title || "Untitled Article"}
+                                    </span>
+                                  </nav>
+
+                                  {/* ARTICLE HEADER */}
+                                  <header className="space-y-3">
+                                    <span className="text-[10px] font-bold text-[#C5A059] bg-[#FFFDF5] px-3 py-1 rounded-full border border-[#C5A059]/40 uppercase tracking-widest inline-block">
+                                      {activeBlog.category || "LAW ADMISSIONS"}
+                                    </span>
+                                    <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B132B] leading-tight">
+                                      {activeBlog.title || "Article Title"}
+                                    </h1>
+                                    {activeBlog.excerpt && (
+                                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                                        {activeBlog.excerpt}
+                                      </p>
+                                    )}
+
+                                    <div className="flex items-center gap-3 text-xs text-[#64748B] pt-2 border-t border-[#E5E0D8] flex-wrap">
+                                      <span className="flex items-center gap-1.5 text-[#0B132B] font-semibold">
+                                        <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> Date: {activeBlog.date || new Date().toISOString().split("T")[0]}
+                                      </span>
+                                      <span>•</span>
+                                      <span className="flex items-center gap-1.5 text-[#64748B]">
+                                        <Clock className="w-3.5 h-3.5 text-[#C5A059]" /> {activeBlog.readTime || "~5 min read"}
+                                      </span>
+                                    </div>
+                                  </header>
+
+                                  {/* HERO IMAGE */}
+                                  {activeBlog.image && (
+                                    <div className="relative h-48 sm:h-72 w-full rounded-xl overflow-hidden border border-[#E5E0D8]">
+                                      <img
+                                        src={activeBlog.image}
+                                        alt={activeBlog.title || "Hero Image"}
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </div>
+                                  )}
+
+                                  {/* CONTENT BLOCKS RENDERER */}
+                                  <div className="space-y-6 pt-2 bg-white p-4 sm:p-6 rounded-xl border border-[#E5E0D8]">
+                                    {blocks.map((block: any, idx: number) => {
+                                      if (block.type === "heading") {
+                                        const level = block.level || "h2";
+                                        if (level === "h1") {
+                                          return (
+                                            <h1 key={idx} className="text-xl sm:text-2xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2 pt-2">
+                                              {block.text}
+                                            </h1>
+                                          );
+                                        }
+                                        if (level === "h3") {
+                                          return (
+                                            <h3 key={idx} className="text-sm sm:text-base font-bold font-serif text-[#0B132B] pt-1">
+                                              {block.text}
+                                            </h3>
+                                          );
+                                        }
+                                        return (
+                                          <h2 key={idx} className="text-lg sm:text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2 pt-2">
+                                            {block.text}
+                                          </h2>
+                                        );
+                                      }
+
+                                      if (block.type === "paragraph") {
+                                        return (
+                                          <div key={idx} className="text-xs sm:text-sm text-[#0B132B] leading-relaxed whitespace-pre-line font-sans">
+                                            {block.text}
+                                          </div>
+                                        );
+                                      }
+
+                                      if (block.type === "quickAnswer") {
+                                        return (
+                                          <div key={idx} className="bg-[#FFFDF5] border-l-4 border-[#C5A059] p-4 sm:p-5 rounded-r-xl border-y border-r border-[#E5E0D8] space-y-2">
+                                            <div className="flex items-center gap-2 text-[#C5A059] font-bold text-xs uppercase tracking-wider">
+                                              <Zap className="w-4 h-4 fill-[#C5A059]" /> Quick Answer / Key Summary
+                                            </div>
+                                            <p className="text-xs sm:text-sm text-[#0B132B] leading-relaxed font-medium">
+                                              {block.text}
+                                            </p>
+                                          </div>
+                                        );
+                                      }
+
+                                      if (block.type === "table") {
+                                        const headers = block.headers || [];
+                                        const rows = block.rows || [];
+                                        return (
+                                          <div key={idx} className="space-y-2 pt-2">
+                                            {block.title && (
+                                              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#0B132B]">
+                                                <Table className="w-4 h-4 text-[#C5A059]" /> {block.title}
+                                              </div>
+                                            )}
+                                            <div className="overflow-x-auto border border-[#E5E0D8] rounded-xl">
+                                              <table className="w-full text-left text-xs border-collapse">
+                                                {headers.length > 0 && (
+                                                  <thead>
+                                                    <tr className="bg-[#0B132B] text-white">
+                                                      {headers.map((h: string, hIdx: number) => (
+                                                        <th key={hIdx} className="p-2.5 font-bold uppercase tracking-wider border-r border-slate-700 last:border-0">
+                                                          {h}
+                                                        </th>
+                                                      ))}
+                                                    </tr>
+                                                  </thead>
+                                                )}
+                                                <tbody className="divide-y divide-[#E5E0D8]">
+                                                  {rows.map((row: string[], rIdx: number) => (
+                                                    <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#FAF8F5]"}>
+                                                      {row.map((cell: string, cIdx: number) => (
+                                                        <td key={cIdx} className={`p-2.5 ${cIdx === 0 ? "font-bold text-[#0B132B]" : "text-[#475569]"}`}>
+                                                          {cell}
+                                                        </td>
+                                                      ))}
+                                                    </tr>
+                                                  ))}
+                                                </tbody>
+                                              </table>
+                                            </div>
+                                          </div>
+                                        );
+                                      }
+
+                                      if (block.type === "image") {
+                                        return (
+                                          <div key={idx} className="space-y-2 py-2">
+                                            <div className="relative h-48 sm:h-64 w-full rounded-xl overflow-hidden border border-[#E5E0D8]">
+                                              <img src={block.src} alt={block.alt || "Article Image"} className="w-full h-full object-cover" />
+                                            </div>
+                                            {block.caption && (
+                                              <p className="text-center text-[11px] text-[#64748B] italic">{block.caption}</p>
+                                            )}
+                                          </div>
+                                        );
+                                      }
+
+                                      if (block.type === "callout") {
+                                        return (
+                                          <div key={idx} className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] space-y-1.5">
+                                            {block.title && (
+                                              <div className="flex items-center gap-2 text-xs font-bold text-[#0B132B]">
+                                                <Info className="w-4 h-4 text-[#C5A059]" /> {block.title}
+                                              </div>
+                                            )}
+                                            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{block.text}</p>
+                                          </div>
+                                        );
+                                      }
+
+                                      return null;
+                                    })}
+                                  </div>
+
+                                  {/* BOTTOM FOOTER LINE */}
+                                  <div className="pt-5 border-t border-[#E5E0D8] flex flex-col-reverse sm:flex-row justify-between items-center gap-4 text-xs text-[#64748B]">
+                                    <span className="font-semibold text-[#0B132B] bg-[#FFFDF5] px-3.5 py-2 rounded-lg border border-[#C5A059]/40 flex items-center gap-1.5 self-start sm:self-auto">
+                                      <UserCheck className="w-4 h-4 text-[#C5A059]" /> Published by: <strong className="text-[#0B132B]">{activeBlog.author || "Admissions Office"}</strong>
+                                    </span>
+                                    <span className="px-4 py-2 bg-[#FAF8F5] text-[#0B132B] font-bold rounded-lg border border-[#E5E0D8] text-xs">
+                                      ← Return to All Blogs
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
+                            /* EDIT CONTENT FORM */
+                            <div className="space-y-6">
+                              {/* SECTION 1: SEO METADATA & ARTICLE HEADER SETTINGS */}
+                              <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
+                                <h4 className="font-bold text-xs uppercase tracking-wider text-[#C5A059] border-b border-[#E5E0D8] pb-2 font-serif flex items-center justify-between">
+                                  <span>1. Article Header & Search Engine SEO Metadata</span>
+                                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                    🔍 Google SEO Optimized
+                                  </span>
+                                </h4>
+
+                                <div className="space-y-3 text-xs">
+                                  <div>
+                                    <label className="font-bold text-[#0B132B] block mb-1">Article Title (H1)</label>
+                                    <input
+                                      type="text"
+                                      value={activeBlog.title || ""}
+                                      onChange={(e) => updateBlogField("title", e.target.value)}
+                                      className="w-full p-2.5 border-2 border-[#C5A059]/50 rounded-lg font-bold text-sm bg-white"
+                                    />
+                                  </div>
+
+                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                      <label className="font-bold text-[#0B132B] block mb-1">Permalink / Slug</label>
+                                      <input
+                                        type="text"
+                                        value={activeBlog.slug || activeBlog.id || ""}
+                                        onChange={(e) => updateBlogField("slug", e.target.value)}
+                                        className="w-full p-2.5 border border-[#E5E0D8] rounded-lg font-mono bg-[#FAF8F5]"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="font-bold text-[#0B132B] block mb-1">Category Badge</label>
+                                      <input
+                                        type="text"
+                                        value={activeBlog.category || ""}
+                                        onChange={(e) => updateBlogField("category", e.target.value)}
+                                        className="w-full p-2.5 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
+                                      />
+                                    </div>
+                                  </div>
+
+                                  {/* SEO METADATA HIGHLIGHT BOX */}
+                                  <div className="p-4 bg-emerald-50/80 border border-emerald-300 rounded-xl space-y-3">
+                                    <div className="flex items-center gap-2 border-b border-emerald-200 pb-1.5">
+                                      <Search className="w-4 h-4 text-emerald-700" />
+                                      <label className="font-bold text-xs text-emerald-950 uppercase tracking-wider">
+                                        SEO Meta Tags (Google Search Snippets)
+                                      </label>
+                                    </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                      <div className="md:col-span-2">
+                                        <label className="font-bold text-emerald-950 block mb-1">SEO Title Tag (Meta Title)</label>
+                                        <input
+                                          type="text"
+                                          value={activeBlog.metaTitle || activeBlog.title || ""}
+                                          onChange={(e) => updateBlogField("metaTitle", e.target.value)}
+                                          className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
+                                        />
+                                      </div>
+                                      <div className="md:col-span-2">
+                                        <label className="font-bold text-emerald-950 block mb-1">SEO Meta Description</label>
+                                        <textarea
+                                          rows={2}
+                                          value={activeBlog.metaDescription || activeBlog.excerpt || ""}
+                                          onChange={(e) => updateBlogField("metaDescription", e.target.value)}
+                                          className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
+                                        />
+                                      </div>
+                                      <div>
+                                        <label className="font-bold text-emerald-950 block mb-1">Target Keywords</label>
+                                        <input
+                                          type="text"
+                                          value={activeBlog.metaKeywords || ""}
+                                          onChange={(e) => updateBlogField("metaKeywords", e.target.value)}
+                                          className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
+                                        />
+                                      </div>
+                                      <div>
+                                        <label className="font-bold text-emerald-950 block mb-1">Author Name</label>
+                                        <input
+                                          type="text"
+                                          value={activeBlog.author || ""}
+                                          onChange={(e) => updateBlogField("author", e.target.value)}
+                                          className="w-full p-2 border border-emerald-300 rounded-lg bg-white"
+                                        />
                                       </div>
                                     </div>
+                                  </div>
 
-                                    {/* BLOCK CONTENT FIELDS */}
-
-                                    {/* 1. QUICK ANSWER BLOCK */}
-                                    {blk.type === "quickAnswer" && (
-                                      <div className="bg-[#FFFDF5] p-3 rounded-lg border-l-4 border-[#C5A059] border border-[#E5E0D8] space-y-1">
-                                        <label className="font-bold text-[#0B132B] text-[11px]">
-                                          Quick Summary Box Text (Placed at position #{blkIdx + 1})
-                                        </label>
-                                        <textarea
-                                          rows={3}
-                                          value={blk.text || ""}
-                                          onChange={(e) => {
-                                            const updated = [...blocks];
-                                            updated[blkIdx].text = e.target.value;
-                                            updateBlocks(updated);
-                                          }}
-                                          className="w-full p-2 border border-[#E5E0D8] rounded bg-white text-xs"
+                                  {/* IMAGE & EXCERPT */}
+                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                      <label className="font-bold text-[#0B132B] block mb-1">Featured Hero Image URL</label>
+                                      <div className="flex gap-2">
+                                        <input
+                                          type="text"
+                                          value={activeBlog.image || ""}
+                                          onChange={(e) => updateBlogField("image", e.target.value)}
+                                          className="flex-1 p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
                                         />
-                                      </div>
-                                    )}
-
-                                    {/* 2. HEADING BLOCK */}
-                                    {blk.type === "heading" && (
-                                      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-                                        <div>
-                                          <label className="font-bold text-[#0B132B] block mb-1">Heading Type</label>
-                                          <select
-                                            value={blk.level || "h2"}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].level = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white font-bold"
-                                          >
-                                            <option value="h1">H1 (Main Section)</option>
-                                            <option value="h2">H2 (Sub Header)</option>
-                                            <option value="h3">H3 (Minor Title)</option>
-                                          </select>
-                                        </div>
-                                        <div className="sm:col-span-3">
-                                          <label className="font-bold text-[#0B132B] block mb-1">Heading Text</label>
+                                        <label className="px-3 py-2 bg-[#0B132B] text-[#C5A059] rounded-lg text-xs font-bold cursor-pointer hover:bg-slate-800 transition shrink-0 flex items-center gap-1">
+                                          <Upload className="w-3.5 h-3.5" /> Upload
                                           <input
-                                            type="text"
-                                            value={blk.text || ""}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].text = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white font-serif font-bold"
+                                            type="file"
+                                            accept="image/*"
+                                            className="hidden"
+                                            onChange={(e) =>
+                                              handleFileUpload(e, (url) => updateBlogField("image", url))
+                                            }
                                           />
-                                        </div>
-                                      </div>
-                                    )}
-
-                                    {/* 3. PARAGRAPH BLOCK */}
-                                    {blk.type === "paragraph" && (
-                                      <div>
-                                        <label className="font-bold text-[#0B132B] block mb-1 text-[11px]">
-                                          Paragraph Body Text
                                         </label>
-                                        <textarea
-                                          rows={4}
-                                          value={blk.text || ""}
-                                          onChange={(e) => {
-                                            const updated = [...blocks];
-                                            updated[blkIdx].text = e.target.value;
-                                            updateBlocks(updated);
-                                          }}
-                                          className="w-full p-2.5 border border-[#E5E0D8] rounded bg-white text-xs leading-relaxed"
-                                        />
                                       </div>
-                                    )}
+                                    </div>
+                                    <div>
+                                      <label className="font-bold text-[#0B132B] block mb-1">Estimated Read Time</label>
+                                      <input
+                                        type="text"
+                                        value={activeBlog.readTime || "~10 min read"}
+                                        onChange={(e) => updateBlogField("readTime", e.target.value)}
+                                        className="w-full p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
+                                      />
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <label className="font-bold text-[#0B132B] block mb-1">Short Excerpt / Card Summary</label>
+                                    <textarea
+                                      rows={2}
+                                      value={activeBlog.excerpt || ""}
+                                      onChange={(e) => updateBlogField("excerpt", e.target.value)}
+                                      className="w-full p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
+                                    />
+                                  </div>
+                                </div>
+                              </div>
 
-                                    {/* 4. DATA TABLE BLOCK */}
-                                    {blk.type === "table" && (
-                                      <div className="space-y-3 text-xs bg-white p-3 rounded-lg border border-[#E5E0D8]">
-                                        <div>
-                                          <label className="font-bold text-[#0B132B] block mb-1">Table Title / Headline</label>
-                                          <input
-                                            type="text"
-                                            value={blk.title || ""}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].title = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            placeholder="e.g. 5-Year vs 3-Year Comparison Table"
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-[#FAF8F5] font-bold"
-                                          />
-                                        </div>
+                              {/* SECTION 2: INTERACTIVE BLOCK BUILDER */}
+                              <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5E0D8] pb-3 gap-2">
+                                  <div>
+                                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#C5A059] font-serif flex items-center gap-2">
+                                      <span>2. Dynamic Article Content Block Builder</span>
+                                    </h4>
+                                    <p className="text-[11px] text-[#64748B]">
+                                      Add and reorder elements (Quick Answer, Headings, Paragraphs, Data Tables, Images, Callouts) in any custom sequence you decide.
+                                    </p>
+                                  </div>
+                                  <span className="text-xs font-mono font-bold text-[#0B132B] bg-[#FAF8F5] px-2.5 py-1 rounded border border-[#E5E0D8] shrink-0">
+                                    {blocks.length} Content Blocks
+                                  </span>
+                                </div>
 
-                                        {/* TABLE HEADERS EDIT */}
-                                        <div className="space-y-2">
-                                          <div className="flex items-center justify-between">
-                                            <label className="font-bold text-[#0B132B]">Table Columns (Headers)</label>
+                                {/* BLOCKS LIST */}
+                                <div className="space-y-4">
+                                  {blocks.map((blk: any, blkIdx: number) => {
+                                    const moveUp = () => {
+                                      if (blkIdx === 0) return;
+                                      const updated = [...blocks];
+                                      const temp = updated[blkIdx - 1];
+                                      updated[blkIdx - 1] = updated[blkIdx];
+                                      updated[blkIdx] = temp;
+                                      updateBlocks(updated);
+                                    };
+
+                                    const moveDown = () => {
+                                      if (blkIdx === blocks.length - 1) return;
+                                      const updated = [...blocks];
+                                      const temp = updated[blkIdx + 1];
+                                      updated[blkIdx + 1] = updated[blkIdx];
+                                      updated[blkIdx] = temp;
+                                      updateBlocks(updated);
+                                    };
+
+                                    const deleteBlock = () => {
+                                      const updated = blocks.filter((_, i) => i !== blkIdx);
+                                      updateBlocks(updated);
+                                    };
+
+                                    return (
+                                      <div
+                                        key={blk.id || blkIdx}
+                                        className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] space-y-3 relative shadow-xs"
+                                      >
+                                        {/* BLOCK ITEM TOOLBAR HEADER */}
+                                        <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-2 text-xs">
+                                          <div className="flex items-center gap-2">
+                                            <span className="w-5 h-5 rounded-full bg-[#0B132B] text-[#C5A059] font-bold text-[10px] flex items-center justify-center font-mono">
+                                              {blkIdx + 1}
+                                            </span>
+                                            <span className="font-bold text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
+                                              {blk.type === "quickAnswer" && (
+                                                <>
+                                                  <Zap className="w-3.5 h-3.5 text-[#C5A059]" /> ⚡ Quick Answer Box
+                                                </>
+                                              )}
+                                              {blk.type === "heading" && (
+                                                <>
+                                                  <Heading className="w-3.5 h-3.5 text-blue-600" /> Heading ({blk.level || "H2"})
+                                                </>
+                                              )}
+                                              {blk.type === "paragraph" && (
+                                                <>
+                                                  <Type className="w-3.5 h-3.5 text-slate-700" /> Paragraph Text
+                                                </>
+                                              )}
+                                              {blk.type === "table" && (
+                                                <>
+                                                  <Table className="w-3.5 h-3.5 text-purple-600" /> Data Table
+                                                </>
+                                              )}
+                                              {blk.type === "image" && (
+                                                <>
+                                                  <ImageIcon className="w-3.5 h-3.5 text-emerald-600" /> Image Block
+                                                </>
+                                              )}
+                                              {blk.type === "callout" && (
+                                                <>
+                                                  <Info className="w-3.5 h-3.5 text-amber-600" /> Callout / Note
+                                                </>
+                                              )}
+                                            </span>
+                                          </div>
+
+                                          {/* REORDER & DELETE CONTROLS */}
+                                          <div className="flex items-center gap-1">
                                             <button
                                               type="button"
-                                              onClick={() => {
-                                                const updated = [...blocks];
-                                                const headers = [...(updated[blkIdx].headers || []), "New Column"];
-                                                updated[blkIdx].headers = headers;
-                                                updateBlocks(updated);
-                                              }}
-                                              className="px-2 py-0.5 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
+                                              onClick={moveUp}
+                                              disabled={blkIdx === 0}
+                                              className="p-1 rounded bg-white hover:bg-slate-200 text-slate-700 disabled:opacity-30 border border-[#E5E0D8]"
+                                              title="Move Up"
                                             >
-                                              + Add Column
+                                              <ArrowUp className="w-3.5 h-3.5" />
+                                            </button>
+                                            <button
+                                              type="button"
+                                              onClick={moveDown}
+                                              disabled={blkIdx === blocks.length - 1}
+                                              className="p-1 rounded bg-white hover:bg-slate-200 text-slate-700 disabled:opacity-30 border border-[#E5E0D8]"
+                                              title="Move Down"
+                                            >
+                                              <ArrowDown className="w-3.5 h-3.5" />
+                                            </button>
+                                            <button
+                                              type="button"
+                                              onClick={deleteBlock}
+                                              className="p-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 ml-1"
+                                              title="Delete Block"
+                                            >
+                                              <Trash2 className="w-3.5 h-3.5" />
                                             </button>
                                           </div>
-                                          <div className="flex flex-wrap gap-2">
-                                            {(blk.headers || []).map((h: string, hIdx: number) => (
-                                              <div key={hIdx} className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded border border-[#E5E0D8]">
-                                                <input
-                                                  type="text"
-                                                  value={h}
-                                                  onChange={(e) => {
-                                                    const updated = [...blocks];
-                                                    const newHeaders = [...updated[blkIdx].headers];
-                                                    newHeaders[hIdx] = e.target.value;
-                                                    updated[blkIdx].headers = newHeaders;
-                                                    updateBlocks(updated);
-                                                  }}
-                                                  className="p-1 text-xs border rounded bg-white w-32 font-bold text-[#0B132B]"
-                                                />
+                                        </div>
+
+                                        {/* BLOCK CONTENT FIELDS */}
+
+                                        {/* 1. QUICK ANSWER BLOCK */}
+                                        {blk.type === "quickAnswer" && (
+                                          <div className="bg-[#FFFDF5] p-3 rounded-lg border-l-4 border-[#C5A059] border border-[#E5E0D8] space-y-1">
+                                            <label className="font-bold text-[#0B132B] text-[11px]">
+                                              Quick Summary Box Text (Placed at position #{blkIdx + 1})
+                                            </label>
+                                            <textarea
+                                              rows={3}
+                                              value={blk.text || ""}
+                                              onChange={(e) => {
+                                                const updated = [...blocks];
+                                                updated[blkIdx].text = e.target.value;
+                                                updateBlocks(updated);
+                                              }}
+                                              className="w-full p-2 border border-[#E5E0D8] rounded bg-white text-xs"
+                                            />
+                                          </div>
+                                        )}
+
+                                        {/* 2. HEADING BLOCK */}
+                                        {blk.type === "heading" && (
+                                          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                                            <div>
+                                              <label className="font-bold text-[#0B132B] block mb-1">Heading Type</label>
+                                              <select
+                                                value={blk.level || "h2"}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].level = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-white font-bold"
+                                              >
+                                                <option value="h1">H1 (Main Section)</option>
+                                                <option value="h2">H2 (Sub Header)</option>
+                                                <option value="h3">H3 (Minor Title)</option>
+                                              </select>
+                                            </div>
+                                            <div className="sm:col-span-3">
+                                              <label className="font-bold text-[#0B132B] block mb-1">Heading Text</label>
+                                              <input
+                                                type="text"
+                                                value={blk.text || ""}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].text = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-white font-serif font-bold"
+                                              />
+                                            </div>
+                                          </div>
+                                        )}
+
+                                        {/* 3. PARAGRAPH BLOCK */}
+                                        {blk.type === "paragraph" && (
+                                          <div>
+                                            <label className="font-bold text-[#0B132B] block mb-1 text-[11px]">
+                                              Paragraph Body Text
+                                            </label>
+                                            <textarea
+                                              rows={4}
+                                              value={blk.text || ""}
+                                              onChange={(e) => {
+                                                const updated = [...blocks];
+                                                updated[blkIdx].text = e.target.value;
+                                                updateBlocks(updated);
+                                              }}
+                                              className="w-full p-2.5 border border-[#E5E0D8] rounded bg-white text-xs leading-relaxed"
+                                            />
+                                          </div>
+                                        )}
+
+                                        {/* 4. DATA TABLE BLOCK */}
+                                        {blk.type === "table" && (
+                                          <div className="space-y-3 text-xs bg-white p-3 rounded-lg border border-[#E5E0D8]">
+                                            <div>
+                                              <label className="font-bold text-[#0B132B] block mb-1">Table Title / Headline</label>
+                                              <input
+                                                type="text"
+                                                value={blk.title || ""}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].title = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                placeholder="e.g. 5-Year vs 3-Year Comparison Table"
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-[#FAF8F5] font-bold"
+                                              />
+                                            </div>
+
+                                            {/* TABLE HEADERS EDIT */}
+                                            <div className="space-y-2">
+                                              <div className="flex items-center justify-between">
+                                                <label className="font-bold text-[#0B132B]">Table Columns (Headers)</label>
                                                 <button
                                                   type="button"
                                                   onClick={() => {
                                                     const updated = [...blocks];
-                                                    const newHeaders = updated[blkIdx].headers.filter((_: any, i: number) => i !== hIdx);
-                                                    updated[blkIdx].headers = newHeaders;
+                                                    const headers = [...(updated[blkIdx].headers || []), "New Column"];
+                                                    updated[blkIdx].headers = headers;
                                                     updateBlocks(updated);
                                                   }}
-                                                  className="text-rose-600 font-bold px-1 text-[10px]"
+                                                  className="px-2 py-0.5 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
                                                 >
-                                                  ×
+                                                  + Add Column
                                                 </button>
                                               </div>
-                                            ))}
-                                          </div>
-                                        </div>
-
-                                        {/* TABLE ROWS EDIT */}
-                                        <div className="space-y-2 pt-2 border-t border-[#E5E0D8]">
-                                          <div className="flex items-center justify-between">
-                                            <label className="font-bold text-[#0B132B]">Table Data Rows (Grid)</label>
-                                            <button
-                                              type="button"
-                                              onClick={() => {
-                                                const updated = [...blocks];
-                                                const colsCount = (updated[blkIdx].headers || ["Col 1", "Col 2"]).length;
-                                                const newRow = Array(colsCount).fill("Cell Data");
-                                                const rows = [...(updated[blkIdx].rows || []), newRow];
-                                                updated[blkIdx].rows = rows;
-                                                updateBlocks(updated);
-                                              }}
-                                              className="px-2 py-0.5 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
-                                            >
-                                              + Add Row
-                                            </button>
-                                          </div>
-
-                                          <div className="space-y-2 max-h-60 overflow-y-auto">
-                                            {(blk.rows || []).map((row: string[], rIdx: number) => (
-                                              <div key={rIdx} className="p-2 bg-[#FAF8F5] rounded border border-[#E5E0D8] space-y-1">
-                                                <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
-                                                  <span>Row #{rIdx + 1}</span>
-                                                  <button
-                                                    type="button"
-                                                    onClick={() => {
-                                                      const updated = [...blocks];
-                                                      const newRows = updated[blkIdx].rows.filter((_: any, i: number) => i !== rIdx);
-                                                      updated[blkIdx].rows = newRows;
-                                                      updateBlocks(updated);
-                                                    }}
-                                                    className="text-rose-600 hover:underline"
-                                                  >
-                                                    Remove Row
-                                                  </button>
-                                                </div>
-                                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                                  {row.map((cell: string, cIdx: number) => (
+                                              <div className="flex flex-wrap gap-2">
+                                                {(blk.headers || []).map((h: string, hIdx: number) => (
+                                                  <div key={hIdx} className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded border border-[#E5E0D8]">
                                                     <input
-                                                      key={cIdx}
                                                       type="text"
-                                                      value={cell}
+                                                      value={h}
                                                       onChange={(e) => {
                                                         const updated = [...blocks];
-                                                        const newRows = [...updated[blkIdx].rows];
-                                                        const newCells = [...newRows[rIdx]];
-                                                        newCells[cIdx] = e.target.value;
-                                                        newRows[rIdx] = newCells;
-                                                        updated[blkIdx].rows = newRows;
+                                                        const newHeaders = [...updated[blkIdx].headers];
+                                                        newHeaders[hIdx] = e.target.value;
+                                                        updated[blkIdx].headers = newHeaders;
                                                         updateBlocks(updated);
                                                       }}
-                                                      placeholder={`Col #${cIdx + 1}`}
-                                                      className="p-1.5 border border-[#E5E0D8] rounded bg-white text-xs"
+                                                      className="p-1 text-xs border rounded bg-white w-32 font-bold text-[#0B132B]"
                                                     />
-                                                  ))}
-                                                </div>
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => {
+                                                        const updated = [...blocks];
+                                                        const newHeaders = updated[blkIdx].headers.filter((_: any, i: number) => i !== hIdx);
+                                                        updated[blkIdx].headers = newHeaders;
+                                                        updateBlocks(updated);
+                                                      }}
+                                                      className="text-rose-600 font-bold px-1 text-[10px]"
+                                                    >
+                                                      ×
+                                                    </button>
+                                                  </div>
+                                                ))}
                                               </div>
-                                            ))}
-                                          </div>
-                                        </div>
-                                      </div>
-                                    )}
+                                            </div>
 
-                                    {/* 5. IMAGE BLOCK */}
-                                    {blk.type === "image" && (
-                                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                        <div className="sm:col-span-2">
-                                          <label className="font-bold text-[#0B132B] block mb-1">Image URL</label>
-                                          <div className="flex gap-2">
-                                            <input
-                                              type="text"
-                                              value={blk.src || ""}
-                                              onChange={(e) => {
-                                                const updated = [...blocks];
-                                                updated[blkIdx].src = e.target.value;
-                                                updateBlocks(updated);
-                                              }}
-                                              className="flex-1 p-2 border border-[#E5E0D8] rounded bg-white"
-                                            />
-                                            <label className="px-3 py-1.5 bg-[#0B132B] text-[#C5A059] rounded text-xs font-bold cursor-pointer hover:bg-slate-800 shrink-0 flex items-center gap-1">
-                                              <Upload className="w-3.5 h-3.5" /> Upload
-                                              <input
-                                                type="file"
-                                                accept="image/*"
-                                                className="hidden"
-                                                onChange={(e) =>
-                                                  handleFileUpload(e, (url) => {
+                                            {/* TABLE ROWS EDIT */}
+                                            <div className="space-y-2 pt-2 border-t border-[#E5E0D8]">
+                                              <div className="flex items-center justify-between">
+                                                <label className="font-bold text-[#0B132B]">Table Data Rows (Grid)</label>
+                                                <button
+                                                  type="button"
+                                                  onClick={() => {
                                                     const updated = [...blocks];
-                                                    updated[blkIdx].src = url;
+                                                    const colsCount = (updated[blkIdx].headers || ["Col 1", "Col 2"]).length;
+                                                    const newRow = Array(colsCount).fill("Cell Data");
+                                                    const rows = [...(updated[blkIdx].rows || []), newRow];
+                                                    updated[blkIdx].rows = rows;
                                                     updateBlocks(updated);
-                                                  })
-                                                }
-                                              />
-                                            </label>
+                                                  }}
+                                                  className="px-2 py-0.5 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
+                                                >
+                                                  + Add Row
+                                                </button>
+                                              </div>
+
+                                              <div className="space-y-2 max-h-60 overflow-y-auto">
+                                                {(blk.rows || []).map((row: string[], rIdx: number) => (
+                                                  <div key={rIdx} className="p-2 bg-[#FAF8F5] rounded border border-[#E5E0D8] space-y-1">
+                                                    <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
+                                                      <span>Row #{rIdx + 1}</span>
+                                                      <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                          const updated = [...blocks];
+                                                          const newRows = updated[blkIdx].rows.filter((_: any, i: number) => i !== rIdx);
+                                                          updated[blkIdx].rows = newRows;
+                                                          updateBlocks(updated);
+                                                        }}
+                                                        className="text-rose-600 hover:underline"
+                                                      >
+                                                        Remove Row
+                                                      </button>
+                                                    </div>
+                                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                                      {row.map((cell: string, cIdx: number) => (
+                                                        <input
+                                                          key={cIdx}
+                                                          type="text"
+                                                          value={cell}
+                                                          onChange={(e) => {
+                                                            const updated = [...blocks];
+                                                            const newRows = [...updated[blkIdx].rows];
+                                                            const newCells = [...newRows[rIdx]];
+                                                            newCells[cIdx] = e.target.value;
+                                                            newRows[rIdx] = newCells;
+                                                            updated[blkIdx].rows = newRows;
+                                                            updateBlocks(updated);
+                                                          }}
+                                                          placeholder={`Col #${cIdx + 1}`}
+                                                          className="p-1.5 border border-[#E5E0D8] rounded bg-white text-xs"
+                                                        />
+                                                      ))}
+                                                    </div>
+                                                  </div>
+                                                ))}
+                                              </div>
+                                            </div>
                                           </div>
-                                        </div>
-                                        <div>
-                                          <label className="font-bold text-[#0B132B] block mb-1">Caption</label>
-                                          <input
-                                            type="text"
-                                            value={blk.caption || ""}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].caption = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            placeholder="Image subtitle caption"
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white"
-                                          />
-                                        </div>
-                                        <div>
-                                          <label className="font-bold text-[#0B132B] block mb-1">Alt Text</label>
-                                          <input
-                                            type="text"
-                                            value={blk.alt || ""}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].alt = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            placeholder="Image descriptive alt text"
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white"
-                                          />
-                                        </div>
-                                      </div>
-                                    )}
+                                        )}
 
-                                    {/* 6. CALLOUT BLOCK */}
-                                    {blk.type === "callout" && (
-                                      <div className="space-y-2 text-xs bg-[#FAF8F5] p-3 rounded-lg border border-[#E5E0D8]">
-                                        <div>
-                                          <label className="font-bold text-[#0B132B] block mb-1">Callout Title</label>
-                                          <input
-                                            type="text"
-                                            value={blk.title || ""}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].title = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            placeholder="e.g. Important Admission Rule"
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white font-bold"
-                                          />
-                                        </div>
-                                        <div>
-                                          <label className="font-bold text-[#0B132B] block mb-1">Callout Text</label>
-                                          <textarea
-                                            rows={2}
-                                            value={blk.text || ""}
-                                            onChange={(e) => {
-                                              const updated = [...blocks];
-                                              updated[blkIdx].text = e.target.value;
-                                              updateBlocks(updated);
-                                            }}
-                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white"
-                                          />
-                                        </div>
+                                        {/* 5. IMAGE BLOCK */}
+                                        {blk.type === "image" && (
+                                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                            <div className="sm:col-span-2">
+                                              <label className="font-bold text-[#0B132B] block mb-1">Image URL</label>
+                                              <div className="flex gap-2">
+                                                <input
+                                                  type="text"
+                                                  value={blk.src || ""}
+                                                  onChange={(e) => {
+                                                    const updated = [...blocks];
+                                                    updated[blkIdx].src = e.target.value;
+                                                    updateBlocks(updated);
+                                                  }}
+                                                  className="flex-1 p-2 border border-[#E5E0D8] rounded bg-white"
+                                                />
+                                                <label className="px-3 py-1.5 bg-[#0B132B] text-[#C5A059] rounded text-xs font-bold cursor-pointer hover:bg-slate-800 shrink-0 flex items-center gap-1">
+                                                  <Upload className="w-3.5 h-3.5" /> Upload
+                                                  <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    className="hidden"
+                                                    onChange={(e) =>
+                                                      handleFileUpload(e, (url) => {
+                                                        const updated = [...blocks];
+                                                        updated[blkIdx].src = url;
+                                                        updateBlocks(updated);
+                                                      })
+                                                    }
+                                                  />
+                                                </label>
+                                              </div>
+                                            </div>
+                                            <div>
+                                              <label className="font-bold text-[#0B132B] block mb-1">Caption</label>
+                                              <input
+                                                type="text"
+                                                value={blk.caption || ""}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].caption = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                placeholder="Image subtitle caption"
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-white"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="font-bold text-[#0B132B] block mb-1">Alt Text</label>
+                                              <input
+                                                type="text"
+                                                value={blk.alt || ""}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].alt = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                placeholder="Image descriptive alt text"
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-white"
+                                              />
+                                            </div>
+                                          </div>
+                                        )}
+
+                                        {/* 6. CALLOUT BLOCK */}
+                                        {blk.type === "callout" && (
+                                          <div className="space-y-2 text-xs bg-[#FAF8F5] p-3 rounded-lg border border-[#E5E0D8]">
+                                            <div>
+                                              <label className="font-bold text-[#0B132B] block mb-1">Callout Title</label>
+                                              <input
+                                                type="text"
+                                                value={blk.title || ""}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].title = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                placeholder="e.g. Important Admission Rule"
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-white font-bold"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="font-bold text-[#0B132B] block mb-1">Callout Text</label>
+                                              <textarea
+                                                rows={2}
+                                                value={blk.text || ""}
+                                                onChange={(e) => {
+                                                  const updated = [...blocks];
+                                                  updated[blkIdx].text = e.target.value;
+                                                  updateBlocks(updated);
+                                                }}
+                                                className="w-full p-2 border border-[#E5E0D8] rounded bg-white"
+                                              />
+                                            </div>
+                                          </div>
+                                        )}
                                       </div>
-                                    )}
+                                    );
+                                  })}
+                                </div>
+
+                                {/* + ADD NEW BLOCK TOOLBAR */}
+                                <div className="pt-4 border-t border-[#E5E0D8] space-y-2">
+                                  <label className="font-bold text-xs uppercase tracking-wider text-[#0B132B] block">
+                                    + Add Content Block to Article:
+                                  </label>
+                                  <div className="flex flex-wrap gap-2 text-xs">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateBlocks([
+                                          ...blocks,
+                                          { id: `blk-${Date.now()}`, type: "heading", level: "h2", text: "New H2 Heading" },
+                                        ])
+                                      }
+                                      className="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold rounded-lg border border-blue-200 flex items-center gap-1"
+                                    >
+                                      <Heading className="w-3.5 h-3.5 text-blue-600" /> + Heading (H2/H3)
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateBlocks([
+                                          ...blocks,
+                                          { id: `blk-${Date.now()}`, type: "paragraph", text: "New paragraph body text..." },
+                                        ])
+                                      }
+                                      className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold rounded-lg border border-slate-300 flex items-center gap-1"
+                                    >
+                                      <Type className="w-3.5 h-3.5 text-slate-700" /> + Paragraph Text
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateBlocks([
+                                          ...blocks,
+                                          { id: `blk-${Date.now()}`, type: "quickAnswer", text: "Quick summary key answer box..." },
+                                        ])
+                                      }
+                                      className="px-3 py-2 bg-[#FFFDF5] hover:bg-amber-100 text-amber-950 font-bold rounded-lg border border-[#C5A059] flex items-center gap-1"
+                                    >
+                                      <Zap className="w-3.5 h-3.5 text-[#C5A059]" /> + Quick Answer Box
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateBlocks([
+                                          ...blocks,
+                                          {
+                                            id: `blk-${Date.now()}`,
+                                            type: "table",
+                                            title: "New Comparison Table",
+                                            headers: ["Parameter", "Details", "Notes"],
+                                            rows: [
+                                              ["Item 1", "Value 1", "Note 1"],
+                                              ["Item 2", "Value 2", "Note 2"],
+                                            ],
+                                          },
+                                        ])
+                                      }
+                                      className="px-3 py-2 bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold rounded-lg border border-purple-200 flex items-center gap-1"
+                                    >
+                                      <Table className="w-3.5 h-3.5 text-purple-600" /> + Data Table
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateBlocks([
+                                          ...blocks,
+                                          {
+                                            id: `blk-${Date.now()}`,
+                                            type: "image",
+                                            src: "/images/students_campus.png",
+                                            caption: "Campus view",
+                                            alt: "Campus photo",
+                                          },
+                                        ])
+                                      }
+                                      className="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold rounded-lg border border-emerald-200 flex items-center gap-1"
+                                    >
+                                      <ImageIcon className="w-3.5 h-3.5 text-emerald-600" /> + Image Block
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateBlocks([
+                                          ...blocks,
+                                          { id: `blk-${Date.now()}`, type: "callout", title: "Important Notice", text: "Callout text details..." },
+                                        ])
+                                      }
+                                      className="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-lg border border-amber-200 flex items-center gap-1"
+                                    >
+                                      <Info className="w-3.5 h-3.5 text-amber-600" /> + Callout / Note Box
+                                    </button>
                                   </div>
-                                );
-                              })}
-                            </div>
-
-                            {/* + ADD NEW BLOCK TOOLBAR */}
-                            <div className="pt-4 border-t border-[#E5E0D8] space-y-2">
-                              <label className="font-bold text-xs uppercase tracking-wider text-[#0B132B] block">
-                                + Add Content Block to Article:
-                              </label>
-                              <div className="flex flex-wrap gap-2 text-xs">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateBlocks([
-                                      ...blocks,
-                                      { id: `blk-${Date.now()}`, type: "heading", level: "h2", text: "New H2 Heading" },
-                                    ])
-                                  }
-                                  className="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold rounded-lg border border-blue-200 flex items-center gap-1"
-                                >
-                                  <Heading className="w-3.5 h-3.5 text-blue-600" /> + Heading (H2/H3)
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateBlocks([
-                                      ...blocks,
-                                      { id: `blk-${Date.now()}`, type: "paragraph", text: "New paragraph body text..." },
-                                    ])
-                                  }
-                                  className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold rounded-lg border border-slate-300 flex items-center gap-1"
-                                >
-                                  <Type className="w-3.5 h-3.5 text-slate-700" /> + Paragraph Text
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateBlocks([
-                                      ...blocks,
-                                      { id: `blk-${Date.now()}`, type: "quickAnswer", text: "Quick summary key answer box..." },
-                                    ])
-                                  }
-                                  className="px-3 py-2 bg-[#FFFDF5] hover:bg-amber-100 text-amber-950 font-bold rounded-lg border border-[#C5A059] flex items-center gap-1"
-                                >
-                                  <Zap className="w-3.5 h-3.5 text-[#C5A059]" /> + Quick Answer Box
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateBlocks([
-                                      ...blocks,
-                                      {
-                                        id: `blk-${Date.now()}`,
-                                        type: "table",
-                                        title: "New Comparison Table",
-                                        headers: ["Parameter", "Details", "Notes"],
-                                        rows: [
-                                          ["Item 1", "Value 1", "Note 1"],
-                                          ["Item 2", "Value 2", "Note 2"],
-                                        ],
-                                      },
-                                    ])
-                                  }
-                                  className="px-3 py-2 bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold rounded-lg border border-purple-200 flex items-center gap-1"
-                                >
-                                  <Table className="w-3.5 h-3.5 text-purple-600" /> + Data Table
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateBlocks([
-                                      ...blocks,
-                                      {
-                                        id: `blk-${Date.now()}`,
-                                        type: "image",
-                                        src: "/images/students_campus.png",
-                                        caption: "Campus view",
-                                        alt: "Campus photo",
-                                      },
-                                    ])
-                                  }
-                                  className="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold rounded-lg border border-emerald-200 flex items-center gap-1"
-                                >
-                                  <ImageIcon className="w-3.5 h-3.5 text-emerald-600" /> + Image Block
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateBlocks([
-                                      ...blocks,
-                                      { id: `blk-${Date.now()}`, type: "callout", title: "Important Notice", text: "Callout text details..." },
-                                    ])
-                                  }
-                                  className="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-lg border border-amber-200 flex items-center gap-1"
-                                >
-                                  <Info className="w-3.5 h-3.5 text-amber-600" /> + Callout / Note Box
-                                </button>
+                                </div>
                               </div>
                             </div>
-                          </div>
+                          )}
                         </div>
                       );
                     })()
@@ -2145,15 +2700,14 @@ export default function SecretCmsModal({
               ← Back to Section Dashboard
             </button>
 
-            <div className="flex items-center gap-3">
+            {["applications_view", "enquiries_view"].includes(selectedSection) ? (
               <button
-                onClick={handleDownloadJson}
-                className="px-4 py-2.5 rounded border border-[#C5A059]/40 text-[#C5A059] hover:bg-[#C5A059]/10 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition"
-                title="Download updated JSON file to commit to git manually"
+                onClick={() => fetchSectionData(selectedSection)}
+                className="gold-btn px-6 py-2.5 rounded font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg"
               >
-                📥 Download JSON
+                🔄 Refresh Records
               </button>
-
+            ) : (
               <button
                 onClick={handleSaveSection}
                 disabled={saving}
@@ -2162,7 +2716,7 @@ export default function SecretCmsModal({
                 <Save className="w-4 h-4" />
                 {saving ? "Saving..." : "Save Live Updates"}
               </button>
-            </div>
+            )}
           </div>
         )}
       </div>

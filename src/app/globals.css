@@ -80,3 +80,46 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #b38f4d;
 }
+
+/* NoPaperForms Widget UI Color Overrides */
+.npfWidgetButton {
+  background-color: #c5a059 !important;
+  color: #ffffff !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.npfWidgetButton:hover {
+  background-color: #b38f4d !important;
+}
+
+.npfWidgetButton.bg-white {
+  background-color: #ffffff !important;
+  color: #0b132b !important;
+  border: 1px solid #e5e0d8 !important;
+}
+
+.npfWidgetButton.bg-white:hover {
+  background-color: #faf8f5 !important;
+  color: #c5a059 !important;
+}
+
+/* Ensure NoPaperForms Iframe fits form neatly without big gaps */
+.npf_wgts iframe {
+  width: 100% !important;
+  min-height: 650px !important;
+}
+
+/* Hide NoPaperForms floating 'N' symbol, badges & watermarks */
+#npf-widget-button,
+.npf-widget-button,
+.npf-widget-icon,
+div[class*="npf-widget-icon"],
+.npf_logo,
+.npf-powered-by,
+img[src*="nopaperforms"],
+div[id*="npf"] img,
+a[href*="nopaperforms"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

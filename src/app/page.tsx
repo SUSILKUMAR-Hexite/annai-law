@@ -8,36 +8,14 @@ import Footer from "@/components/Footer";
 import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
-
-// Import Initial Data Files as Fallback Defaults
-import defaultSite from "../data/site.json";
-import defaultProgrammes from "../data/programmes.json";
-import defaultBlogs from "../data/blogs.json";
-import defaultNews from "../data/news.json";
-import defaultEvents from "../data/events.json";
-import defaultGallery from "../data/gallery.json";
-import defaultFaqs from "../data/faqs.json";
-
 import {
-  Scale,
   GraduationCap,
-  BookOpen,
-  Award,
-  ShieldCheck,
   Building,
   Users,
-  CheckCircle2,
+  Scale,
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Calendar,
-  Sparkles,
-  Phone,
-  MessageSquare,
-  FileText,
-  Clock,
-  Compass,
-  MapPin,
 } from "lucide-react";
 
 export default function Home() {
@@ -47,13 +25,65 @@ export default function Home() {
   const [activeCampusFilter, setActiveCampusFilter] = useState("All");
 
   // Dynamic Live State loaded from Server APIs
-  const [siteData, setSiteData] = useState(defaultSite);
-  const [programmesData, setProgrammesData] = useState(defaultProgrammes);
-  const [blogsData, setBlogsData] = useState(defaultBlogs);
-  const [newsData, setNewsData] = useState(defaultNews);
-  const [eventsData, setEventsData] = useState(defaultEvents);
-  const [galleryData, setGalleryData] = useState(defaultGallery);
-  const [faqsData, setFaqsData] = useState(defaultFaqs);
+  const [siteData, setSiteData] = useState<any>({
+    hero: {
+      tagline: "ACADEMIC EXCELLENCE & LEGAL ADVOCACY",
+      title: "Empowering Legal Minds of Tomorrow",
+      subhead: "Annai College of Law offers quality legal education with court-focused training and career guidance.",
+      exploreCoursesCta: "Explore Courses",
+      applyNowCta: "Apply Now",
+      highlights: [
+        "5-Year B.A. LL.B. (Hons.)",
+        "3-Year LL.B. (Hons.)",
+        "Moot Court Advocacy",
+        "Legal Aid Cell"
+      ]
+    },
+    about: { sectionTag: "About Annai College of Law", headline: "Transforming passion into legal mastery", paragraph1: "Annai College of Law is dedicated to academic excellence in legal education.", paragraph2: "Our practical moot court sessions prepare students for litigation.", ctaText: "Learn More About Us" },
+    whyChoose: { sectionTag: "Why Choose Us", headline: "6 Pillars of Legal Education", cards: [] }
+  });
+  const [programmesData, setProgrammesData] = useState<any[]>([]);
+  const [newsData, setNewsData] = useState<any[]>([]);
+  const [eventsData, setEventsData] = useState<any[]>([]);
+  const [galleryData, setGalleryData] = useState<any[]>([
+    {
+      title: "Law College Campus Grounds",
+      desc: "Lush green palms and South Indian academic block at Annai College of Law",
+      category: "Campus",
+      image: "/images/students_campus.png"
+    },
+    {
+      title: "Moot Court Hall Advocacy",
+      desc: "Tamil law students practicing advocacy in formal advocate gowns",
+      category: "Moot Court",
+      image: "/images/moot_court.png"
+    },
+    {
+      title: "Comprehensive Law Library",
+      desc: "Extensive collection of Indian Law Reports and law journals",
+      category: "Library",
+      image: "/images/library.png"
+    },
+    {
+      title: "Interactive Lecture Hall",
+      desc: "Modern law lecture hall with South Indian law faculty and students",
+      category: "Classrooms",
+      image: "/images/lecture_hall.png"
+    },
+    {
+      title: "Aerial View of Campus",
+      desc: "Serene campus in Tamil Nadu with green palm groves and sports grounds",
+      category: "Campus",
+      image: "/images/campus_aerial.png"
+    },
+    {
+      title: "Academic Block Entrance",
+      desc: "Traditional South Indian architecture with red-tiled roofs and stone archways",
+      category: "Campus",
+      image: "/images/academic_block.png"
+    }
+  ]);
+  const [faqsData, setFaqsData] = useState<any>({ quickAnswer: "", items: [] });
 
   // Fetch dynamic content from server API
   const fetchAllCmsData = async () => {
@@ -63,14 +93,13 @@ export default function Home() {
       if (result.success && result.data) {
         if (result.data.site) setSiteData(result.data.site);
         if (result.data.programmes) setProgrammesData(result.data.programmes);
-        if (result.data.blogs) setBlogsData(result.data.blogs);
         if (result.data.news) setNewsData(result.data.news);
         if (result.data.events) setEventsData(result.data.events);
         if (result.data.gallery) setGalleryData(result.data.gallery);
         if (result.data.faqs) setFaqsData(result.data.faqs);
       }
     } catch (err) {
-      console.log("Using default JSON fallback content");
+      console.log("Using default fallback content");
     }
   };
 
@@ -91,53 +120,55 @@ export default function Home() {
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
       />
 
-      {/* Hero Section */}
-      <section className="relative bg-[#0B132B] text-white py-24 lg:py-32 overflow-hidden border-b border-amber-600/20">
-        <div className="absolute inset-0 z-0 opacity-35">
-          <Image
-            src="/images/students_campus.png"
-            alt="Law college campus building with students in formal attire at golden hour"
-            fill
-            className="object-cover object-top"
-            priority
-          />
+      {/* Hero Section - Fully Responsive across Mobile, Laptops & Desktops */}
+      <section className="relative bg-[#0B132B] text-white pt-12 pb-16 sm:pt-16 sm:pb-20 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28 xl:pt-28 xl:pb-32 min-h-[420px] sm:min-h-[500px] lg:min-h-[580px] xl:min-h-[640px] flex items-center overflow-hidden border-b border-amber-600/20 w-full">
+        {/* Responsive Background Video Container */}
+        <div className="absolute inset-0 z-0 opacity-80 overflow-hidden pointer-events-none">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover object-center transform-gpu scale-105 pointer-events-none select-none"
+          >
+            <source src="/videos/law%20final.mp4" type="video/mp4" />
+            <source src="/videos/law final.mp4" type="video/mp4" />
+          </video>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B] via-[#0B132B]/85 to-[#0B132B]/60 z-0" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl space-y-6">
-            <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest block">
+        {/* Dynamic Dark Gradient Overlay for Maximum Readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-[#0B132B]/45 to-[#0B132B]/30 z-0 pointer-events-none" />
+
+        {/* Hero Content Container */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl space-y-4 sm:space-y-6">
+            <span className="text-[11px] sm:text-xs font-bold text-[#C5A059] uppercase tracking-widest block drop-shadow">
               {siteData.hero.tagline}
             </span>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold font-serif leading-tight tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-serif leading-tight tracking-tight text-white drop-shadow-md">
               {siteData.hero.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-light">
+            <p className="text-sm sm:text-base md:text-lg text-slate-100 leading-relaxed max-w-2xl font-light drop-shadow">
               {siteData.hero.subhead}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
               <Link
                 href="/courses"
-                className="gold-btn px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider shadow-lg"
+                className="gold-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg"
               >
                 {siteData.hero.exploreCoursesCta}
               </Link>
               <button
+                type="button"
                 onClick={() => setIsApplyModalOpen(true)}
-                className="px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider border border-white text-white hover:bg-white hover:text-[#0B132B] transition"
+                className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-white text-white hover:bg-white hover:text-[#0B132B] transition"
               >
                 {siteData.hero.applyNowCta}
               </button>
-            </div>
-
-            {/* Bottom Hero Feature Bar */}
-            <div className="pt-12 border-t border-slate-700/60 grid grid-cols-2 md:grid-cols-6 gap-4 text-[11px] sm:text-xs text-slate-200 font-bold uppercase tracking-wider">
-              {siteData.hero.highlights.map((item, idx) => (
-                <div key={idx}>{item}</div>
-              ))}
             </div>
           </div>
         </div>
@@ -149,11 +180,11 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] transition">
               <div className="w-12 h-12 rounded-lg bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center shrink-0">
-                <GraduationCap className="w-6 h-6" />
+                <Scale className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Academic Excellence</h3>
-                <p className="text-xs text-[#64748B] mt-1">Structured legal curriculum</p>
+                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Clinical Legal Exposure</h3>
+                <p className="text-xs text-[#64748B] mt-1">Court drafting & advocacy workshops</p>
               </div>
             </div>
 
@@ -162,8 +193,8 @@ export default function Home() {
                 <Building className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Campus</h3>
-                <p className="text-xs text-[#64748B] mt-1">Library, moot court & classrooms</p>
+                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Campus Infrastructure</h3>
+                <p className="text-xs text-[#64748B] mt-1">Law library, moot court & classrooms</p>
               </div>
             </div>
 
@@ -172,8 +203,8 @@ export default function Home() {
                 <Users className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Student Development</h3>
-                <p className="text-xs text-[#64748B] mt-1">Legal aid, clubs & seminars</p>
+                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Student Legal Aid</h3>
+                <p className="text-xs text-[#64748B] mt-1">Legal aid cell, clubs & seminars</p>
               </div>
             </div>
           </div>
@@ -190,6 +221,7 @@ export default function Home() {
                 alt="Aerial view of the college campus with lawns and academic buildings"
                 fill
                 className="object-cover"
+                unoptimized
               />
             </div>
 
@@ -237,7 +269,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {siteData.whyChoose.cards.map((card, idx) => (
+            {siteData.whyChoose.cards.map((card: any, idx: number) => (
               <div
                 key={idx}
                 className="bg-white p-8 rounded-xl border border-[#E5E0D8] shadow-sm space-y-4 hover:border-[#C5A059] hover:shadow-md transition"
@@ -268,7 +300,14 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            className={`grid grid-cols-1 ${programmesData.length === 1
+              ? "max-w-xl mx-auto"
+              : programmesData.length === 2
+                ? "md:grid-cols-2 max-w-5xl mx-auto"
+                : "md:grid-cols-3"
+              } gap-8`}
+          >
             {programmesData.map((prog) => (
               <div
                 key={prog.id}
@@ -306,7 +345,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5-Step Admissions Stepper */}
+      {/* 4-Step Admission Process Stepper */}
       <section className="py-20 bg-[#0B132B] text-white border-t border-b border-amber-600/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -314,30 +353,45 @@ export default function Home() {
               Admissions
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-serif text-white">
-              How to apply for law admission
+              Admission Process
             </h2>
             <p className="text-xs sm:text-sm text-slate-300">
-              Five clear steps to secure your seat at Annai College of Law.
+              Four clear steps to secure your seat at Annai College of Law.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { step: "01", title: "Explore Courses", desc: "Choose 5-Year Integrated or 3-Year LL.B." },
-              { step: "02", title: "Check Eligibility", desc: "Verify Class 12 / Graduate degree marks" },
-              { step: "03", title: "Prepare Documents", desc: "Gather mark sheets, TC & certificates" },
-              { step: "04", title: "Apply", desc: "Submit application online or on campus" },
-              { step: "05", title: "Counselling", desc: "Seat allocation & document verification" },
+              {
+                step: "01",
+                title: "Online Application",
+                desc: "Submit your application through the official application portal.",
+              },
+              {
+                step: "02",
+                title: "Application Scrutiny",
+                desc: "Your application will be reviewed by the Selection Committee based on the prescribed admission criteria.",
+              },
+              {
+                step: "03",
+                title: "Personal Interview",
+                desc: "Shortlisted applicants will be invited for an in-person interaction along with their parent/guardian.",
+              },
+              {
+                step: "04",
+                title: "Final Selection",
+                desc: "The final selection list for Management Quota seats will be communicated by the College after completion of the selection process.",
+              },
             ].map((st) => (
               <div
                 key={st.step}
-                className="bg-slate-900/60 p-6 rounded-xl border border-slate-800 space-y-3 text-center hover:border-[#C5A059] transition"
+                className="bg-slate-900/60 p-6 rounded-xl border border-slate-800 space-y-3 text-center hover:border-[#C5A059] transition flex flex-col items-center justify-start"
               >
-                <div className="w-10 h-10 rounded-full bg-[#C5A059] text-[#0B132B] font-bold text-sm mx-auto flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[#C5A059] text-[#0B132B] font-bold text-sm flex items-center justify-center shrink-0 shadow-md">
                   {st.step}
                 </div>
-                <h4 className="font-bold text-sm font-serif text-white">{st.title}</h4>
-                <p className="text-xs text-slate-400">{st.desc}</p>
+                <h4 className="font-bold text-base font-serif text-white">{st.title}</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>
@@ -375,11 +429,10 @@ export default function Home() {
                 <button
                   key={cat}
                   onClick={() => setActiveCampusFilter(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition ${
-                    activeCampusFilter === cat
-                      ? "bg-[#0B132B] text-white shadow"
-                      : "bg-white text-[#64748B] border border-[#E5E0D8] hover:text-[#0B132B]"
-                  }`}
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition ${activeCampusFilter === cat
+                    ? "bg-[#0B132B] text-white shadow"
+                    : "bg-white text-[#64748B] border border-[#E5E0D8] hover:text-[#0B132B]"
+                    }`}
                 >
                   {cat}
                 </button>
@@ -400,6 +453,7 @@ export default function Home() {
                     alt={item.desc}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    unoptimized
                   />
                   <span className="absolute top-3 left-3 bg-[#0B132B]/80 text-[#C5A059] px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider">
                     {item.category}
@@ -489,68 +543,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Knowledge Center & Guidance */}
-      <section className="py-20 bg-[#FAF8F5] border-t border-[#E5E0D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="flex justify-between items-end border-b border-[#E5E0D8] pb-4">
-            <div>
-              <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
-                Knowledge Center
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B132B]">
-                Aspirant legal articles & guidance
-              </h2>
-            </div>
-            <Link
-              href="/blog"
-              className="text-xs font-bold text-[#C5A059] uppercase tracking-wider hover:underline"
-            >
-              All Knowledge Articles ➔
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogsData.map((blog) => (
-              <div
-                key={blog.id}
-                className="bg-white rounded-xl overflow-hidden border border-[#E5E0D8] shadow-sm flex flex-col justify-between group hover:border-[#C5A059] transition"
-              >
-                <div className="space-y-4 p-6">
-                  <div className="relative h-48 w-full rounded-lg overflow-hidden border border-[#E5E0D8]">
-                    <Image
-                      src={blog.image}
-                      alt={blog.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition duration-300"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px] text-[#64748B]">
-                    <span className="px-2 py-0.5 bg-[#FAF8F5] border border-[#E5E0D8] text-[#C5A059] font-bold uppercase rounded">
-                      {blog.category}
-                    </span>
-                    <span>•</span>
-                    <span>{blog.readTime}</span>
-                  </div>
-                  <h3 className="text-lg font-bold font-serif text-[#0B132B] group-hover:text-[#C5A059] transition">
-                    {blog.title}
-                  </h3>
-                  <p className="text-xs text-[#64748B] leading-relaxed">{blog.excerpt}</p>
-                </div>
-
-                <div className="p-6 pt-0 border-t border-[#E5E0D8]/60 mt-4 flex items-center justify-between text-xs pt-4">
-                  <span className="text-[#64748B] font-medium">By {blog.author}</span>
-                  <Link
-                    href="/blog"
-                    className="text-[#C5A059] font-bold hover:underline flex items-center gap-1"
-                  >
-                    Read Article ➔
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ & Quick Answer Box */}
       <section className="py-20 bg-[#F8F6F0] border-t border-[#E5E0D8]">
@@ -566,8 +559,8 @@ export default function Home() {
 
           {/* Featured Quick Answer Box */}
           <div className="bg-[#0B132B] text-white p-6 sm:p-8 rounded-2xl shadow-xl border border-amber-600/30 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#C5A059] uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-[#C5A059]" /> Quick Answer
+            <div className="text-xs font-bold text-[#C5A059] uppercase tracking-wider">
+              Quick Answer
             </div>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-light">
               {faqsData.quickAnswer}
@@ -610,7 +603,7 @@ export default function Home() {
       <FloatingActionButtons onOpenApplyModal={() => setIsApplyModalOpen(true)} />
 
       {/* Site Footer */}
-      <Footer />
+      <Footer onOpenApplyModal={() => setIsApplyModalOpen(true)} />
 
       {/* Modals */}
       <ApplyModal isOpen={isApplyModalOpen} onClose={() => setIsApplyModalOpen(false)} />

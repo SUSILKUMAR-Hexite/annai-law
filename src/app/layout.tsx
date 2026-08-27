@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import SecretCmsTrigger from "@/components/SecretCmsTrigger";
 
@@ -43,6 +44,44 @@ export default function RootLayout({
       className={`${playfair.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        {/* NoPaperForms Dynamic Tracking Code (DTC) */}
+        <Script id="npf-tracker" strategy="afterInteractive">
+          {`
+            var npf_d='https://admission.annaicolleges.com';
+            var npf_c='6948';
+            var npf_m='1';
+            var s=document.createElement("script");
+            s.type="text/javascript";
+            s.async=true;
+            s.src="https://track.nopaperforms.com/js/track.js";
+            document.body.appendChild(s);
+          `}
+        </Script>
+
+        {/* NoPaperForms Popup Widget Script */}
+        <Script
+          src="https://in4cdn.npfs.co/js/widget/npfwpopup.js"
+          strategy="afterInteractive"
+        />
+        <Script id="npf-popup-init" strategy="afterInteractive">
+          {`
+            window.addEventListener('load', function() {
+              if (typeof NpfWidgetsInit !== 'undefined') {
+                let npfWd42233417c945f8b51ec2c32bdf74b76 = new NpfWidgetsInit({
+                  "widgetId":"d42233417c945f8b51ec2c32bdf74b76",
+                  "baseurl":"widgets.in4.nopaperforms.com",
+                  "formTitle":"Enquiry Form",
+                  "titleColor":"#0B132B",
+                  "backgroundColor":"#FAF8F5",
+                  "iframeHeight":"500px",
+                  "buttonbgColor":"#C5A059",
+                  "buttonTextColor":"#FFF"
+                });
+              }
+            });
+          `}
+        </Script>
+
         {children}
         <SecretCmsTrigger />
       </body>

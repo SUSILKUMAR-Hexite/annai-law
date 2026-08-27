@@ -9,14 +9,13 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Users, ChevronRight, Info } from "lucide-react";
-import aboutData from "@/data/about.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function ManagementPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const fullAbout = useCmsData("about", aboutData);
-  const data = fullAbout.management;
+  const fullAbout = useCmsData<any>("about");
+  const data = fullAbout?.management || {};
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

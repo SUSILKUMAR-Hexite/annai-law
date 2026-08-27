@@ -8,14 +8,14 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
-import defaultProgrammes from "../../data/programmes.json";
 import { GraduationCap, CheckCircle2, BookOpen, Briefcase, Award, Clock } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function CoursesPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const programmes = useCmsData("programmes", defaultProgrammes);
+  const rawProgrammes = useCmsData<any[]>("programmes", []);
+  const programmes = Array.isArray(rawProgrammes) ? rawProgrammes : [];
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

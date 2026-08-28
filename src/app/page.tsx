@@ -164,13 +164,27 @@ export default function Home() {
       <section className="relative bg-[#0B132B] text-white pt-16 pb-20 sm:pt-20 sm:pb-24 md:pt-24 md:pb-28 lg:pt-28 lg:pb-32 min-h-[80vh] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] xl:min-h-[700px] flex items-center overflow-hidden border-b border-amber-600/20 w-full">
         {/* Responsive Background Video Container */}
         <div className="absolute inset-0 z-0 opacity-80 overflow-hidden pointer-events-none w-full h-full">
+          {/* Mobile-Optimized Video (visible only on mobile screens < 640px) */}
           <video
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
-            className="absolute inset-0 block w-full h-full min-w-full min-h-full object-cover object-top sm:object-center transform-gpu scale-100 sm:scale-105 pointer-events-none select-none"
+            className="block sm:hidden absolute inset-0 w-full h-full min-w-full min-h-full object-cover object-center transform-gpu scale-100 pointer-events-none select-none"
+          >
+            <source src="/videos/law%20mob.mp4" type="video/mp4" />
+            <source src="/videos/law mob.mp4" type="video/mp4" />
+          </video>
+
+          {/* Desktop / Laptop / PC Video (visible only on screens >= 640px) */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="hidden sm:block absolute inset-0 w-full h-full min-w-full min-h-full object-cover object-center transform-gpu scale-105 pointer-events-none select-none"
           >
             <source src="/videos/law%20final.mp4" type="video/mp4" />
             <source src="/videos/law final.mp4" type="video/mp4" />

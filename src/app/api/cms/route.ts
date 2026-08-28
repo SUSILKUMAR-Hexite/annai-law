@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ async function readSectionData(section: string): Promise<any> {
   } catch (dbErr) {
     console.error(`Prisma DB read error for section '${section}':`, dbErr);
   }
-  return null;
+  return DEFAULT_CMS_DATA[section] || null;
 }
 
 export async function GET(request: Request) {
@@ -32,13 +33,19 @@ export async function GET(request: Request) {
     const section = searchParams.get("section");
 
     if (section === "all") {
-      const records = await prisma.cmsContent.findMany();
-      const allData: Record<string, any> = {};
+      let records: any[] = [];
+      try {
+        records = await prisma.cmsContent.findMany();
+      } catch (e) {
+        console.error("Prisma findMany error:", e);
+      }
+
+      const allData: Record<string, any> = { ...DEFAULT_CMS_DATA };
       for (const rec of records) {
         try {
           allData[rec.section] = JSON.parse(rec.data);
         } catch {
-          allData[rec.section] = null;
+          allData[rec.section] = rec.data;
         }
       }
       return NextResponse.json({ success: true, data: allData }, { headers: NO_CACHE_HEADERS });

@@ -17,6 +17,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
 
 export default function Home() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -77,48 +78,52 @@ export default function Home() {
       ]
     }
   });
-  const [programmesData, setProgrammesData] = useState<any[]>([]);
-  const [newsData, setNewsData] = useState<any[]>([]);
-  const [eventsData, setEventsData] = useState<any[]>([]);
-  const [galleryData, setGalleryData] = useState<any[]>([
-    {
-      title: "Law College Campus Grounds",
-      desc: "Lush green palms and South Indian academic block at Annai College of Law",
-      category: "Campus",
-      image: "/images/students_campus.png"
-    },
-    {
-      title: "Moot Court Hall Advocacy",
-      desc: "Tamil law students practicing advocacy in formal advocate gowns",
-      category: "Moot Court",
-      image: "/images/moot_court.png"
-    },
-    {
-      title: "Comprehensive Law Library",
-      desc: "Extensive collection of Indian Law Reports and law journals",
-      category: "Library",
-      image: "/images/library.png"
-    },
-    {
-      title: "Interactive Lecture Hall",
-      desc: "Modern law lecture hall with South Indian law faculty and students",
-      category: "Classrooms",
-      image: "/images/lecture_hall.png"
-    },
-    {
-      title: "Aerial View of Campus",
-      desc: "Serene campus in Tamil Nadu with green palm groves and sports grounds",
-      category: "Campus",
-      image: "/images/campus_aerial.png"
-    },
-    {
-      title: "Academic Block Entrance",
-      desc: "Traditional South Indian architecture with red-tiled roofs and stone archways",
-      category: "Campus",
-      image: "/images/academic_block.png"
-    }
-  ]);
-  const [faqsData, setFaqsData] = useState<any>({ quickAnswer: "", items: [] });
+  const [programmesData, setProgrammesData] = useState<any[]>(DEFAULT_CMS_DATA.programmes || []);
+  const [newsData, setNewsData] = useState<any[]>(DEFAULT_CMS_DATA.news || []);
+  const [eventsData, setEventsData] = useState<any[]>(DEFAULT_CMS_DATA.events || []);
+  const [galleryData, setGalleryData] = useState<any[]>(
+    DEFAULT_CMS_DATA.gallery || [
+      {
+        title: "Law College Campus Grounds",
+        desc: "Lush green palms and South Indian academic block at Annai College of Law",
+        category: "Campus",
+        image: "/images/students_campus.png"
+      },
+      {
+        title: "Moot Court Hall Advocacy",
+        desc: "Tamil law students practicing advocacy in formal advocate gowns",
+        category: "Moot Court",
+        image: "/images/moot_court.png"
+      },
+      {
+        title: "Comprehensive Law Library",
+        desc: "Extensive collection of Indian Law Reports and law journals",
+        category: "Library",
+        image: "/images/library.png"
+      },
+      {
+        title: "Interactive Lecture Hall",
+        desc: "Modern law lecture hall with South Indian law faculty and students",
+        category: "Classrooms",
+        image: "/images/lecture_hall.png"
+      },
+      {
+        title: "Aerial View of Campus",
+        desc: "Serene campus in Tamil Nadu with green palm groves and sports grounds",
+        category: "Campus",
+        image: "/images/campus_aerial.png"
+      },
+      {
+        title: "Academic Block Entrance",
+        desc: "Traditional South Indian architecture with red-tiled roofs and stone archways",
+        category: "Campus",
+        image: "/images/academic_block.png"
+      }
+    ]
+  );
+  const [faqsData, setFaqsData] = useState<any>(
+    DEFAULT_CMS_DATA.faqs || { quickAnswer: "", items: [] }
+  );
 
   // Fetch dynamic content from server API
   const fetchAllCmsData = async () => {

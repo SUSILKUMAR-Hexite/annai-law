@@ -1,9 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
 
 export function useCmsData<T>(sectionKey: string, initialData?: T): T {
-  const [data, setData] = useState<T>(initialData as T);
+  const fallback =
+    initialData !== undefined &&
+    initialData !== null &&
+    (Array.isArray(initialData) ? initialData.length > 0 : Object.keys(initialData as any).length > 0)
+      ? initialData
+      : ((DEFAULT_CMS_DATA[sectionKey] || initialData) as T);
+
+  const [data, setData] = useState<T>(fallback);
 
   useEffect(() => {
     const fetchData = () => {

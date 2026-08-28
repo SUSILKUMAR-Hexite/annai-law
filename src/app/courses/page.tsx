@@ -10,6 +10,7 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { GraduationCap, CheckCircle2, BookOpen, Briefcase, Award, Clock } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
+import { JsonLd } from "@/components/JsonLd";
 
 export default function CoursesPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -17,8 +18,34 @@ export default function CoursesPage() {
   const rawProgrammes = useCmsData<any[]>("programmes", []);
   const programmes = Array.isArray(rawProgrammes) ? rawProgrammes : [];
 
+  const courseListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Law Degree Programmes at Annai College of Law",
+    "itemListElement": programmes.map((prog, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "item": {
+        "@type": "Course",
+        "name": prog.title,
+        "description": prog.description,
+        "provider": {
+          "@type": "CollegeOrUniversity",
+          "name": "Annai College of Law",
+          "sameAs": "https://annaicollegeoflaw.com"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "Full-time",
+          "duration": prog.duration
+        }
+      }
+    }))
+  };
+
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+      <JsonLd data={courseListSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}

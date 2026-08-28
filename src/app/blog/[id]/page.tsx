@@ -20,6 +20,7 @@ import {
   Info,
   UserCheck,
 } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 
 export default function SingleBlogPage() {
   const params = useParams();
@@ -103,8 +104,35 @@ export default function SingleBlogPage() {
 
   const hasBlocks = blog.blocks && Array.isArray(blog.blocks) && blog.blocks.length > 0;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": blog.title,
+    "description": blog.metaDescription || blog.excerpt || "",
+    "image": blog.image ? [blog.image] : ["https://annaicollegeoflaw.com/images/logo.png"],
+    "datePublished": blog.date || "2026-01-01",
+    "dateModified": blog.lastUpdated || blog.date || "2026-05-01",
+    "author": {
+      "@type": "Person",
+      "name": blog.author || "Admissions Office"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Annai College of Law",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://annaicollegeoflaw.com/logo.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://annaicollegeoflaw.com/blog/${blog.slug || blog.id || blogId}`
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#0B132B] flex flex-col font-sans">
+      <JsonLd data={articleSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}

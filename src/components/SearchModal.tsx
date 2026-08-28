@@ -11,7 +11,6 @@ interface SearchModalProps {
 
 const QUICK_SEARCH_ITEMS = [
   { title: "B.A., LL.B. (Hons.) — 5 Year Integrated", category: "Courses", link: "/courses/ba-llb-honours" },
-  { title: "B.Com., LL.B. (Hons.) — 5 Year Integrated", category: "Courses", link: "/courses/bcom-llb-honours" },
   { title: "LL.B. (Three Year Degree)", category: "Courses", link: "/courses/llb-three-year" },
   { title: "Eligibility Requirements 2026-27", category: "Admissions", link: "/admissions/eligibility" },
   { title: "Tuition & Fee Structure", category: "Admissions", link: "/admissions/fees" },
@@ -28,9 +27,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const filteredItems = query
     ? QUICK_SEARCH_ITEMS.filter((item) =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.category.toLowerCase().includes(query.toLowerCase())
-      )
+      item.title.toLowerCase().includes(query.toLowerCase()) ||
+      item.category.toLowerCase().includes(query.toLowerCase())
+    )
     : QUICK_SEARCH_ITEMS.slice(0, 5);
 
   return (

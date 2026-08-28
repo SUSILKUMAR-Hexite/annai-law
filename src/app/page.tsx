@@ -121,16 +121,16 @@ export default function Home() {
       />
 
       {/* Hero Section - Fully Responsive across Mobile, Laptops & Desktops */}
-      <section className="relative bg-[#0B132B] text-white pt-12 pb-16 sm:pt-16 sm:pb-20 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28 xl:pt-28 xl:pb-32 min-h-[420px] sm:min-h-[500px] lg:min-h-[580px] xl:min-h-[640px] flex items-center overflow-hidden border-b border-amber-600/20 w-full">
+      <section className="relative bg-[#0B132B] text-white pt-16 pb-20 sm:pt-20 sm:pb-24 md:pt-24 md:pb-28 lg:pt-28 lg:pb-32 min-h-[80vh] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] xl:min-h-[700px] flex items-center overflow-hidden border-b border-amber-600/20 w-full">
         {/* Responsive Background Video Container */}
-        <div className="absolute inset-0 z-0 opacity-80 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 z-0 opacity-80 overflow-hidden pointer-events-none w-full h-full">
           <video
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
-            className="w-full h-full object-cover object-center transform-gpu scale-105 pointer-events-none select-none"
+            className="absolute inset-0 block w-full h-full min-w-full min-h-full object-cover object-top sm:object-center transform-gpu scale-100 sm:scale-105 pointer-events-none select-none"
           >
             <source src="/videos/law%20final.mp4" type="video/mp4" />
             <source src="/videos/law final.mp4" type="video/mp4" />
@@ -138,10 +138,10 @@ export default function Home() {
         </div>
 
         {/* Dynamic Dark Gradient Overlay for Maximum Readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-[#0B132B]/45 to-[#0B132B]/30 z-0 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B] via-[#0B132B]/60 to-[#0B132B]/40 z-0 pointer-events-none" />
 
         {/* Hero Content Container */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="max-w-4xl space-y-4 sm:space-y-6">
             <span className="text-[11px] sm:text-xs font-bold text-[#C5A059] uppercase tracking-widest block drop-shadow">
               {siteData.hero.tagline}
@@ -158,14 +158,14 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
               <Link
                 href="/courses"
-                className="gold-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg"
+                className="gold-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg text-center"
               >
                 {siteData.hero.exploreCoursesCta}
               </Link>
               <button
                 type="button"
                 onClick={() => setIsApplyModalOpen(true)}
-                className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-white text-white hover:bg-white hover:text-[#0B132B] transition"
+                className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-white text-white hover:bg-white hover:text-[#0B132B] transition text-center"
               >
                 {siteData.hero.applyNowCta}
               </button>

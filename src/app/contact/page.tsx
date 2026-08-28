@@ -9,6 +9,7 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
+import { JsonLd } from "@/components/JsonLd";
 
 export default function ContactPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -50,8 +51,35 @@ export default function ContactPage() {
     }
   };
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Annai College of Law",
+    "description": "Official contact details, admissions helpline, email, and campus address for Annai College of Law, Kumbakonam.",
+    "mainEntity": {
+      "@type": "LocalBusiness",
+      "name": "Annai College of Law",
+      "telephone": phoneNumbers[0] || "+91 94422 55940",
+      "email": email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Annamalai Nagar, Kovilacheri",
+        "addressLocality": "Kumbakonam",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "612503",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 10.9856,
+        "longitude": 79.3906
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+      <JsonLd data={contactSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}

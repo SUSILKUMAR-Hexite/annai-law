@@ -254,13 +254,13 @@ export default function SecretCmsModal({
     }
   };
 
-interface CmsSectionItem {
-  id: string;
-  title: string;
-  icon: any;
-  desc: string;
-  subTabs?: { id: string; label: string }[];
-}
+  interface CmsSectionItem {
+    id: string;
+    title: string;
+    icon: any;
+    desc: string;
+    subTabs?: { id: string; label: string }[];
+  }
 
   const VIEW_SECTIONS: CmsSectionItem[] = [
     {
@@ -301,7 +301,7 @@ interface CmsSectionItem {
       id: "programmes",
       title: "📚 Academic Programmes",
       icon: GraduationCap,
-      desc: "Degree courses (B.A. LL.B., B.Com. LL.B., LL.B. 3-Year), duration, eligibility.",
+      desc: "Degree courses (B.A. LL.B., LL.B. 3-Year), duration, eligibility.",
     },
     {
       id: "pages_academics",
@@ -436,11 +436,10 @@ interface CmsSectionItem {
         {/* Message Banner */}
         {message && (
           <div
-            className={`p-3 text-xs flex items-center justify-between px-6 border-b ${
-              message.type === "success"
+            className={`p-3 text-xs flex items-center justify-between px-6 border-b ${message.type === "success"
                 ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                 : "bg-rose-50 text-rose-800 border-rose-200"
-            }`}
+              }`}
           >
             <div className="flex items-center gap-2">
               {message.type === "success" ? (
@@ -520,11 +519,10 @@ interface CmsSectionItem {
                     <button
                       key={tab.id}
                       onClick={() => setActiveSubTab(tab.id)}
-                      className={`px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border ${
-                        activeSubTab === tab.id
+                      className={`px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border ${activeSubTab === tab.id
                           ? "bg-[#0B132B] text-[#C5A059] border-[#0B132B] shadow-sm"
                           : "bg-white text-slate-700 border-[#E5E0D8] hover:border-[#C5A059]"
-                      }`}
+                        }`}
                     >
                       {tab.label}
                     </button>
@@ -593,8 +591,8 @@ interface CmsSectionItem {
                               appSearch === ""
                                 ? true
                                 : (app.fullName + app.phone + app.email + app.refId + app.course)
-                                    .toLowerCase()
-                                    .includes(appSearch.toLowerCase())
+                                  .toLowerCase()
+                                  .includes(appSearch.toLowerCase())
                             )
                             .map((app) => (
                               <tr key={app.id} className="hover:bg-[#FAF8F5]">
@@ -676,8 +674,8 @@ interface CmsSectionItem {
                           enquirySearch === ""
                             ? true
                             : (enq.name + enq.phone + enq.email + enq.subject + enq.message)
-                                .toLowerCase()
-                                .includes(enquirySearch.toLowerCase())
+                              .toLowerCase()
+                              .includes(enquirySearch.toLowerCase())
                         )
                         .map((enq) => (
                           <div key={enq.id} className="p-4 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] space-y-2">
@@ -1365,24 +1363,24 @@ interface CmsSectionItem {
                         activeBlog.blocks && Array.isArray(activeBlog.blocks)
                           ? activeBlog.blocks
                           : [
-                              ...(activeBlog.quickAnswer
-                                ? [{ id: `blk-qa`, type: "quickAnswer", text: activeBlog.quickAnswer }]
-                                : []),
-                              ...(activeBlog.content
-                                ? [{ id: `blk-cnt`, type: "paragraph", text: activeBlog.content }]
-                                : []),
-                              ...(activeBlog.tableData?.headers
-                                ? [
-                                    {
-                                      id: `blk-[#E5E0D8]tbl`,
-                                      type: "table",
-                                      title: "Comparison Table",
-                                      headers: activeBlog.tableData.headers,
-                                      rows: activeBlog.tableData.rows || [],
-                                    },
-                                  ]
-                                : []),
-                            ];
+                            ...(activeBlog.quickAnswer
+                              ? [{ id: `blk-qa`, type: "quickAnswer", text: activeBlog.quickAnswer }]
+                              : []),
+                            ...(activeBlog.content
+                              ? [{ id: `blk-cnt`, type: "paragraph", text: activeBlog.content }]
+                              : []),
+                            ...(activeBlog.tableData?.headers
+                              ? [
+                                {
+                                  id: `blk-[#E5E0D8]tbl`,
+                                  type: "table",
+                                  title: "Comparison Table",
+                                  headers: activeBlog.tableData.headers,
+                                  rows: activeBlog.tableData.rows || [],
+                                },
+                              ]
+                              : []),
+                          ];
 
                       const updateBlogField = (field: string, val: any) => {
                         const updated = [...sectionData];
@@ -1416,22 +1414,20 @@ interface CmsSectionItem {
                               <button
                                 type="button"
                                 onClick={() => setBlogEditView("edit")}
-                                className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${
-                                  blogEditView === "edit"
+                                className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${blogEditView === "edit"
                                     ? "bg-[#0B132B] text-[#C5A059] shadow-xs"
                                     : "text-[#0B132B] hover:bg-slate-200"
-                                }`}
+                                  }`}
                               >
                                 <Edit3 className="w-3.5 h-3.5" /> Edit Content
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setBlogEditView("preview")}
-                                className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${
-                                  blogEditView === "preview"
+                                className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${blogEditView === "preview"
                                     ? "bg-[#0B132B] text-[#C5A059] shadow-xs"
                                     : "text-[#0B132B] hover:bg-slate-200"
-                                }`}
+                                  }`}
                               >
                                 <Eye className="w-3.5 h-3.5 text-[#C5A059]" /> Live Preview
                               </button>
@@ -1462,22 +1458,20 @@ interface CmsSectionItem {
                                   <button
                                     type="button"
                                     onClick={() => setPreviewDevice("desktop")}
-                                    className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
-                                      previewDevice === "desktop"
+                                    className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${previewDevice === "desktop"
                                         ? "bg-[#C5A059] text-[#0B132B]"
                                         : "bg-slate-800 text-slate-300 hover:text-white"
-                                    }`}
+                                      }`}
                                   >
                                     <Monitor className="w-3.5 h-3.5" /> Desktop
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setPreviewDevice("mobile")}
-                                    className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
-                                      previewDevice === "mobile"
+                                    className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${previewDevice === "mobile"
                                         ? "bg-[#C5A059] text-[#0B132B]"
                                         : "bg-slate-800 text-slate-300 hover:text-white"
-                                    }`}
+                                      }`}
                                   >
                                     <Smartphone className="w-3.5 h-3.5" /> Mobile
                                   </button>
@@ -1486,11 +1480,10 @@ interface CmsSectionItem {
 
                               {/* PREVIEW CARD CONTAINER */}
                               <div
-                                className={`mx-auto transition-all duration-300 ${
-                                  previewDevice === "mobile"
+                                className={`mx-auto transition-all duration-300 ${previewDevice === "mobile"
                                     ? "max-w-sm border-4 border-slate-800 rounded-3xl p-3 bg-slate-900 shadow-2xl"
                                     : "max-w-4xl"
-                                }`}
+                                  }`}
                               >
                                 <div className="bg-[#FAF8F5] text-[#0B132B] rounded-2xl overflow-hidden border border-[#E5E0D8] p-4 sm:p-8 space-y-6 shadow-sm">
                                   {/* PREVIEW HEADER / BREADCRUMB */}

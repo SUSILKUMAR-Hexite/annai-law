@@ -27,20 +27,55 @@ export default function Home() {
   // Dynamic Live State loaded from Server APIs
   const [siteData, setSiteData] = useState<any>({
     hero: {
-      tagline: "ACADEMIC EXCELLENCE & LEGAL ADVOCACY",
-      title: "Empowering Legal Minds of Tomorrow",
-      subhead: "Annai College of Law offers quality legal education with court-focused training and career guidance.",
+      tagline: "Building the Next Generation of Legal Professional",
+      title: "Build your future in law",
+      subhead: "Begin your journey towards a rewarding legal career with Annai College of Law.",
       exploreCoursesCta: "Explore Courses",
       applyNowCta: "Apply Now",
       highlights: [
         "5-Year B.A. LL.B. (Hons.)",
         "3-Year LL.B. (Hons.)",
         "Moot Court Advocacy",
-        "Legal Aid Cell"
+        "Legal aid cell"
       ]
     },
-    about: { sectionTag: "About Annai College of Law", headline: "Transforming passion into legal mastery", paragraph1: "Annai College of Law is dedicated to academic excellence in legal education.", paragraph2: "Our practical moot court sessions prepare students for litigation.", ctaText: "Learn More About Us" },
-    whyChoose: { sectionTag: "Why Choose Us", headline: "6 Pillars of Legal Education", cards: [] }
+    about: {
+      sectionTag: "About the college",
+      headline: "Shape your future in legal education",
+      paragraph1: "Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.",
+      paragraph2: "Teaching combines classroom instruction with moot court practice, drafting exercises, internships and legal aid work, so students graduate able to read a statute, argue a position and serve a client responsibly.",
+      ctaText: "Discover Annai College of Law"
+    },
+    whyChoose: {
+      sectionTag: "Why choose Annai",
+      headline: "An institution built around legal practice",
+      cards: [
+        {
+          title: "Clinical Legal Exposure",
+          description: "Hands-on court practice, drafting workshops, and litigation exposure supervised by experienced advocates."
+        },
+        {
+          title: "Experienced Faculty",
+          description: "Teaching and clinical supervision by the college's faculty of law."
+        },
+        {
+          title: "Moot Court Training",
+          description: "Memorial drafting and oral advocacy practice before faculty benches."
+        },
+        {
+          title: "Legal Research",
+          description: "Library-based research method, citation practice and seminar papers."
+        },
+        {
+          title: "Student Development",
+          description: "Legal aid camps, clubs, committees and seminars beyond the classroom."
+        },
+        {
+          title: "Campus Experience",
+          description: "Law library, moot court hall, lecture classrooms and student amenities."
+        }
+      ]
+    }
   });
   const [programmesData, setProgrammesData] = useState<any[]>([]);
   const [newsData, setNewsData] = useState<any[]>([]);

@@ -9,14 +9,13 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { FileCheck, ChevronRight, CheckCircle2 } from "lucide-react";
-import admissionsData from "@/data/admissions.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function AdmissionProcessPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const fullAdmissions = useCmsData("admissions", admissionsData);
-  const data = fullAdmissions.admissionProcess;
+  const fullAdmissions = useCmsData<any>("admissions");
+  const data = fullAdmissions?.admissionProcess || { steps: [] };
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
@@ -54,14 +53,26 @@ export default function AdmissionProcessPage() {
             </h3>
 
             <div className="space-y-4">
-              {data.steps.map((step: string, idx: number) => (
-                <div key={idx} className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-lg bg-[#0B132B] text-[#C5A059] font-bold text-xs flex items-center justify-center shrink-0">
-                    {idx + 1}
+              {(data.steps && data.steps.length > 0 ? data.steps : [
+                { title: "Online Application", desc: "Submit your application through the official application portal." },
+                { title: "Application Scrutiny", desc: "Your application will be reviewed by the Selection Committee based on the prescribed admission criteria." },
+                { title: "Personal Interview", desc: "Shortlisted applicants will be invited for an in-person interaction along with their parent/guardian." },
+                { title: "Final Selection", desc: "The final selection list for Management Quota seats will be communicated by the College after completion of the selection process." }
+              ]).map((step: any, idx: number) => {
+                const title = typeof step === "string" ? step : step.title;
+                const desc = typeof step === "object" ? step.desc : null;
+                return (
+                  <div key={idx} className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] flex items-start gap-4 hover:border-[#C5A059] transition">
+                    <div className="w-8 h-8 rounded-lg bg-[#0B132B] text-[#C5A059] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </div>
+                    <div className="space-y-1">
+                      <h4 className="text-sm font-bold text-[#0B132B] font-serif">{title}</h4>
+                      {desc && <p className="text-xs text-[#64748B] leading-relaxed">{desc}</p>}
+                    </div>
                   </div>
-                  <span className="text-xs sm:text-sm font-bold text-[#0B132B]">{step}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

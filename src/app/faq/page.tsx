@@ -7,19 +7,34 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
-import defaultFaqs from "../../data/faqs.json";
 import { HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
+
+import { JsonLd } from "@/components/JsonLd";
 
 export default function FaqPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const rawFaqs = useCmsData("faqs", defaultFaqs);
+  const rawFaqs = useCmsData<any>("faqs");
   const faqs = Array.isArray(rawFaqs) ? rawFaqs : (rawFaqs as any)?.items || [];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq: any) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+      <JsonLd data={faqSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}

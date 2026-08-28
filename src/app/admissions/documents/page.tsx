@@ -9,14 +9,13 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { FileText, CheckCircle2, ChevronRight } from "lucide-react";
-import admissionsData from "@/data/admissions.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function DocumentsPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const fullAdmissions = useCmsData("admissions", admissionsData);
-  const data = fullAdmissions.documents;
+  const fullAdmissions = useCmsData<any>("admissions");
+  const data = fullAdmissions?.documents || { checklist: [] };
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

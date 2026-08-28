@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ExternalLink, Clock } from "lucide-react";
-import siteData from "@/data/site.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 interface FooterProps {
@@ -11,8 +10,11 @@ interface FooterProps {
 }
 
 export default function Footer({ onOpenApplyModal }: FooterProps) {
-  const site = useCmsData("site", siteData);
-  const contact = site.contactInfo;
+  const site = useCmsData<any>("site");
+  const contact = site?.contactInfo;
+  const phoneRaw = contact?.phone || "9944144645, 9442628955";
+  const phoneNumbers = phoneRaw.split(",").map((p: string) => p.trim());
+  const email = contact?.email || "admission@annaicollege.com";
 
   return (
     <footer className="bg-[#0B132B] text-slate-300 text-xs border-t-4 border-[#C5A059]">
@@ -61,14 +63,21 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <a href={`tel:${contact?.phone || "+919000000999"}`} className="hover:text-[#C5A059] transition font-semibold">
-                  {contact?.phone || "+91 90000 00999"}
-                </a>
+                <div className="flex flex-wrap gap-1.5 font-semibold">
+                  {phoneNumbers.map((p: string, i: number) => (
+                    <React.Fragment key={p}>
+                      {i > 0 && <span className="text-slate-500">,</span>}
+                      <a href={`tel:${p.replace(/[^0-9+]/g, "")}`} className="hover:text-[#C5A059] transition">
+                        {p}
+                      </a>
+                    </React.Fragment>
+                  ))}
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <a href={`mailto:${contact?.email || "admissions@annaicollegeoflaw.example"}`} className="hover:text-[#C5A059] transition">
-                  {contact?.email || "admissions@annaicollegeoflaw.example"}
+                <a href={`mailto:${email}`} className="hover:text-[#C5A059] transition">
+                  {email}
                 </a>
               </div>
               <div className="flex items-center gap-2.5 pt-1 text-slate-300">
@@ -133,7 +142,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
             <ul className="space-y-2">
               <li><Link href="/student-life/clubs" className="hover:text-[#C5A059] transition">Clubs & Committees</Link></li>
               <li><Link href="/student-life/seminars" className="hover:text-[#C5A059] transition">Seminars</Link></li>
-              <li><Link href="/legal-aid" className="hover:text-[#C5A059] font-semibold text-[#C5A059]">Legal Aid Cell</Link></li>
+              <li><Link href="/legal-aid" className="hover:text-[#C5A059] transition">Legal Aid Cell</Link></li>
             </ul>
           </div>
 
@@ -144,7 +153,6 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
               <li><Link href="/news" className="hover:text-[#C5A059] transition">News</Link></li>
               <li><Link href="/events" className="hover:text-[#C5A059] transition">Events</Link></li>
               <li><Link href="/blog" className="hover:text-[#C5A059] transition">Knowledge Center</Link></li>
-              <li><Link href="/sitemap" className="hover:text-[#C5A059] transition">Sitemap</Link></li>
             </ul>
           </div>
         </div>
@@ -155,7 +163,6 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
           <div className="flex items-center gap-4 text-slate-400">
             <Link href="/privacy-policy" className="hover:text-[#C5A059] transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#C5A059] transition">Terms of Service</Link>
-            <Link href="/sitemap" className="hover:text-[#C5A059] transition">Sitemap</Link>
           </div>
         </div>
       </div>

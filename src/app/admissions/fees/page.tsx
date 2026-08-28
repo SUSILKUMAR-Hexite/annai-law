@@ -9,14 +9,13 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { CreditCard, ChevronRight, Info } from "lucide-react";
-import admissionsData from "@/data/admissions.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function FeesPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const fullAdmissions = useCmsData("admissions", admissionsData);
-  const data = fullAdmissions.fees;
+  const fullAdmissions = useCmsData<any>("admissions");
+  const data = fullAdmissions?.fees || {};
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

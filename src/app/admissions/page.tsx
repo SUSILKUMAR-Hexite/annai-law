@@ -33,7 +33,7 @@ export default function AdmissionsPage() {
               <FileText className="w-5 h-5 text-[#C5A059]" /> Application Procedure
             </h2>
             <p className="text-xs text-[#64748B] leading-relaxed">
-              Admissions to 5-Year B.A., LL.B. (Hons.), 5-Year B.Com., LL.B. (Hons.), and 3-Year LL.B. degree programmes are conducted strictly in accordance with eligibility guidelines set by the university and Bar Council standards.
+              Admissions to 5-Year B.A., LL.B. (Hons.) and 3-Year LL.B. degree programmes are conducted strictly in accordance with eligibility guidelines set by the university and Bar Council standards.
             </p>
             <div className="space-y-3 text-xs">
               <div className="p-4 bg-[#FAF8F5] rounded-lg border border-[#E5E0D8] flex items-start gap-3">

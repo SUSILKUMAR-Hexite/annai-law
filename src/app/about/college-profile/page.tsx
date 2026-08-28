@@ -9,12 +9,11 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Building2, ChevronRight, CheckCircle2, Award, Info } from "lucide-react";
-import aboutData from "@/data/about.json";
 
 export default function CollegeProfilePage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const [data, setData] = useState<any>(aboutData.collegeProfile);
+  const [data, setData] = useState<any>({});
 
   useEffect(() => {
     fetch("/api/cms?section=about")

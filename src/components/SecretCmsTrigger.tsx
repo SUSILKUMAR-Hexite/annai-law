@@ -95,7 +95,7 @@ export default function SecretCmsTrigger({ onContentUpdated }: SecretCmsTriggerP
           isOpen={cmsModalOpen}
           onClose={handleCloseCmsModal}
           credentials={credentials}
-          onContentUpdated={onContentUpdated || (() => window.location.reload())}
+          onContentUpdated={onContentUpdated}
         />
       )}
     </>

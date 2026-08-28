@@ -9,14 +9,13 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Home, ChevronRight } from "lucide-react";
-import campusData from "@/data/campus.json";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function HostelPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const fullCampus = useCmsData("campus", campusData);
-  const data = fullCampus.hostel;
+  const fullCampus = useCmsData<any>("campus");
+  const data = fullCampus?.hostel || {};
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

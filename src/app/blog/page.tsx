@@ -9,14 +9,14 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
-import defaultBlogs from "../../data/blogs.json";
 import { BookOpen, User, Calendar, Clock, ArrowRight } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function BlogPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-  const blogs = useCmsData("blogs", defaultBlogs);
+  const rawBlogs = useCmsData<any[]>("blogs", []);
+  const blogs = Array.isArray(rawBlogs) ? rawBlogs : [];
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">

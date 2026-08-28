@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
-import defaultBlogs from "../../../data/blogs.json";
 import {
   Home,
   ChevronRight,
@@ -19,7 +18,9 @@ import {
   List,
   Table as TableIcon,
   Info,
+  UserCheck,
 } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 
 export default function SingleBlogPage() {
   const params = useParams();
@@ -36,13 +37,13 @@ export default function SingleBlogPage() {
       .then((data) => {
         if (data.success && Array.isArray(data.data)) {
           const found = data.data.find((b: any) => b.id === blogId || b.slug === blogId);
-          setBlog(found || defaultBlogs.find((b: any) => b.id === blogId || b.slug === blogId));
+          setBlog(found || null);
         } else {
-          setBlog(defaultBlogs.find((b: any) => b.id === blogId || b.slug === blogId));
+          setBlog(null);
         }
       })
       .catch(() => {
-        setBlog(defaultBlogs.find((b: any) => b.id === blogId || b.slug === blogId));
+        setBlog(null);
       })
       .finally(() => setLoading(false));
   }, [blogId]);
@@ -103,8 +104,35 @@ export default function SingleBlogPage() {
 
   const hasBlocks = blog.blocks && Array.isArray(blog.blocks) && blog.blocks.length > 0;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": blog.title,
+    "description": blog.metaDescription || blog.excerpt || "",
+    "image": blog.image ? [blog.image] : ["https://annaicollegeoflaw.com/images/logo.png"],
+    "datePublished": blog.date || "2026-01-01",
+    "dateModified": blog.lastUpdated || blog.date || "2026-05-01",
+    "author": {
+      "@type": "Person",
+      "name": blog.author || "Admissions Office"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Annai College of Law",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://annaicollegeoflaw.com/logo.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://annaicollegeoflaw.com/blog/${blog.slug || blog.id || blogId}`
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#0B132B] flex flex-col font-sans">
+      <JsonLd data={articleSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -149,7 +177,7 @@ export default function SingleBlogPage() {
                 </p>
               )}
 
-              {/* META INFO LINE */}
+              {/* META INFO LINE (GUIDE FOCUS DETAILS ONLY) */}
               <div className="flex items-center gap-3 text-xs text-[#64748B] pt-3 border-t border-[#E5E0D8] flex-wrap">
                 <span className="flex items-center gap-1.5 text-[#0B132B] font-semibold">
                   <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> Last updated: {blog.lastUpdated || blog.date || "May 2026"}
@@ -157,10 +185,6 @@ export default function SingleBlogPage() {
                 <span>•</span>
                 <span className="flex items-center gap-1.5 text-[#64748B]">
                   <Clock className="w-3.5 h-3.5 text-[#C5A059]" /> {blog.readTime || "~18 min read"}
-                </span>
-                <span>•</span>
-                <span className="text-xs text-[#64748B]">
-                  By <strong className="text-[#0B132B]">{blog.author || "Admissions Desk"}</strong>
                 </span>
               </div>
             </header>
@@ -371,16 +395,16 @@ export default function SingleBlogPage() {
             )}
 
             {/* BOTTOM FOOTER LINE */}
-            <div className="pt-6 border-t border-[#E5E0D8] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#64748B]">
+            <div className="pt-6 border-t border-[#E5E0D8] flex flex-col-reverse sm:flex-row justify-between items-center gap-4 text-xs text-[#64748B]">
+              <span className="font-semibold text-[#0B132B] bg-[#FFFDF5] px-3.5 py-2 rounded-lg border border-[#C5A059]/40 flex items-center gap-1.5 self-start sm:self-auto">
+                <UserCheck className="w-4 h-4 text-[#C5A059]" /> Published by: <strong className="text-[#0B132B]">{blog.author || "Admissions Office"}</strong>
+              </span>
               <Link
                 href="/blog"
                 className="px-5 py-2 bg-[#FAF8F5] hover:bg-[#0B132B] hover:text-[#C5A059] text-[#0B132B] font-bold rounded-lg border border-[#E5E0D8] transition w-full sm:w-auto text-center"
               >
                 ← Return to All Blogs
               </Link>
-              <span className="font-semibold text-[#0B132B] italic bg-[#FAF8F5] px-3 py-1.5 rounded border border-[#E5E0D8]">
-                Published by Admissions Faculty
-              </span>
             </div>
 
           </article>

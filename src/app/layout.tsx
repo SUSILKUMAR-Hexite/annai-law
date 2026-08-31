@@ -133,10 +133,10 @@ export default function RootLayout({
                 let npfWd42233417c945f8b51ec2c32bdf74b76 = new NpfWidgetsInit({
                   "widgetId":"d42233417c945f8b51ec2c32bdf74b76",
                   "baseurl":"widgets.in4.nopaperforms.com",
-                  "formTitle":"Enquiry Form",
+                  "formTitle":"Online Admission Application",
                   "titleColor":"#0B132B",
                   "backgroundColor":"#FAF8F5",
-                  "iframeHeight":"500px",
+                  "iframeHeight":"550px",
                   "buttonbgColor":"#C5A059",
                   "buttonTextColor":"#FFF"
                 });

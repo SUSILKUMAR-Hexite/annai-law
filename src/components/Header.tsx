@@ -29,7 +29,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
     <header className="sticky top-0 z-50 w-full bg-white border-b border-[#E5E0D8] shadow-xs">
       <div className="w-full mx-auto px-3 sm:px-5 lg:px-6">
         <div className="flex items-center justify-between h-20 gap-2 2xl:gap-4">
-          
+
           {/* LEFT: Institution Brand Logo */}
           <Link href="/" onClick={closeAll} className="flex items-center gap-3 shrink-0 py-1 group">
             <img

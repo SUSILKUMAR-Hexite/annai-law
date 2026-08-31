@@ -53,7 +53,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "contactInfo": {
       "phone": "9944144645, 9442628955",
       "email": "admission@annaicollege.com",
-      "address": "Annai College of Law, [Street address to be added], Kumbakonam, Thanjavur District, Tamil Nadu, India",
+      "address": "Annai College of Law, Kumbakonam, Thanjavur District, Tamil Nadu, India",
       "hours": "Monday to Saturday, 9:30 AM – 5:00 PM IST"
     }
   },

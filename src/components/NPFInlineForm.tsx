@@ -8,18 +8,18 @@ interface NPFInlineFormProps {
 
 export default function NPFInlineForm({ height = "720px" }: NPFInlineFormProps) {
   useEffect(() => {
-    // Inject the script for embedded widget if not already present
-    const existingScript = document.querySelector(
-      'script[src="https://widgets.in4.nopaperforms.com/emwgts.js"]'
-    );
-
-    if (!existingScript) {
-      const s = document.createElement("script");
-      s.type = "text/javascript";
-      s.async = true;
-      s.src = "https://widgets.in4.nopaperforms.com/emwgts.js";
-      document.body.appendChild(s);
+    // Force re-injection of emwgts.js script to ensure NPF renders properly on SPA navigation
+    const scriptUrl = "https://widgets.in4.nopaperforms.com/emwgts.js";
+    const existing = document.querySelector(`script[src="${scriptUrl}"]`);
+    if (existing) {
+      existing.remove();
     }
+
+    const s = document.createElement("script");
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = scriptUrl;
+    document.body.appendChild(s);
   }, []);
 
   return (

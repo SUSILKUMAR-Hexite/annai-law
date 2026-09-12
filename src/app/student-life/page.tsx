@@ -14,7 +14,7 @@ export default function StudentLifePage() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}

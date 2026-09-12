@@ -17,10 +17,10 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
   const email = contact?.email || "admission@annaicollege.com";
 
   return (
-    <footer className="bg-[#0B132B] text-slate-300 text-xs border-t-4 border-[#C5A059]">
+    <footer className="bg-[#1B315B] text-slate-200 text-xs border-t-4 border-[#C5A059]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
         {/* Top Section: Identity & Address */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-10 border-b border-white/10">
           <div className="space-y-4">
             <Link
               href="/"
@@ -32,23 +32,28 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
                 className="h-12 sm:h-14 w-auto object-contain"
               />
             </Link>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
-              Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.
+            <p className="text-slate-300 text-xs leading-relaxed max-w-sm">
+              Annai College of Law is committed to creating competent, ethical and socially responsible legal professionals. We blend academic excellence with practical training, legal research and professional ethics to shape the leaders of tomorrow.
             </p>
+            <div className="pt-2 flex flex-wrap gap-2 text-[10px] text-amber-300/80 font-medium">
+              <span>• Affiliated to TNDALU</span>
+              <span>• Approved by BCI</span>
+              <span>• UGC 2(f) & 12(B)</span>
+            </div>
           </div>
 
-          <div className="space-y-3 text-slate-400">
+          <div className="space-y-3 text-slate-300">
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Campus Location</h3>
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
               <div>
                 <p className="text-white font-semibold">Annai College of Law</p>
-                <p className="text-slate-300 text-xs">{contact?.address || "Kumbakonam, Thanjavur District, Tamil Nadu, India"}</p>
+                <p className="text-slate-200 text-xs">{contact?.address || "Kumbakonam, Thanjavur District, Tamil Nadu, India"}</p>
               </div>
             </div>
             <div className="pt-1">
               <a
-                href="https://maps.google.com/?q=Kumbakonam+Tamil+Nadu+India"
+                href="https://share.google/r6ki3KQQWa1tiEVIq"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#C5A059] hover:underline font-bold text-xs inline-flex items-center gap-1"
@@ -58,7 +63,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
             </div>
           </div>
 
-          <div className="space-y-3 text-slate-400">
+          <div className="space-y-3 text-slate-300">
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Contact & Hours</h3>
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
@@ -66,7 +71,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
                 <div className="flex flex-wrap gap-1.5 font-semibold">
                   {phoneNumbers.map((p: string, i: number) => (
                     <React.Fragment key={p}>
-                      {i > 0 && <span className="text-slate-500">,</span>}
+                      {i > 0 && <span className="text-slate-400">,</span>}
                       <a href={`tel:${p.replace(/[^0-9+]/g, "")}`} className="hover:text-[#C5A059] transition">
                         {p}
                       </a>
@@ -92,7 +97,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-xs">
           {/* Column 1: About */}
           <div className="space-y-3">
-            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-slate-800 pb-1">About</h4>
+            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-white/10 pb-1">About</h4>
             <ul className="space-y-2">
               <li><Link href="/about/college-profile" className="hover:text-[#C5A059] transition">College Profile</Link></li>
               <li><Link href="/about/vision-mission" className="hover:text-[#C5A059] transition">Vision & Mission</Link></li>
@@ -104,7 +109,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
 
           {/* Column 2: Academics */}
           <div className="space-y-3">
-            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-slate-800 pb-1">Academics</h4>
+            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-white/10 pb-1">Academics</h4>
             <ul className="space-y-2">
               <li><Link href="/courses" className="hover:text-[#C5A059] transition">Courses</Link></li>
               <li><Link href="/academics/research" className="hover:text-[#C5A059] transition">Research</Link></li>
@@ -114,7 +119,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
 
           {/* Column 3: Admissions */}
           <div className="space-y-3">
-            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-slate-800 pb-1">Admissions</h4>
+            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-white/10 pb-1">Admissions</h4>
             <ul className="space-y-2">
               <li><Link href="/admissions/eligibility" className="hover:text-[#C5A059] transition">Eligibility</Link></li>
               <li><Link href="/admissions/process" className="hover:text-[#C5A059] transition">Admission Process</Link></li>
@@ -126,7 +131,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
 
           {/* Column 4: Campus */}
           <div className="space-y-3">
-            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-slate-800 pb-1">Campus</h4>
+            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-white/10 pb-1">Campus</h4>
             <ul className="space-y-2">
               <li><Link href="/campus/library" className="hover:text-[#C5A059] transition">Library</Link></li>
               <li><Link href="/campus/moot-court" className="hover:text-[#C5A059] transition">Moot Court</Link></li>
@@ -138,7 +143,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
 
           {/* Column 5: Student Life */}
           <div className="space-y-3">
-            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-slate-800 pb-1">Student Life</h4>
+            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-white/10 pb-1">Student Life</h4>
             <ul className="space-y-2">
               <li><Link href="/student-life/clubs" className="hover:text-[#C5A059] transition">Clubs & Committees</Link></li>
               <li><Link href="/student-life/seminars" className="hover:text-[#C5A059] transition">Seminars</Link></li>
@@ -148,7 +153,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
 
           {/* Column 6: News & Events */}
           <div className="space-y-3">
-            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-slate-800 pb-1">News & Events</h4>
+            <h4 className="font-bold text-[#C5A059] uppercase tracking-wider text-xs border-b border-white/10 pb-1">News & Events</h4>
             <ul className="space-y-2">
               <li><Link href="/news" className="hover:text-[#C5A059] transition">News</Link></li>
               <li><Link href="/events" className="hover:text-[#C5A059] transition">Events</Link></li>
@@ -158,9 +163,9 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-500">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-400">
           <p>© {new Date().getFullYear()} Annai College of Law, Tamil Nadu, India. All Rights Reserved.</p>
-          <div className="flex items-center gap-4 text-slate-400">
+          <div className="flex items-center gap-4 text-slate-300">
             <Link href="/privacy-policy" className="hover:text-[#C5A059] transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#C5A059] transition">Terms of Service</Link>
           </div>

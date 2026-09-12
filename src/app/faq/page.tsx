@@ -33,7 +33,7 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <JsonLd data={faqSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
@@ -55,7 +55,7 @@ export default function FaqPage() {
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full p-5 text-left font-bold text-sm text-[#0B132B] flex justify-between items-center hover:bg-[#FAF8F5] transition"
+                className="w-full p-5 text-left font-bold text-sm text-[#1B315B] flex justify-between items-center hover:bg-[#FAF8F5] transition"
               >
                 <span>{faq.question}</span>
                 {openIndex === idx ? (

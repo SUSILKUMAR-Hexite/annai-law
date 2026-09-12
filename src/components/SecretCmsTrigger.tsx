@@ -57,7 +57,7 @@ export default function SecretCmsTrigger({ onContentUpdated }: SecretCmsTriggerP
     <>
       {/* Floating Admin Toolbar when Authenticated */}
       {credentials && (
-        <div className="fixed bottom-4 left-4 z-40 bg-[#0B132B] text-white px-4 py-2.5 rounded-xl border border-[#C5A059] shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div className="fixed bottom-4 left-4 z-40 bg-[#1B315B] text-white px-4 py-2.5 rounded-xl border border-[#C5A059] shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="flex items-center gap-2 text-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-bold text-[#C5A059]">Secret CMS Active</span>

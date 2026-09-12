@@ -18,7 +18,7 @@ export default function ScholarshipsPage() {
   const data = fullAdmissions?.scholarships || { types: [] };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -33,22 +33,8 @@ export default function ScholarshipsPage() {
       <section className="py-14 sm:py-20 bg-[#F8F6F0] flex-grow">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-4 shadow-sm hover:border-[#C5A059] transition">
-            <div className="flex items-center gap-3 border-b border-[#E5E0D8] pb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center text-[#C5A059] shrink-0">
-                <Award className="w-5 h-5" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B132B]">
-                In short
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              {data.inShort}
-            </p>
-          </div>
-
           <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
-            <h3 className="text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-3">
+            <h3 className="text-xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-3">
               Available Financial Support Schemes
             </h3>
 
@@ -56,14 +42,14 @@ export default function ScholarshipsPage() {
               {data.types.map((type: string, idx: number) => (
                 <div key={idx} className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#C5A059] shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0B132B]">{type}</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#1B315B]">{type}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
-            <h3 className="text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-3">
+            <h3 className="text-xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-3">
               Related pages
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -71,21 +57,21 @@ export default function ScholarshipsPage() {
                 href="/admissions/eligibility"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#0B132B] group-hover:text-[#C5A059]">Eligibility</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Eligibility</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
                 href="/admissions/process"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#0B132B] group-hover:text-[#C5A059]">Admission Process</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Admission Process</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
                 href="/admissions/fees"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#0B132B] group-hover:text-[#C5A059]">Fee Structure</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Fee Structure</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
             </div>

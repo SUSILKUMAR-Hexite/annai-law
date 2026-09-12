@@ -3,8 +3,8 @@
 @layer base {
   :root {
     --background: #f8f6f0;
-    --foreground: #0b132b;
-    --primary-navy: #0b132b;
+    --foreground: #1b315b;
+    --primary-navy: #1b315b;
     --accent-gold: #c5a059;
     --accent-gold-dark: #b38f4d;
     --card-bg: #ffffff;
@@ -45,12 +45,12 @@
 }
 
 .navy-btn {
-  background-color: #0b132b;
+  background-color: #1b315b;
   color: #ffffff;
   transition: all 0.2s ease-in-out;
 }
 .navy-btn:hover {
-  background-color: #1c2541;
+  background-color: #264275;
 }
 
 .gold-text {
@@ -58,7 +58,83 @@
 }
 
 .navy-text {
-  color: #0b132b;
+  color: #1b315b;
+}
+
+/* ============================================================
+   Scroll-Triggered Motion & Reveal Animations
+   ============================================================ */
+.reveal-on-scroll,
+.reveal-fade-up,
+.reveal-fade-left,
+.reveal-fade-right,
+.reveal-scale,
+.reveal-stagger > * {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition-property: opacity, transform;
+  transition-duration: 0.75s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Initial Directional Offsets */
+.reveal-on-scroll,
+.reveal-fade-up {
+  transform: translateY(32px);
+}
+
+.reveal-fade-left {
+  transform: translateX(36px);
+}
+
+.reveal-fade-right {
+  transform: translateX(-36px);
+}
+
+.reveal-scale {
+  transform: scale(0.94) translateY(20px);
+}
+
+/* Cascading Stagger Delays for Grid / List Items */
+.reveal-stagger > *:nth-child(1) { transition-delay: 40ms; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 120ms; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 200ms; }
+.reveal-stagger > *:nth-child(4) { transition-delay: 280ms; }
+.reveal-stagger > *:nth-child(5) { transition-delay: 360ms; }
+.reveal-stagger > *:nth-child(6) { transition-delay: 440ms; }
+.reveal-stagger > *:nth-child(7) { transition-delay: 520ms; }
+.reveal-stagger > *:nth-child(8) { transition-delay: 600ms; }
+
+/* Explicit Delay Helper Classes */
+.delay-75  { transition-delay: 75ms !important; }
+.delay-100 { transition-delay: 100ms !important; }
+.delay-150 { transition-delay: 150ms !important; }
+.delay-200 { transition-delay: 200ms !important; }
+.delay-250 { transition-delay: 250ms !important; }
+.delay-300 { transition-delay: 300ms !important; }
+.delay-350 { transition-delay: 350ms !important; }
+.delay-400 { transition-delay: 400ms !important; }
+.delay-500 { transition-delay: 500ms !important; }
+
+/* Triggered Visible State */
+.is-revealed,
+.reveal-stagger.is-revealed > * {
+  opacity: 1 !important;
+  transform: translate(0, 0) scale(1) !important;
+}
+
+/* Respect Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-fade-up,
+  .reveal-fade-left,
+  .reveal-fade-right,
+  .reveal-scale,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Smooth Scrolling */
@@ -94,7 +170,7 @@ html {
 
 .npfWidgetButton.bg-white {
   background-color: #ffffff !important;
-  color: #0b132b !important;
+  color: #1b315b !important;
   border: 1px solid #e5e0d8 !important;
 }
 

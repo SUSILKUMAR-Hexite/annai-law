@@ -16,6 +16,13 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
+  Landmark,
+  BookOpen,
+  Feather,
+  Target,
+  Eye,
+  CheckCircle2,
+  Award,
 } from "lucide-react";
 import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
 
@@ -25,99 +32,48 @@ export default function Home() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [activeCampusFilter, setActiveCampusFilter] = useState("All");
 
-  // Dynamic Live State loaded from Server APIs
-  const [siteData, setSiteData] = useState<any>({
-    hero: {
-      tagline: "Building the Next Generation of Legal Professional",
-      title: "Build your future in law",
-      subhead: "Begin your journey towards a rewarding legal career with Annai College of Law.",
-      exploreCoursesCta: "Explore Courses",
-      applyNowCta: "Apply Now",
-      highlights: [
-        "5-Year B.A. LL.B. (Hons.)",
-        "3-Year LL.B. (Hons.)",
-        "Moot Court Advocacy",
-        "Legal aid cell"
-      ]
-    },
-    about: {
-      sectionTag: "About the college",
-      headline: "Shape your future in legal education",
-      paragraph1: "Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.",
-      paragraph2: "Teaching combines classroom instruction with moot court practice, drafting exercises, internships and legal aid work, so students graduate able to read a statute, argue a position and serve a client responsibly.",
-      ctaText: "Discover Annai College of Law"
-    },
-    whyChoose: {
-      sectionTag: "Why choose Annai",
-      headline: "An institution built around legal practice",
-      cards: [
-        {
-          title: "Clinical Legal Exposure",
-          description: "Hands-on court practice, drafting workshops, and litigation exposure supervised by experienced advocates."
-        },
-        {
-          title: "Experienced Faculty",
-          description: "Teaching and clinical supervision by the college's faculty of law."
-        },
-        {
-          title: "Moot Court Training",
-          description: "Memorial drafting and oral advocacy practice before faculty benches."
-        },
-        {
-          title: "Legal Research",
-          description: "Library-based research method, citation practice and seminar papers."
-        },
-        {
-          title: "Student Development",
-          description: "Legal aid camps, clubs, committees and seminars beyond the classroom."
-        },
-        {
-          title: "Campus Experience",
-          description: "Law library, moot court hall, lecture classrooms and student amenities."
-        }
-      ]
-    }
-  });
+  // Dynamic Live State loaded from Server APIs (initialized with DEFAULT_CMS_DATA.site for zero-flicker render)
+  const [siteData, setSiteData] = useState<any>(DEFAULT_CMS_DATA.site);
   const [programmesData, setProgrammesData] = useState<any[]>(DEFAULT_CMS_DATA.programmes || []);
   const [newsData, setNewsData] = useState<any[]>(DEFAULT_CMS_DATA.news || []);
   const [eventsData, setEventsData] = useState<any[]>(DEFAULT_CMS_DATA.events || []);
   const [galleryData, setGalleryData] = useState<any[]>(
     DEFAULT_CMS_DATA.gallery || [
       {
-        title: "Law College Campus Grounds",
-        desc: "Lush green palms and South Indian academic block at Annai College of Law",
+        title: "Practical Advocacy & Legal Clinic",
+        desc: "Students engaging in case analysis, practical advocacy workshops, and peer legal discussions.",
         category: "Campus",
-        image: "/images/students_campus.png"
+        image: "/images/campus_advocates_lawn.jpg"
       },
       {
-        title: "Moot Court Hall Advocacy",
-        desc: "Tamil law students practicing advocacy in formal advocate gowns",
+        title: "Moot Court Training & Advocacy",
+        desc: "Rigorous simulated appellate proceedings developing courtroom presentation and oral argumentation skills.",
         category: "Moot Court",
         image: "/images/moot_court.png"
       },
       {
-        title: "Comprehensive Law Library",
-        desc: "Extensive collection of Indian Law Reports and law journals",
+        title: "Law Library & Legal Research Wing",
+        desc: "Comprehensive legal repository housing landmark law reports, statutory codes, and national journals.",
         category: "Library",
         image: "/images/library.png"
       },
       {
-        title: "Interactive Lecture Hall",
-        desc: "Modern law lecture hall with South Indian law faculty and students",
+        title: "Academic Lecture Sessions",
+        desc: "Interactive discourse on constitutional jurisprudence, procedural codes, and legal theory led by faculty.",
         category: "Classrooms",
         image: "/images/lecture_hall.png"
       },
       {
-        title: "Aerial View of Campus",
-        desc: "Serene campus in Tamil Nadu with green palm groves and sports grounds",
+        title: "Case Briefing & Legal Analysis",
+        desc: "Collaborative peer research groups reviewing trial records, statutory interpretations, and memorial drafts.",
         category: "Campus",
-        image: "/images/campus_aerial.png"
+        image: "/images/campus_case_briefing_hd.jpg"
       },
       {
-        title: "Academic Block Entrance",
-        desc: "Traditional South Indian architecture with red-tiled roofs and stone archways",
+        title: "Student Life & Academic Exchange",
+        desc: "A collegial campus environment fostering debate, legal scholarship, and professional leadership development.",
         category: "Campus",
-        image: "/images/academic_block.png"
+        image: "/images/campus_academic_exchange_hd.jpg"
       }
     ]
   );
@@ -153,7 +109,7 @@ export default function Home() {
       : galleryData.filter((item) => item.category === activeCampusFilter);
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans pb-16">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       {/* Header Navigation */}
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
@@ -197,29 +153,29 @@ export default function Home() {
         {/* Hero Content Container */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <span className="text-[11px] sm:text-xs font-bold text-[#C5A059] uppercase tracking-widest block drop-shadow">
+            <span className="text-[11px] sm:text-xs font-bold text-[#C5A059] uppercase tracking-widest block drop-shadow reveal-fade-up">
               {siteData.hero.tagline}
             </span>
 
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-serif leading-tight tracking-tight text-white drop-shadow-md">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-serif leading-tight tracking-tight text-white drop-shadow-md reveal-fade-up delay-100">
               {siteData.hero.title}
             </h1>
 
-            <p className="text-sm sm:text-base md:text-lg text-slate-100 leading-relaxed max-w-2xl font-light drop-shadow">
+            <p className="text-sm sm:text-base md:text-lg text-slate-100 leading-relaxed max-w-2xl font-light drop-shadow reveal-fade-up delay-200">
               {siteData.hero.subhead}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4 reveal-fade-up delay-300">
               <Link
                 href="/courses"
-                className="gold-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg text-center"
+                className="gold-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg text-center hover:scale-105 transition-transform"
               >
                 {siteData.hero.exploreCoursesCta}
               </Link>
               <button
                 type="button"
                 onClick={() => setIsApplyModalOpen(true)}
-                className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-white text-white hover:bg-white hover:text-[#0B132B] transition text-center"
+                className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-white text-white hover:bg-white hover:text-[#1B315B] transition-all hover:scale-105 text-center"
               >
                 {siteData.hero.applyNowCta}
               </button>
@@ -228,81 +184,137 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 Key Pillars / Highlights Bar */}
-      <section className="bg-[#FAF8F5] py-12 border-b border-[#E5E0D8]">
+      {/* Approvals & Affiliations Showcase */}
+      <section className="bg-[#FAF8F5] py-10 sm:py-12 border-b border-[#E5E0D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] transition">
-              <div className="w-12 h-12 rounded-lg bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center shrink-0">
-                <Scale className="w-6 h-6" />
+          <div className="text-center max-w-2xl mx-auto mb-6">
+            <div className="flex items-center justify-center gap-3">
+              <div className="h-[1px] w-12 sm:w-24 bg-[#C5A059]" />
+              <div className="w-2 h-2 rounded-full bg-[#C5A059]" />
+              <h2 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#1B315B]">
+                APPROVALS & AFFILIATIONS
+              </h2>
+              <div className="w-2 h-2 rounded-full bg-[#C5A059]" />
+              <div className="h-[1px] w-12 sm:w-24 bg-[#C5A059]" />
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-[#E5E0D8] shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E0D8]">
+            {/* 1. Affiliated to Tamil Nadu Dr. Ambedkar Law University */}
+            <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-3 hover:bg-[#FAF8F5]/60 transition group">
+              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:border-[#C5A059] group-hover:text-[#C5A059] transition-all duration-300 shadow-sm">
+                <Landmark className="w-7 h-7" />
               </div>
-              <div>
-                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Clinical Legal Exposure</h3>
-                <p className="text-xs text-[#64748B] mt-1">Court drafting & advocacy workshops</p>
+              <div className="space-y-1">
+                <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
+                  State Law University
+                </span>
+                <h3 className="text-sm sm:text-base font-bold font-serif text-[#1B315B] leading-snug">
+                  Affiliated to Tamil Nadu Dr. Ambedkar Law University
+                </h3>
               </div>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Tamil Nadu's apex specialized university for legal instruction & curriculum.
+              </p>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] transition">
-              <div className="w-12 h-12 rounded-lg bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center shrink-0">
-                <Building className="w-6 h-6" />
+            {/* 2. Approved by Bar Council of India */}
+            <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-3 hover:bg-[#FAF8F5]/60 transition group">
+              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:border-[#C5A059] group-hover:text-[#C5A059] transition-all duration-300 shadow-sm">
+                <Scale className="w-7 h-7" />
               </div>
-              <div>
-                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Campus Infrastructure</h3>
-                <p className="text-xs text-[#64748B] mt-1">Law library, moot court & classrooms</p>
+              <div className="space-y-1">
+                <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
+                  Apex Statutory Council
+                </span>
+                <h3 className="text-sm sm:text-base font-bold font-serif text-[#1B315B] leading-snug">
+                  Approved by Bar Council of India
+                </h3>
               </div>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Apex statutory body regulating legal profession & qualification across India.
+              </p>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] transition">
-              <div className="w-12 h-12 rounded-lg bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center shrink-0">
-                <Users className="w-6 h-6" />
+            {/* 3. Recognized under 2(f) & 12(B) of UGC Act */}
+            <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-3 hover:bg-[#FAF8F5]/60 transition group">
+              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:border-[#C5A059] group-hover:text-[#C5A059] transition-all duration-300 shadow-sm">
+                <GraduationCap className="w-7 h-7" />
               </div>
-              <div>
-                <h3 className="text-lg font-bold font-serif text-[#0B132B]">Student Legal Aid</h3>
-                <p className="text-xs text-[#64748B] mt-1">Legal aid cell, clubs & seminars</p>
+              <div className="space-y-1">
+                <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
+                  Central University Grants Commission
+                </span>
+                <h3 className="text-sm sm:text-base font-bold font-serif text-[#1B315B] leading-snug">
+                  Recognized under 2(f) & 12(B) of UGC Act
+                </h3>
               </div>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Central statutory recognition under UGC Act, 1956 for higher legal education.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="py-20 bg-[#F8F6F0]">
+      {/* About Section - Classic Shape Your Future Layout */}
+      <section className="py-20 bg-[#F8F6F0] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="relative h-[380px] sm:h-[450px] rounded-2xl overflow-hidden shadow-lg border border-[#E5E0D8]">
+            <div className="relative h-[380px] sm:h-[480px] rounded-2xl overflow-hidden shadow-lg border border-[#E5E0D8] group reveal-fade-right">
               <Image
-                src="/images/campus_aerial.png"
-                alt="Aerial view of the college campus with lawns and academic buildings"
+                src="/images/law_classroom_students.jpg"
+                alt="Tamil law students in an interactive classroom lecture at Annai College of Law"
                 fill
-                className="object-cover"
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 unoptimized
               />
             </div>
 
             <div className="space-y-6">
-              <div className="space-y-2">
+              <div className="space-y-2 reveal-fade-left">
                 <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
-                  {siteData.about.sectionTag}
+                  {siteData.about.sectionTag || "About the college"}
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B132B]">
-                  {siteData.about.headline}
+                <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#1B315B]">
+                  {siteData.about.headline || "Shape your future in legal education"}
                 </h2>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed reveal-fade-left delay-100">
                 {siteData.about.paragraph1}
               </p>
 
-              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed reveal-fade-left delay-200">
                 {siteData.about.paragraph2}
               </p>
 
-              <div className="pt-2">
+              {/* 4 Focus Pillars from brochure */}
+              <div className="grid grid-cols-2 gap-3 pt-2 reveal-fade-left delay-250">
+                <div className="bg-white p-3 rounded-xl border border-[#E5E0D8] flex items-center gap-2.5">
+                  <BookOpen className="w-4 h-4 text-[#C5A059] shrink-0" />
+                  <span className="text-xs font-bold text-[#1B315B]">Academic Excellence</span>
+                </div>
+                <div className="bg-white p-3 rounded-xl border border-[#E5E0D8] flex items-center gap-2.5">
+                  <Scale className="w-4 h-4 text-[#C5A059] shrink-0" />
+                  <span className="text-xs font-bold text-[#1B315B]">Practical Training</span>
+                </div>
+                <div className="bg-white p-3 rounded-xl border border-[#E5E0D8] flex items-center gap-2.5">
+                  <Feather className="w-4 h-4 text-[#C5A059] shrink-0" />
+                  <span className="text-xs font-bold text-[#1B315B]">Legal Research</span>
+                </div>
+                <div className="bg-white p-3 rounded-xl border border-[#E5E0D8] flex items-center gap-2.5">
+                  <Users className="w-4 h-4 text-[#C5A059] shrink-0" />
+                  <span className="text-xs font-bold text-[#1B315B]">Social Justice & Ethics</span>
+                </div>
+              </div>
+
+              <div className="pt-2 reveal-fade-left delay-300">
                 <Link
                   href="/about"
-                  className="gold-btn px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
+                  className="gold-btn px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 hover:translate-x-1 transition-transform"
                 >
-                  {siteData.about.ctaText} <ArrowRight className="w-4 h-4" />
+                  {siteData.about.ctaText || "Discover Annai College of Law"} <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -313,25 +325,25 @@ export default function Home() {
       {/* Why Choose Annai (6 Practice-Focused Pillars) */}
       <section className="py-20 bg-[#FAF8F5] border-t border-b border-[#E5E0D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center max-w-2xl mx-auto space-y-3 reveal-fade-up">
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
               {siteData.whyChoose.sectionTag}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B132B]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#1B315B]">
               {siteData.whyChoose.headline}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-stagger">
             {siteData.whyChoose.cards.map((card: any, idx: number) => (
               <div
                 key={idx}
-                className="bg-white p-8 rounded-xl border border-[#E5E0D8] shadow-sm space-y-4 hover:border-[#C5A059] hover:shadow-md transition"
+                className="bg-white p-8 rounded-xl border border-[#E5E0D8] shadow-sm space-y-4 hover:border-[#C5A059] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 reveal-scale"
               >
                 <div className="w-10 h-10 rounded-lg bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center font-serif font-bold text-sm">
                   0{idx + 1}
                 </div>
-                <h3 className="text-xl font-bold font-serif text-[#0B132B]">{card.title}</h3>
+                <h3 className="text-xl font-bold font-serif text-[#1B315B]">{card.title}</h3>
                 <p className="text-xs text-[#64748B] leading-relaxed">{card.description}</p>
               </div>
             ))}
@@ -342,11 +354,11 @@ export default function Home() {
       {/* Programmes Directory */}
       <section className="py-20 bg-[#F8F6F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center max-w-2xl mx-auto space-y-3 reveal-fade-up">
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
               Academic Programmes
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B132B]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#1B315B]">
               Law degrees & qualifications
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B]">
@@ -360,20 +372,20 @@ export default function Home() {
               : programmesData.length === 2
                 ? "md:grid-cols-2 max-w-5xl mx-auto"
                 : "md:grid-cols-3"
-              } gap-8`}
+              } gap-8 reveal-stagger`}
           >
             {programmesData.map((prog) => (
               <div
                 key={prog.id}
-                className="bg-white p-8 rounded-xl border border-[#E5E0D8] shadow-sm space-y-6 flex flex-col justify-between hover:border-[#C5A059] transition"
+                className="bg-white p-8 rounded-xl border border-[#E5E0D8] shadow-sm space-y-6 flex flex-col justify-between hover:border-[#C5A059] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 reveal-fade-up"
               >
                 <div className="space-y-4">
                   <span className="px-3 py-1 bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] text-[10px] font-bold uppercase tracking-wider rounded-full inline-block">
                     {prog.category}
                   </span>
-                  <h3 className="text-2xl font-bold font-serif text-[#0B132B]">{prog.title}</h3>
+                  <h3 className="text-2xl font-bold font-serif text-[#1B315B]">{prog.title}</h3>
                   <p className="text-xs text-[#64748B] leading-relaxed">{prog.description}</p>
-                  <div className="pt-2 border-t border-[#E5E0D8] space-y-2 text-xs text-[#0B132B]">
+                  <div className="pt-2 border-t border-[#E5E0D8] space-y-2 text-xs text-[#1B315B]">
                     <div>
                       <span className="font-bold text-[#C5A059]">Duration: </span>
                       {prog.duration}
@@ -388,7 +400,7 @@ export default function Home() {
                 <div className="pt-4">
                   <Link
                     href={prog.slug}
-                    className="gold-btn w-full py-3 rounded-sm font-bold text-xs uppercase tracking-wider block text-center shadow-sm"
+                    className="gold-btn w-full py-3 rounded-sm font-bold text-xs uppercase tracking-wider block text-center shadow-sm hover:scale-[1.02] transition-transform"
                   >
                     Programme Details
                   </Link>
@@ -400,21 +412,21 @@ export default function Home() {
       </section>
 
       {/* 4-Step Admission Process Stepper */}
-      <section className="py-20 bg-[#0B132B] text-white border-t border-b border-amber-600/20">
+      <section className="py-20 bg-[#1B315B] text-white border-t border-b border-amber-600/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center max-w-2xl mx-auto space-y-3 reveal-fade-up">
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
               Admissions
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-serif text-white">
               Admission Process
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-slate-200">
               Four clear steps to secure your seat at Annai College of Law.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-stagger">
             {[
               {
                 step: "01",
@@ -439,21 +451,21 @@ export default function Home() {
             ].map((st) => (
               <div
                 key={st.step}
-                className="bg-slate-900/60 p-6 rounded-xl border border-slate-800 space-y-3 text-center hover:border-[#C5A059] transition flex flex-col items-center justify-start"
+                className="bg-[#122342]/80 p-6 rounded-xl border border-white/10 space-y-3 text-center hover:border-[#C5A059] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-start shadow-md reveal-fade-up"
               >
-                <div className="w-10 h-10 rounded-full bg-[#C5A059] text-[#0B132B] font-bold text-sm flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#C5A059] text-[#1B315B] font-bold text-sm flex items-center justify-center shrink-0 shadow-md">
                   {st.step}
                 </div>
                 <h4 className="font-bold text-base font-serif text-white">{st.title}</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">{st.desc}</p>
+                <p className="text-xs text-slate-200 leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="text-center pt-4">
+          <div className="text-center pt-4 reveal-fade-up delay-200">
             <button
               onClick={() => setIsApplyModalOpen(true)}
-              className="gold-btn px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider shadow-lg"
+              className="gold-btn px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-transform"
             >
               Start Your Application Online
             </button>
@@ -464,11 +476,11 @@ export default function Home() {
       {/* Dynamic Campus Gallery */}
       <section className="py-20 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center max-w-2xl mx-auto space-y-3 reveal-fade-up">
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
               Campus
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B132B]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#1B315B]">
               Campus experience
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B]">
@@ -477,15 +489,15 @@ export default function Home() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="flex flex-wrap justify-center gap-2 reveal-fade-up delay-100">
             {["All", "Campus", "Library", "Moot Court", "Classrooms", "Events", "Student Activities"].map(
               (cat) => (
                 <button
                   key={cat}
                   onClick={() => setActiveCampusFilter(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition ${activeCampusFilter === cat
-                    ? "bg-[#0B132B] text-white shadow"
-                    : "bg-white text-[#64748B] border border-[#E5E0D8] hover:text-[#0B132B]"
+                    ? "bg-[#1B315B] text-white shadow"
+                    : "bg-white text-[#64748B] border border-[#E5E0D8] hover:text-[#1B315B]"
                     }`}
                 >
                   {cat}
@@ -495,11 +507,11 @@ export default function Home() {
           </div>
 
           {/* Gallery Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger">
             {filteredGallery.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl overflow-hidden border border-[#E5E0D8] shadow-sm group hover:border-[#C5A059] transition flex flex-col justify-between"
+                className="bg-white rounded-xl overflow-hidden border border-[#E5E0D8] shadow-sm group hover:border-[#C5A059] hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 flex flex-col justify-between reveal-scale"
               >
                 <div className="relative h-56 w-full overflow-hidden">
                   <Image
@@ -509,12 +521,12 @@ export default function Home() {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     unoptimized
                   />
-                  <span className="absolute top-3 left-3 bg-[#0B132B]/80 text-[#C5A059] px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider">
+                  <span className="absolute top-3 left-3 bg-[#1B315B]/80 text-[#C5A059] px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider">
                     {item.category}
                   </span>
                 </div>
                 <div className="p-5 space-y-1">
-                  <h4 className="font-bold text-base font-serif text-[#0B132B]">{item.title}</h4>
+                  <h4 className="font-bold text-base font-serif text-[#1B315B]">{item.title}</h4>
                   <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
                 </div>
               </div>
@@ -529,12 +541,12 @@ export default function Home() {
           {/* News & Announcements */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
-              <div className="flex justify-between items-end border-b border-[#E5E0D8] pb-4">
+              <div className="flex justify-between items-end border-b border-[#E5E0D8] pb-4 reveal-fade-up">
                 <div>
                   <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
                     Updates
                   </span>
-                  <h3 className="text-2xl font-bold font-serif text-[#0B132B]">
+                  <h3 className="text-2xl font-bold font-serif text-[#1B315B]">
                     News & Announcements
                   </h3>
                 </div>
@@ -546,11 +558,11 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-4 reveal-stagger">
                 {newsData.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm space-y-2 hover:border-[#C5A059] transition"
+                    className="bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm space-y-2 hover:border-[#C5A059] hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-fade-up"
                   >
                     <div className="flex items-center gap-3 text-[11px] text-[#64748B]">
                       <span className="px-2 py-0.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded text-[#C5A059] font-bold uppercase">
@@ -558,7 +570,7 @@ export default function Home() {
                       </span>
                       <span>{item.date}</span>
                     </div>
-                    <h4 className="text-lg font-bold font-serif text-[#0B132B]">{item.title}</h4>
+                    <h4 className="text-lg font-bold font-serif text-[#1B315B]">{item.title}</h4>
                     <p className="text-xs text-[#64748B] leading-relaxed">{item.description}</p>
                   </div>
                 ))}
@@ -567,26 +579,26 @@ export default function Home() {
 
             {/* Upcoming Events */}
             <div className="space-y-6">
-              <div className="border-b border-[#E5E0D8] pb-4">
+              <div className="border-b border-[#E5E0D8] pb-4 reveal-fade-up">
                 <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
                   Calendar
                 </span>
-                <h3 className="text-2xl font-bold font-serif text-[#0B132B]">Upcoming Events</h3>
+                <h3 className="text-2xl font-bold font-serif text-[#1B315B]">Upcoming Events</h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-4 reveal-stagger">
                 {eventsData.map((ev) => (
                   <div
                     key={ev.id}
-                    className="bg-white p-5 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] transition"
+                    className="bg-white p-5 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-fade-up"
                   >
-                    <div className="w-12 h-14 rounded-lg bg-[#0B132B] text-white flex flex-col items-center justify-center shrink-0 border border-[#C5A059]/40">
+                    <div className="w-12 h-14 rounded-lg bg-[#1B315B] text-white flex flex-col items-center justify-center shrink-0 border border-[#C5A059]/40">
                       <span className="text-xs font-bold text-[#C5A059]">{ev.month}</span>
                       <span className="text-lg font-bold font-serif leading-none">{ev.day}</span>
                     </div>
                     <div className="space-y-1 text-xs">
                       <span className="text-[10px] font-bold text-[#C5A059] uppercase">{ev.category}</span>
-                      <h4 className="font-bold text-[#0B132B] leading-snug">{ev.title}</h4>
+                      <h4 className="font-bold text-[#1B315B] leading-snug">{ev.title}</h4>
                       <p className="text-[#64748B] text-[11px] leading-relaxed">{ev.description}</p>
                     </div>
                   </div>
@@ -597,22 +609,20 @@ export default function Home() {
         </div>
       </section>
 
-
-
       {/* FAQ & Quick Answer Box */}
       <section className="py-20 bg-[#F8F6F0] border-t border-[#E5E0D8]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-3">
+          <div className="text-center space-y-3 reveal-fade-up">
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
               Frequently Asked Questions
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B132B]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#1B315B]">
               Questions about law admissions
             </h2>
           </div>
 
           {/* Featured Quick Answer Box */}
-          <div className="bg-[#0B132B] text-white p-6 sm:p-8 rounded-2xl shadow-xl border border-amber-600/30 space-y-3">
+          <div className="bg-[#1B315B] text-white p-6 sm:p-8 rounded-2xl shadow-xl border border-amber-600/30 space-y-3 reveal-scale hover:shadow-2xl transition-all duration-300">
             <div className="text-xs font-bold text-[#C5A059] uppercase tracking-wider">
               Quick Answer
             </div>
@@ -622,17 +632,17 @@ export default function Home() {
           </div>
 
           {/* Accordion FAQ List */}
-          <div className="space-y-4">
+          <div className="space-y-4 reveal-stagger">
             {faqsData.items?.map((faq: any, idx: number) => {
               const isOpen = openFaqIndex === idx;
               return (
                 <div
                   key={faq.id || idx}
-                  className="bg-white rounded-xl border border-[#E5E0D8] shadow-sm overflow-hidden transition"
+                  className="bg-white rounded-xl border border-[#E5E0D8] shadow-sm overflow-hidden transition-all duration-300 reveal-fade-up"
                 >
                   <button
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full p-5 text-left font-serif font-bold text-sm sm:text-base text-[#0B132B] flex justify-between items-center gap-4 hover:text-[#C5A059] transition"
+                    className="w-full p-5 text-left font-serif font-bold text-sm sm:text-base text-[#1B315B] flex justify-between items-center gap-4 hover:text-[#C5A059] transition"
                   >
                     <span>{faq.question}</span>
                     {isOpen ? (

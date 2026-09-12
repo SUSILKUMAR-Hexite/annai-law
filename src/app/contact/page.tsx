@@ -8,7 +8,7 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import NPFInlineForm from "@/components/NPFInlineForm";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ExternalLink } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <JsonLd data={contactSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
@@ -67,7 +67,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             {/* Contact Details Card */}
             <div className="bg-white p-8 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
-              <h2 className="text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-3">
+              <h2 className="text-xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-3">
                 Admissions & Administrative Desk
               </h2>
               <div className="space-y-5 text-sm text-[#64748B]">
@@ -76,8 +76,8 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-0.5">Phone Helpline</span>
-                    <div className="flex flex-wrap gap-2 text-base font-bold text-[#0B132B]">
+                    <span className="block text-xs font-bold text-[#1B315B] uppercase tracking-wider mb-0.5">Phone Helpline</span>
+                    <div className="flex flex-wrap gap-2 text-base font-bold text-[#1B315B]">
                       {phoneNumbers.map((p: string, i: number) => (
                         <React.Fragment key={p}>
                           {i > 0 && <span className="text-[#64748B] font-normal">,</span>}
@@ -95,8 +95,8 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-0.5">Email Address</span>
-                    <a href={`mailto:${email}`} className="hover:text-[#C5A059] font-bold text-base text-[#0B132B] transition">
+                    <span className="block text-xs font-bold text-[#1B315B] uppercase tracking-wider mb-0.5">Email Address</span>
+                    <a href={`mailto:${email}`} className="hover:text-[#C5A059] font-bold text-base text-[#1B315B] transition">
                       {email}
                     </a>
                   </div>
@@ -107,8 +107,16 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-0.5">Campus Address</span>
-                    <span className="text-[#0B132B] font-medium leading-relaxed block">{contact?.address}</span>
+                    <span className="block text-xs font-bold text-[#1B315B] uppercase tracking-wider mb-0.5">Campus Address</span>
+                    <span className="text-[#1B315B] font-medium leading-relaxed block">{contact?.address}</span>
+                    <a
+                      href="https://share.google/r6ki3KQQWa1tiEVIq"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#C5A059] hover:underline font-bold text-xs inline-flex items-center gap-1 mt-1"
+                    >
+                      View on Google Maps <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
                 </div>
 
@@ -117,8 +125,8 @@ export default function ContactPage() {
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold text-[#0B132B] uppercase tracking-wider mb-0.5">Office Hours</span>
-                    <span className="text-[#0B132B] font-medium leading-relaxed block">{hours}</span>
+                    <span className="block text-xs font-bold text-[#1B315B] uppercase tracking-wider mb-0.5">Office Hours</span>
+                    <span className="text-[#1B315B] font-medium leading-relaxed block">{hours}</span>
                   </div>
                 </div>
               </div>
@@ -136,9 +144,9 @@ export default function ContactPage() {
             {/* Embedded Admission Application Form */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
               <div>
-                <h2 className="text-xl font-bold font-serif text-[#0B132B]">Online Admission Application</h2>
+                <h2 className="text-xl font-bold font-serif text-[#1B315B]">Online Admission Application</h2>
                 <p className="text-xs text-[#64748B] mt-1">
-                  Submit your application details for B.A., LL.B. (Hons.) and 3-Year LL.B. degree programmes.
+                  Submit your application details for B.A., LL.B. and 3-Year LL.B. degree programmes.
                 </p>
               </div>
               <div className="border-t border-[#E5E0D8] pt-4">

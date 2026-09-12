@@ -40,7 +40,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           </Link>
 
           {/* MIDDLE: Horizontal Nav Links (Desktop) */}
-          <nav className="hidden xl:flex items-center gap-1 2xl:gap-2 text-[11px] xl:text-xs 2xl:text-[13px] font-bold text-[#0B132B] ml-2 2xl:ml-4 shrink-0">
+          <nav className="hidden xl:flex items-center gap-1 2xl:gap-2 text-[11px] xl:text-xs 2xl:text-[13px] font-bold text-[#1B315B] ml-2 2xl:ml-4 shrink-0">
             <Link
               href="/"
               className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
@@ -336,7 +336,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
             <div className="flex xl:hidden items-center">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg bg-[#0B132B] text-white"
+                className="p-2 rounded-lg bg-[#1B315B] text-white"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-[#C5A059]" />}
               </button>
@@ -353,11 +353,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <div className="space-y-1.5 border-b pb-3">
             <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">About</p>
             <div className="flex flex-col space-y-1 pl-2">
-              <Link href="/about/college-profile" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">College Profile</Link>
-              <Link href="/about/vision-mission" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Vision & Mission</Link>
-              <Link href="/about/management" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Management</Link>
-              <Link href="/about/principal-message" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Principal's Message</Link>
-              <Link href="/about/recognition-affiliation" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Recognition & Affiliation</Link>
+              <Link href="/about/college-profile" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">College Profile</Link>
+              <Link href="/about/vision-mission" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Vision & Mission</Link>
+              <Link href="/about/management" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Management</Link>
+              <Link href="/about/principal-message" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Principal's Message</Link>
+              <Link href="/about/recognition-affiliation" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Recognition & Affiliation</Link>
             </div>
           </div>
 
@@ -365,9 +365,9 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <div className="space-y-1.5 border-b pb-3">
             <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Academics</p>
             <div className="flex flex-col space-y-1 pl-2">
-              <Link href="/courses" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Courses</Link>
-              <Link href="/academics/research" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Research</Link>
-              <Link href="/academics/academic-calendar" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Academic Calendar</Link>
+              <Link href="/courses" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Courses</Link>
+              <Link href="/academics/research" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Research</Link>
+              <Link href="/academics/academic-calendar" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Academic Calendar</Link>
             </div>
           </div>
 
@@ -375,11 +375,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <div className="space-y-1.5 border-b pb-3">
             <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Admissions</p>
             <div className="flex flex-col space-y-1 pl-2">
-              <Link href="/admissions/eligibility" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Eligibility</Link>
-              <Link href="/admissions/process" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Admission Process</Link>
-              <Link href="/admissions/fees" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Fees</Link>
-              <Link href="/admissions/documents" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Documents</Link>
-              <Link href="/admissions/scholarships" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Scholarships</Link>
+              <Link href="/admissions/eligibility" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Eligibility</Link>
+              <Link href="/admissions/process" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Admission Process</Link>
+              <Link href="/admissions/fees" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Fees</Link>
+              <Link href="/admissions/documents" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Documents</Link>
+              <Link href="/admissions/scholarships" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Scholarships</Link>
             </div>
           </div>
 
@@ -387,11 +387,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <div className="space-y-1.5 border-b pb-3">
             <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Campus</p>
             <div className="flex flex-col space-y-1 pl-2">
-              <Link href="/campus/library" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Library</Link>
-              <Link href="/campus/moot-court" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Moot Court</Link>
-              <Link href="/campus/classrooms" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Classrooms</Link>
-              <Link href="/campus/hostel" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Hostel</Link>
-              <Link href="/campus/sports" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Sports</Link>
+              <Link href="/campus/library" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Library</Link>
+              <Link href="/campus/moot-court" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Moot Court</Link>
+              <Link href="/campus/classrooms" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Classrooms</Link>
+              <Link href="/campus/hostel" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Hostel</Link>
+              <Link href="/campus/sports" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Sports</Link>
             </div>
           </div>
 
@@ -399,8 +399,8 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <div className="space-y-1.5 border-b pb-3">
             <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">Student Life</p>
             <div className="flex flex-col space-y-1 pl-2">
-              <Link href="/student-life/clubs" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Clubs & Committees</Link>
-              <Link href="/student-life/seminars" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Seminars</Link>
+              <Link href="/student-life/clubs" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Clubs & Committees</Link>
+              <Link href="/student-life/seminars" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Seminars</Link>
             </div>
           </div>
 
@@ -408,8 +408,8 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <div className="space-y-1.5 border-b pb-3">
             <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">News & Events</p>
             <div className="flex flex-col space-y-1 pl-2">
-              <Link href="/news" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">News</Link>
-              <Link href="/events" onClick={closeAll} className="py-1 text-[#0B132B] hover:text-[#C5A059]">Events</Link>
+              <Link href="/news" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">News</Link>
+              <Link href="/events" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Events</Link>
             </div>
           </div>
 
@@ -423,7 +423,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
             </Link>
             <button
               onClick={() => { closeAll(); onOpenApplyModal?.(); }}
-              className="bg-[#0B132B] text-white py-2.5 rounded font-bold uppercase tracking-wider"
+              className="bg-[#1B315B] text-white py-2.5 rounded font-bold uppercase tracking-wider"
             >
               APPLY NOW
             </button>

@@ -14,9 +14,9 @@ export default function ApplyModal({ isOpen, onClose }: ApplyModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden text-[#0B132B] flex flex-col max-h-[90vh]">
+      <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden text-[#1B315B] flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="bg-[#0B132B] text-white p-4 sm:p-5 relative flex items-center justify-between shrink-0 border-b border-[#C5A059]/40">
+        <div className="bg-[#1B315B] text-white p-4 sm:p-5 relative flex items-center justify-between shrink-0 border-b border-[#C5A059]/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center font-bold shrink-0 shadow-sm">
               <img src="/images/logo-icon.png" alt="Annai College of Law" className="w-full h-full object-contain" />

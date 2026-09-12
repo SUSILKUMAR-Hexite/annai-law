@@ -13,7 +13,7 @@ export default function BaLlbHonoursPage() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -21,7 +21,7 @@ export default function BaLlbHonoursPage() {
 
       <SubpageHeaderBanner
         category="5-Year Integrated Degree"
-        title="B.A., LL.B. (Hons.) — 5 Years"
+        title="B.A., LL.B. — 5 Years"
         subtitle="A comprehensive five-year integrated undergraduate law programme combining humanities and social sciences with core legal subjects and clinical legal training."
       />
 
@@ -31,9 +31,9 @@ export default function BaLlbHonoursPage() {
           <div className="lg:col-span-8 space-y-10">
             {/* Overview */}
             <div className="bg-white p-8 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
-              <h2 className="text-2xl font-bold font-serif text-[#0B132B]">Programme Overview</h2>
+              <h2 className="text-2xl font-bold font-serif text-[#1B315B]">Programme Overview</h2>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                The B.A., LL.B. (Honours) programme at Annai College of Law is designed to create well-rounded legal professionals who understand social dynamics, political structures, and economic policies alongside statutory law and judicial precedent.
+                The B.A., LL.B. programme at Annai College of Law is designed to create well-rounded legal professionals who understand social dynamics, political structures, and economic policies alongside statutory law and judicial precedent.
               </p>
               <p className="text-xs text-[#64748B] leading-relaxed">
                 Students undertake intensive classroom lectures, case law analysis, memorial drafting in the Moot Court Hall, and compulsory internships at law firms, advocacy chambers, legal aid centers, and courts.
@@ -42,7 +42,7 @@ export default function BaLlbHonoursPage() {
 
             {/* Curriculum Highlights */}
             <div className="bg-white p-8 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
-              <h2 className="text-2xl font-bold font-serif text-[#0B132B]">Core Curriculum & Subjects</h2>
+              <h2 className="text-2xl font-bold font-serif text-[#1B315B]">Core Curriculum & Subjects</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 bg-[#FAF8F5] rounded-xl border border-[#E5E0D8] space-y-2">
                   <span className="font-bold text-[#C5A059]">Foundation Arts Subjects</span>
@@ -70,15 +70,15 @@ export default function BaLlbHonoursPage() {
           {/* Right Sidebar */}
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 space-y-4 shadow-sm">
-              <h3 className="text-lg font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2">Quick Facts</h3>
+              <h3 className="text-lg font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-2">Quick Facts</h3>
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Duration:</span>
-                  <span className="font-bold text-[#0B132B]">5 Years (10 Semesters)</span>
+                  <span className="font-bold text-[#1B315B]">5 Years (10 Semesters)</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Eligibility:</span>
-                  <span className="font-bold text-[#0B132B]">Class 12 / HSC (45%)</span>
+                  <span className="font-bold text-[#1B315B]">Class 12 / HSC (45%)</span>
                 </div>
               </div>
               <button

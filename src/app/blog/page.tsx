@@ -19,7 +19,7 @@ export default function BlogPage() {
   const blogs = Array.isArray(rawBlogs) ? rawBlogs : [];
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -58,7 +58,7 @@ export default function BlogPage() {
                     <Clock className="w-3 h-3 text-[#C5A059]" /> {blog.readTime || "5 min read"}
                   </span>
                 </div>
-                <h2 className="text-lg font-bold font-serif text-[#0B132B] group-hover:text-[#C5A059] transition leading-snug">
+                <h2 className="text-lg font-bold font-serif text-[#1B315B] group-hover:text-[#C5A059] transition leading-snug">
                   {blog.title}
                 </h2>
                 <p className="text-xs text-[#64748B] leading-relaxed line-clamp-3">
@@ -66,7 +66,7 @@ export default function BlogPage() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#E5E0D8] flex items-center justify-between text-xs font-bold text-[#0B132B]">
+              <div className="pt-4 border-t border-[#E5E0D8] flex items-center justify-between text-xs font-bold text-[#1B315B]">
                 <span className="text-[#C5A059] flex items-center gap-1 group-hover:underline">
                   Read Full Article <ArrowRight className="w-3.5 h-3.5" />
                 </span>

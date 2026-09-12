@@ -388,9 +388,9 @@ export default function SecretCmsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-white border-2 border-[#C5A059] rounded-2xl shadow-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden text-[#0B132B]">
+      <div className="bg-white border-2 border-[#C5A059] rounded-2xl shadow-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden text-[#1B315B]">
         {/* Top Bar Header */}
-        <div className="bg-[#0B132B] text-white p-5 flex items-center justify-between border-b border-amber-600/30">
+        <div className="bg-[#1B315B] text-white p-5 flex items-center justify-between border-b border-amber-600/30">
           <div className="flex items-center gap-3">
             {selectedSection && (
               <button
@@ -464,7 +464,7 @@ export default function SecretCmsModal({
                 <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest block">
                   Live Content Management
                 </span>
-                <h3 className="text-2xl font-bold font-serif text-[#0B132B]">
+                <h3 className="text-2xl font-bold font-serif text-[#1B315B]">
                   Select Content Section to Edit
                 </h3>
               </div>
@@ -486,10 +486,10 @@ export default function SecretCmsModal({
                       className="bg-white p-5 rounded-xl border border-[#E5E0D8] text-left hover:border-[#C5A059] hover:shadow-lg transition group flex flex-col justify-between space-y-4"
                     >
                       <div className="space-y-2.5">
-                        <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#0B132B] group-hover:text-[#C5A059] transition">
+                        <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#1B315B] group-hover:text-[#C5A059] transition">
                           <Icon className="w-5 h-5" />
                         </div>
-                        <h4 className="text-base font-bold font-serif text-[#0B132B] group-hover:text-[#C5A059] transition">
+                        <h4 className="text-base font-bold font-serif text-[#1B315B] group-hover:text-[#C5A059] transition">
                           {sec.title}
                         </h4>
                         <p className="text-xs text-[#64748B] leading-relaxed">{sec.desc}</p>
@@ -520,7 +520,7 @@ export default function SecretCmsModal({
                       key={tab.id}
                       onClick={() => setActiveSubTab(tab.id)}
                       className={`px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border ${activeSubTab === tab.id
-                          ? "bg-[#0B132B] text-[#C5A059] border-[#0B132B] shadow-sm"
+                          ? "bg-[#1B315B] text-[#C5A059] border-[#1B315B] shadow-sm"
                           : "bg-white text-slate-700 border-[#E5E0D8] hover:border-[#C5A059]"
                         }`}
                     >
@@ -535,7 +535,7 @@ export default function SecretCmsModal({
                 <div className="space-y-6 bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
                     <div>
-                      <h3 className="font-bold text-lg font-serif text-[#0B132B] flex items-center gap-2">
+                      <h3 className="font-bold text-lg font-serif text-[#1B315B] flex items-center gap-2">
                         <UserCheck className="w-5 h-5 text-[#C5A059]" />
                         Student Online Admission Applications
                       </h3>
@@ -575,7 +575,7 @@ export default function SecretCmsModal({
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                          <tr className="bg-[#0B132B] text-white">
+                          <tr className="bg-[#1B315B] text-white">
                             <th className="p-3 font-bold rounded-tl-lg">Ref ID</th>
                             <th className="p-3 font-bold">Applicant Name</th>
                             <th className="p-3 font-bold">Mobile & Email</th>
@@ -597,14 +597,14 @@ export default function SecretCmsModal({
                             .map((app) => (
                               <tr key={app.id} className="hover:bg-[#FAF8F5]">
                                 <td className="p-3 font-mono font-bold text-[#C5A059]">{app.refId}</td>
-                                <td className="p-3 font-bold text-[#0B132B]">{app.fullName}</td>
+                                <td className="p-3 font-bold text-[#1B315B]">{app.fullName}</td>
                                 <td className="p-3">
-                                  <div className="font-semibold text-[#0B132B]">{app.phone}</div>
+                                  <div className="font-semibold text-[#1B315B]">{app.phone}</div>
                                   <div className="text-[11px] text-[#64748B]">{app.email}</div>
                                 </td>
-                                <td className="p-3 font-medium text-[#0B132B]">{app.course}</td>
+                                <td className="p-3 font-medium text-[#1B315B]">{app.course}</td>
                                 <td className="p-3">
-                                  <div className="font-semibold text-[#0B132B]">{app.percentage}</div>
+                                  <div className="font-semibold text-[#1B315B]">{app.percentage}</div>
                                   <div className="text-[11px] text-[#64748B]">{app.qualification}</div>
                                 </td>
                                 <td className="p-3 font-medium">{app.city}</td>
@@ -631,7 +631,7 @@ export default function SecretCmsModal({
                 <div className="space-y-6 bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
                     <div>
-                      <h3 className="font-bold text-lg font-serif text-[#0B132B] flex items-center gap-2">
+                      <h3 className="font-bold text-lg font-serif text-[#1B315B] flex items-center gap-2">
                         <Mail className="w-5 h-5 text-[#C5A059]" />
                         Contact & Visitor Enquiries
                       </h3>
@@ -681,7 +681,7 @@ export default function SecretCmsModal({
                           <div key={enq.id} className="p-4 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] space-y-2">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D8] pb-2">
                               <div>
-                                <span className="font-bold text-sm text-[#0B132B]">{enq.name}</span>
+                                <span className="font-bold text-sm text-[#1B315B]">{enq.name}</span>
                                 <span className="text-xs text-[#64748B] ml-2">({enq.phone} • {enq.email})</span>
                               </div>
                               <span className="text-[11px] text-[#64748B]">
@@ -696,7 +696,7 @@ export default function SecretCmsModal({
                             </div>
                             <div>
                               <span className="text-xs font-bold text-[#C5A059] block">Subject: {enq.subject}</span>
-                              <p className="text-xs text-[#0B132B] mt-1 leading-relaxed bg-white p-3 rounded-lg border border-[#E5E0D8]">
+                              <p className="text-xs text-[#1B315B] mt-1 leading-relaxed bg-white p-3 rounded-lg border border-[#E5E0D8]">
                                 "{enq.message}"
                               </p>
                             </div>
@@ -715,7 +715,7 @@ export default function SecretCmsModal({
                   </h3>
                   <div className="grid grid-cols-1 gap-4 text-xs">
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Tagline</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Tagline</label>
                       <input
                         type="text"
                         value={sectionData.hero?.tagline || ""}
@@ -729,7 +729,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Hero Title</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Hero Title</label>
                       <input
                         type="text"
                         value={sectionData.hero?.title || ""}
@@ -743,7 +743,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Subhead</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Subhead</label>
                       <textarea
                         rows={2}
                         value={sectionData.hero?.subhead || ""}
@@ -763,7 +763,7 @@ export default function SecretCmsModal({
                   </h3>
                   <div className="grid grid-cols-1 gap-4 text-xs">
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Headline</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Headline</label>
                       <input
                         type="text"
                         value={sectionData.about?.headline || ""}
@@ -777,7 +777,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Paragraph 1</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Paragraph 1</label>
                       <textarea
                         rows={3}
                         value={sectionData.about?.paragraph1 || ""}
@@ -791,7 +791,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Paragraph 2</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Paragraph 2</label>
                       <textarea
                         rows={3}
                         value={sectionData.about?.paragraph2 || ""}
@@ -811,7 +811,7 @@ export default function SecretCmsModal({
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Phone</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Phone</label>
                       <input
                         type="text"
                         value={sectionData.contactInfo?.phone || ""}
@@ -825,7 +825,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Email</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Email</label>
                       <input
                         type="text"
                         value={sectionData.contactInfo?.email || ""}
@@ -839,7 +839,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Campus Address</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Campus Address</label>
                       <input
                         type="text"
                         value={sectionData.contactInfo?.address || ""}
@@ -853,7 +853,7 @@ export default function SecretCmsModal({
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#0B132B] block mb-1">Office Hours</label>
+                      <label className="font-bold text-[#1B315B] block mb-1">Office Hours</label>
                       <input
                         type="text"
                         value={sectionData.contactInfo?.hours || ""}
@@ -877,7 +877,7 @@ export default function SecretCmsModal({
                     <div>
                       <h3 className="font-bold text-sm uppercase text-[#C5A059] flex items-center gap-2">
                         <span>Editing Page Section:</span>
-                        <span className="text-[#0B132B] font-serif capitalize">
+                        <span className="text-[#1B315B] font-serif capitalize">
                           {activeSubTab.replace(/([A-Z])/g, " $1").trim()}
                         </span>
                       </h3>
@@ -885,7 +885,7 @@ export default function SecretCmsModal({
                         Changes here update live on the target website subpage immediately after saving.
                       </p>
                     </div>
-                    <span className="text-xs font-mono font-bold text-[#0B132B] bg-[#FAF8F5] px-3 py-1 rounded-lg border border-[#E5E0D8]">
+                    <span className="text-xs font-mono font-bold text-[#1B315B] bg-[#FAF8F5] px-3 py-1 rounded-lg border border-[#E5E0D8]">
                       Active Page: [{activeSubTab}]
                     </span>
                   </div>
@@ -894,14 +894,14 @@ export default function SecretCmsModal({
                     <div className="space-y-5 text-xs">
                       {/* HEADER BANNER FIELDS GROUP */}
                       <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] space-y-3">
-                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#0B132B] border-b border-[#E5E0D8] pb-1.5 flex items-center justify-between">
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#1B315B] border-b border-[#E5E0D8] pb-1.5 flex items-center justify-between">
                           <span>1. Page Header & Banner Copy</span>
                           <span className="text-[10px] text-[#C5A059] font-normal">Subpage Top Banner</span>
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {sectionData[activeSubTab].badge !== undefined && (
                             <div>
-                              <label className="font-bold text-[#0B132B] block mb-1">Category Badge</label>
+                              <label className="font-bold text-[#1B315B] block mb-1">Category Badge</label>
                               <input
                                 type="text"
                                 value={sectionData[activeSubTab].badge || ""}
@@ -918,7 +918,7 @@ export default function SecretCmsModal({
                           )}
                           {sectionData[activeSubTab].title !== undefined && (
                             <div>
-                              <label className="font-bold text-[#0B132B] block mb-1">Page Title</label>
+                              <label className="font-bold text-[#1B315B] block mb-1">Page Title</label>
                               <input
                                 type="text"
                                 value={sectionData[activeSubTab].title || ""}
@@ -936,7 +936,7 @@ export default function SecretCmsModal({
                         </div>
                         {sectionData[activeSubTab].subtitle !== undefined && (
                           <div>
-                            <label className="font-bold text-[#0B132B] block mb-1">Page Subtitle / Tagline</label>
+                            <label className="font-bold text-[#1B315B] block mb-1">Page Subtitle / Tagline</label>
                             <textarea
                               rows={2}
                               value={sectionData[activeSubTab].subtitle || ""}
@@ -951,28 +951,34 @@ export default function SecretCmsModal({
                             />
                           </div>
                         )}
-                        {sectionData[activeSubTab].inShort !== undefined && (
-                          <div>
-                            <label className="font-bold text-[#0B132B] block mb-1">"In Short" Summary Card Text</label>
-                            <textarea
-                              rows={2}
-                              value={sectionData[activeSubTab].inShort || ""}
-                              onChange={(e) =>
-                                setSectionData({
-                                  ...sectionData,
-                                  [activeSubTab]: { ...sectionData[activeSubTab], inShort: e.target.value },
-                                })
-                              }
-                              className="w-full p-2.5 border border-[#E5E0D8] rounded-lg bg-white leading-relaxed"
-                              placeholder="Key highlight summary box"
-                            />
-                          </div>
+                        {(activeSubTab === "admissionProcess" || activeSubTab === "process") &&
+                          sectionData[activeSubTab]?.inShort !== undefined && (
+                            <div>
+                              <label className="font-bold text-[#1B315B] block mb-1">
+                                "In Short" Summary Card Text (Admission Process)
+                              </label>
+                              <textarea
+                                rows={2}
+                                value={sectionData[activeSubTab].inShort || ""}
+                                onChange={(e) =>
+                                  setSectionData({
+                                    ...sectionData,
+                                    [activeSubTab]: {
+                                      ...sectionData[activeSubTab],
+                                      inShort: e.target.value,
+                                    },
+                                  })
+                                }
+                                className="w-full p-2.5 border border-[#E5E0D8] rounded-lg bg-white leading-relaxed"
+                                placeholder="Key highlight summary box"
+                              />
+                            </div>
                         )}
                       </div>
 
                       {/* MAIN SECTION BODY CONTENT FIELDS */}
                       <div className="bg-white p-4 rounded-xl border border-[#E5E0D8] space-y-4">
-                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#0B132B] border-b border-[#E5E0D8] pb-1.5 flex items-center justify-between">
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#1B315B] border-b border-[#E5E0D8] pb-1.5 flex items-center justify-between">
                           <span>2. Main Page Content & Sections</span>
                           <span className="text-[10px] text-[#C5A059] font-normal">Page Body Text</span>
                         </h4>
@@ -993,7 +999,7 @@ export default function SecretCmsModal({
                             return (
                               <div key={fieldKey} className="space-y-2 bg-[#FAF8F5] p-3 rounded-lg border border-[#E5E0D8]">
                                 <div className="flex items-center justify-between">
-                                  <label className="font-bold text-[#0B132B]">{fieldLabel} List Items</label>
+                                  <label className="font-bold text-[#1B315B]">{fieldLabel} List Items</label>
                                   <button
                                     type="button"
                                     onClick={() => {
@@ -1003,7 +1009,7 @@ export default function SecretCmsModal({
                                         [activeSubTab]: { ...sectionData[activeSubTab], [fieldKey]: newList },
                                       });
                                     }}
-                                    className="px-2 py-1 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
+                                    className="px-2 py-1 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold"
                                   >
                                     + Add Item
                                   </button>
@@ -1060,7 +1066,7 @@ export default function SecretCmsModal({
 
                             return (
                               <div key={fieldKey}>
-                                <label className="font-bold text-[#0B132B] block mb-1">
+                                <label className="font-bold text-[#1B315B] block mb-1">
                                   {fieldLabel}
                                 </label>
                                 {isLong ? (
@@ -1139,7 +1145,7 @@ export default function SecretCmsModal({
                   {sectionData.map((prog, idx) => (
                     <div key={prog.id || idx} className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-bold text-sm text-[#0B132B]">Course #{idx + 1}: {prog.title || "Untitled"}</span>
+                        <span className="font-bold text-sm text-[#1B315B]">Course #{idx + 1}: {prog.title || "Untitled"}</span>
                         <button
                           onClick={() => {
                             const updated = sectionData.filter((_, i) => i !== idx);
@@ -1272,7 +1278,7 @@ export default function SecretCmsModal({
                           value={blogSearchQuery}
                           onChange={(e) => setBlogSearchQuery(e.target.value)}
                           placeholder="Search articles by title, category, or author..."
-                          className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#E5E0D8] rounded-xl text-xs text-[#0B132B] focus:outline-none focus:border-[#C5A059]"
+                          className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#E5E0D8] rounded-xl text-xs text-[#1B315B] focus:outline-none focus:border-[#C5A059]"
                         />
                       </div>
 
@@ -1307,7 +1313,7 @@ export default function SecretCmsModal({
                                     </>
                                   )}
                                 </div>
-                                <h4 className="font-bold font-serif text-sm sm:text-base text-[#0B132B] group-hover:text-[#C5A059] transition line-clamp-2">
+                                <h4 className="font-bold font-serif text-sm sm:text-base text-[#1B315B] group-hover:text-[#C5A059] transition line-clamp-2">
                                   {blog.title || "Untitled Article"}
                                 </h4>
                                 <p className="text-xs text-[#64748B] line-clamp-1">
@@ -1319,7 +1325,7 @@ export default function SecretCmsModal({
                                 <button
                                   type="button"
                                   onClick={() => setEditingBlogId(blog.id)}
-                                  className="px-3.5 py-2 bg-[#0B132B] hover:bg-[#1A2544] text-[#C5A059] font-bold rounded-lg text-xs transition flex items-center gap-1.5"
+                                  className="px-3.5 py-2 bg-[#1B315B] hover:bg-[#1A2544] text-[#C5A059] font-bold rounded-lg text-xs transition flex items-center gap-1.5"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" /> Edit Article & Blocks
                                 </button>
@@ -1404,7 +1410,7 @@ export default function SecretCmsModal({
                                 setEditingBlogId(null);
                                 setBlogEditView("edit");
                               }}
-                              className="px-3 py-1.5 bg-[#FAF8F5] hover:bg-[#0B132B] hover:text-[#C5A059] text-[#0B132B] border border-[#E5E0D8] rounded-lg text-xs font-bold transition flex items-center gap-1.5"
+                              className="px-3 py-1.5 bg-[#FAF8F5] hover:bg-[#1B315B] hover:text-[#C5A059] text-[#1B315B] border border-[#E5E0D8] rounded-lg text-xs font-bold transition flex items-center gap-1.5"
                             >
                               <ArrowLeft className="w-4 h-4" /> Back to All Articles List
                             </button>
@@ -1415,8 +1421,8 @@ export default function SecretCmsModal({
                                 type="button"
                                 onClick={() => setBlogEditView("edit")}
                                 className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${blogEditView === "edit"
-                                    ? "bg-[#0B132B] text-[#C5A059] shadow-xs"
-                                    : "text-[#0B132B] hover:bg-slate-200"
+                                    ? "bg-[#1B315B] text-[#C5A059] shadow-xs"
+                                    : "text-[#1B315B] hover:bg-slate-200"
                                   }`}
                               >
                                 <Edit3 className="w-3.5 h-3.5" /> Edit Content
@@ -1425,15 +1431,15 @@ export default function SecretCmsModal({
                                 type="button"
                                 onClick={() => setBlogEditView("preview")}
                                 className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 ${blogEditView === "preview"
-                                    ? "bg-[#0B132B] text-[#C5A059] shadow-xs"
-                                    : "text-[#0B132B] hover:bg-slate-200"
+                                    ? "bg-[#1B315B] text-[#C5A059] shadow-xs"
+                                    : "text-[#1B315B] hover:bg-slate-200"
                                   }`}
                               >
                                 <Eye className="w-3.5 h-3.5 text-[#C5A059]" /> Live Preview
                               </button>
                             </div>
 
-                            <span className="text-xs font-mono font-bold text-[#C5A059] bg-[#0B132B] px-3 py-1 rounded-lg">
+                            <span className="text-xs font-mono font-bold text-[#C5A059] bg-[#1B315B] px-3 py-1 rounded-lg">
                               Article #{blogIndex + 1} ID: {activeBlog.id}
                             </span>
                           </div>
@@ -1442,7 +1448,7 @@ export default function SecretCmsModal({
                             /* LIVE ARTICLE PREVIEW MODE */
                             <div className="space-y-4">
                               {/* PREVIEW TOOLBAR & DEVICE SELECTOR */}
-                              <div className="flex flex-wrap items-center justify-between bg-[#0B132B] text-white p-3.5 rounded-xl border border-[#C5A059]/40 shadow-sm text-xs gap-3">
+                              <div className="flex flex-wrap items-center justify-between bg-[#1B315B] text-white p-3.5 rounded-xl border border-[#C5A059]/40 shadow-sm text-xs gap-3">
                                 <div className="flex items-center gap-2">
                                   <Eye className="w-4 h-4 text-[#C5A059] shrink-0" />
                                   <div>
@@ -1459,7 +1465,7 @@ export default function SecretCmsModal({
                                     type="button"
                                     onClick={() => setPreviewDevice("desktop")}
                                     className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${previewDevice === "desktop"
-                                        ? "bg-[#C5A059] text-[#0B132B]"
+                                        ? "bg-[#C5A059] text-[#1B315B]"
                                         : "bg-slate-800 text-slate-300 hover:text-white"
                                       }`}
                                   >
@@ -1469,7 +1475,7 @@ export default function SecretCmsModal({
                                     type="button"
                                     onClick={() => setPreviewDevice("mobile")}
                                     className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${previewDevice === "mobile"
-                                        ? "bg-[#C5A059] text-[#0B132B]"
+                                        ? "bg-[#C5A059] text-[#1B315B]"
                                         : "bg-slate-800 text-slate-300 hover:text-white"
                                       }`}
                                   >
@@ -1485,14 +1491,14 @@ export default function SecretCmsModal({
                                     : "max-w-4xl"
                                   }`}
                               >
-                                <div className="bg-[#FAF8F5] text-[#0B132B] rounded-2xl overflow-hidden border border-[#E5E0D8] p-4 sm:p-8 space-y-6 shadow-sm">
+                                <div className="bg-[#FAF8F5] text-[#1B315B] rounded-2xl overflow-hidden border border-[#E5E0D8] p-4 sm:p-8 space-y-6 shadow-sm">
                                   {/* PREVIEW HEADER / BREADCRUMB */}
                                   <nav className="flex items-center gap-2 text-xs text-[#64748B] flex-wrap pb-3 border-b border-[#E5E0D8]">
-                                    <span className="inline-flex items-center gap-1 text-[#0B132B] font-medium">
+                                    <span className="inline-flex items-center gap-1 text-[#1B315B] font-medium">
                                       <Home className="w-3.5 h-3.5 text-[#C5A059]" /> Home
                                     </span>
                                     <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
-                                    <span className="text-[#0B132B] font-medium">Blogs</span>
+                                    <span className="text-[#1B315B] font-medium">Blogs</span>
                                     <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
                                     <span className="text-[#C5A059] font-semibold truncate max-w-[200px]">
                                       {activeBlog.title || "Untitled Article"}
@@ -1504,7 +1510,7 @@ export default function SecretCmsModal({
                                     <span className="text-[10px] font-bold text-[#C5A059] bg-[#FFFDF5] px-3 py-1 rounded-full border border-[#C5A059]/40 uppercase tracking-widest inline-block">
                                       {activeBlog.category || "LAW ADMISSIONS"}
                                     </span>
-                                    <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B132B] leading-tight">
+                                    <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#1B315B] leading-tight">
                                       {activeBlog.title || "Article Title"}
                                     </h1>
                                     {activeBlog.excerpt && (
@@ -1514,7 +1520,7 @@ export default function SecretCmsModal({
                                     )}
 
                                     <div className="flex items-center gap-3 text-xs text-[#64748B] pt-2 border-t border-[#E5E0D8] flex-wrap">
-                                      <span className="flex items-center gap-1.5 text-[#0B132B] font-semibold">
+                                      <span className="flex items-center gap-1.5 text-[#1B315B] font-semibold">
                                         <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> Date: {activeBlog.date || new Date().toISOString().split("T")[0]}
                                       </span>
                                       <span>•</span>
@@ -1542,20 +1548,20 @@ export default function SecretCmsModal({
                                         const level = block.level || "h2";
                                         if (level === "h1") {
                                           return (
-                                            <h1 key={idx} className="text-xl sm:text-2xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2 pt-2">
+                                            <h1 key={idx} className="text-xl sm:text-2xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-2 pt-2">
                                               {block.text}
                                             </h1>
                                           );
                                         }
                                         if (level === "h3") {
                                           return (
-                                            <h3 key={idx} className="text-sm sm:text-base font-bold font-serif text-[#0B132B] pt-1">
+                                            <h3 key={idx} className="text-sm sm:text-base font-bold font-serif text-[#1B315B] pt-1">
                                               {block.text}
                                             </h3>
                                           );
                                         }
                                         return (
-                                          <h2 key={idx} className="text-lg sm:text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2 pt-2">
+                                          <h2 key={idx} className="text-lg sm:text-xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-2 pt-2">
                                             {block.text}
                                           </h2>
                                         );
@@ -1563,7 +1569,7 @@ export default function SecretCmsModal({
 
                                       if (block.type === "paragraph") {
                                         return (
-                                          <div key={idx} className="text-xs sm:text-sm text-[#0B132B] leading-relaxed whitespace-pre-line font-sans">
+                                          <div key={idx} className="text-xs sm:text-sm text-[#1B315B] leading-relaxed whitespace-pre-line font-sans">
                                             {block.text}
                                           </div>
                                         );
@@ -1575,7 +1581,7 @@ export default function SecretCmsModal({
                                             <div className="flex items-center gap-2 text-[#C5A059] font-bold text-xs uppercase tracking-wider">
                                               <Zap className="w-4 h-4 fill-[#C5A059]" /> Quick Answer / Key Summary
                                             </div>
-                                            <p className="text-xs sm:text-sm text-[#0B132B] leading-relaxed font-medium">
+                                            <p className="text-xs sm:text-sm text-[#1B315B] leading-relaxed font-medium">
                                               {block.text}
                                             </p>
                                           </div>
@@ -1588,7 +1594,7 @@ export default function SecretCmsModal({
                                         return (
                                           <div key={idx} className="space-y-2 pt-2">
                                             {block.title && (
-                                              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#0B132B]">
+                                              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#1B315B]">
                                                 <Table className="w-4 h-4 text-[#C5A059]" /> {block.title}
                                               </div>
                                             )}
@@ -1596,7 +1602,7 @@ export default function SecretCmsModal({
                                               <table className="w-full text-left text-xs border-collapse">
                                                 {headers.length > 0 && (
                                                   <thead>
-                                                    <tr className="bg-[#0B132B] text-white">
+                                                    <tr className="bg-[#1B315B] text-white">
                                                       {headers.map((h: string, hIdx: number) => (
                                                         <th key={hIdx} className="p-2.5 font-bold uppercase tracking-wider border-r border-slate-700 last:border-0">
                                                           {h}
@@ -1609,7 +1615,7 @@ export default function SecretCmsModal({
                                                   {rows.map((row: string[], rIdx: number) => (
                                                     <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#FAF8F5]"}>
                                                       {row.map((cell: string, cIdx: number) => (
-                                                        <td key={cIdx} className={`p-2.5 ${cIdx === 0 ? "font-bold text-[#0B132B]" : "text-[#475569]"}`}>
+                                                        <td key={cIdx} className={`p-2.5 ${cIdx === 0 ? "font-bold text-[#1B315B]" : "text-[#475569]"}`}>
                                                           {cell}
                                                         </td>
                                                       ))}
@@ -1639,7 +1645,7 @@ export default function SecretCmsModal({
                                         return (
                                           <div key={idx} className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] space-y-1.5">
                                             {block.title && (
-                                              <div className="flex items-center gap-2 text-xs font-bold text-[#0B132B]">
+                                              <div className="flex items-center gap-2 text-xs font-bold text-[#1B315B]">
                                                 <Info className="w-4 h-4 text-[#C5A059]" /> {block.title}
                                               </div>
                                             )}
@@ -1654,10 +1660,10 @@ export default function SecretCmsModal({
 
                                   {/* BOTTOM FOOTER LINE */}
                                   <div className="pt-5 border-t border-[#E5E0D8] flex flex-col-reverse sm:flex-row justify-between items-center gap-4 text-xs text-[#64748B]">
-                                    <span className="font-semibold text-[#0B132B] bg-[#FFFDF5] px-3.5 py-2 rounded-lg border border-[#C5A059]/40 flex items-center gap-1.5 self-start sm:self-auto">
-                                      <UserCheck className="w-4 h-4 text-[#C5A059]" /> Published by: <strong className="text-[#0B132B]">{activeBlog.author || "Admissions Office"}</strong>
+                                    <span className="font-semibold text-[#1B315B] bg-[#FFFDF5] px-3.5 py-2 rounded-lg border border-[#C5A059]/40 flex items-center gap-1.5 self-start sm:self-auto">
+                                      <UserCheck className="w-4 h-4 text-[#C5A059]" /> Published by: <strong className="text-[#1B315B]">{activeBlog.author || "Admissions Office"}</strong>
                                     </span>
-                                    <span className="px-4 py-2 bg-[#FAF8F5] text-[#0B132B] font-bold rounded-lg border border-[#E5E0D8] text-xs">
+                                    <span className="px-4 py-2 bg-[#FAF8F5] text-[#1B315B] font-bold rounded-lg border border-[#E5E0D8] text-xs">
                                       ← Return to All Blogs
                                     </span>
                                   </div>
@@ -1678,7 +1684,7 @@ export default function SecretCmsModal({
 
                                 <div className="space-y-3 text-xs">
                                   <div>
-                                    <label className="font-bold text-[#0B132B] block mb-1">Article Title (H1)</label>
+                                    <label className="font-bold text-[#1B315B] block mb-1">Article Title (H1)</label>
                                     <input
                                       type="text"
                                       value={activeBlog.title || ""}
@@ -1689,7 +1695,7 @@ export default function SecretCmsModal({
 
                                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div>
-                                      <label className="font-bold text-[#0B132B] block mb-1">Permalink / Slug</label>
+                                      <label className="font-bold text-[#1B315B] block mb-1">Permalink / Slug</label>
                                       <input
                                         type="text"
                                         value={activeBlog.slug || activeBlog.id || ""}
@@ -1698,7 +1704,7 @@ export default function SecretCmsModal({
                                       />
                                     </div>
                                     <div>
-                                      <label className="font-bold text-[#0B132B] block mb-1">Category Badge</label>
+                                      <label className="font-bold text-[#1B315B] block mb-1">Category Badge</label>
                                       <input
                                         type="text"
                                         value={activeBlog.category || ""}
@@ -1759,7 +1765,7 @@ export default function SecretCmsModal({
                                   {/* IMAGE & EXCERPT */}
                                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div>
-                                      <label className="font-bold text-[#0B132B] block mb-1">Featured Hero Image URL</label>
+                                      <label className="font-bold text-[#1B315B] block mb-1">Featured Hero Image URL</label>
                                       <div className="flex gap-2">
                                         <input
                                           type="text"
@@ -1767,7 +1773,7 @@ export default function SecretCmsModal({
                                           onChange={(e) => updateBlogField("image", e.target.value)}
                                           className="flex-1 p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]"
                                         />
-                                        <label className="px-3 py-2 bg-[#0B132B] text-[#C5A059] rounded-lg text-xs font-bold cursor-pointer hover:bg-slate-800 transition shrink-0 flex items-center gap-1">
+                                        <label className="px-3 py-2 bg-[#1B315B] text-[#C5A059] rounded-lg text-xs font-bold cursor-pointer hover:bg-slate-800 transition shrink-0 flex items-center gap-1">
                                           <Upload className="w-3.5 h-3.5" /> Upload
                                           <input
                                             type="file"
@@ -1781,7 +1787,7 @@ export default function SecretCmsModal({
                                       </div>
                                     </div>
                                     <div>
-                                      <label className="font-bold text-[#0B132B] block mb-1">Estimated Read Time</label>
+                                      <label className="font-bold text-[#1B315B] block mb-1">Estimated Read Time</label>
                                       <input
                                         type="text"
                                         value={activeBlog.readTime || "~10 min read"}
@@ -1791,7 +1797,7 @@ export default function SecretCmsModal({
                                     </div>
                                   </div>
                                   <div>
-                                    <label className="font-bold text-[#0B132B] block mb-1">Short Excerpt / Card Summary</label>
+                                    <label className="font-bold text-[#1B315B] block mb-1">Short Excerpt / Card Summary</label>
                                     <textarea
                                       rows={2}
                                       value={activeBlog.excerpt || ""}
@@ -1813,7 +1819,7 @@ export default function SecretCmsModal({
                                       Add and reorder elements (Quick Answer, Headings, Paragraphs, Data Tables, Images, Callouts) in any custom sequence you decide.
                                     </p>
                                   </div>
-                                  <span className="text-xs font-mono font-bold text-[#0B132B] bg-[#FAF8F5] px-2.5 py-1 rounded border border-[#E5E0D8] shrink-0">
+                                  <span className="text-xs font-mono font-bold text-[#1B315B] bg-[#FAF8F5] px-2.5 py-1 rounded border border-[#E5E0D8] shrink-0">
                                     {blocks.length} Content Blocks
                                   </span>
                                 </div>
@@ -1852,10 +1858,10 @@ export default function SecretCmsModal({
                                         {/* BLOCK ITEM TOOLBAR HEADER */}
                                         <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-2 text-xs">
                                           <div className="flex items-center gap-2">
-                                            <span className="w-5 h-5 rounded-full bg-[#0B132B] text-[#C5A059] font-bold text-[10px] flex items-center justify-center font-mono">
+                                            <span className="w-5 h-5 rounded-full bg-[#1B315B] text-[#C5A059] font-bold text-[10px] flex items-center justify-center font-mono">
                                               {blkIdx + 1}
                                             </span>
-                                            <span className="font-bold text-[#0B132B] uppercase tracking-wider flex items-center gap-1.5">
+                                            <span className="font-bold text-[#1B315B] uppercase tracking-wider flex items-center gap-1.5">
                                               {blk.type === "quickAnswer" && (
                                                 <>
                                                   <Zap className="w-3.5 h-3.5 text-[#C5A059]" /> ⚡ Quick Answer Box
@@ -1925,7 +1931,7 @@ export default function SecretCmsModal({
                                         {/* 1. QUICK ANSWER BLOCK */}
                                         {blk.type === "quickAnswer" && (
                                           <div className="bg-[#FFFDF5] p-3 rounded-lg border-l-4 border-[#C5A059] border border-[#E5E0D8] space-y-1">
-                                            <label className="font-bold text-[#0B132B] text-[11px]">
+                                            <label className="font-bold text-[#1B315B] text-[11px]">
                                               Quick Summary Box Text (Placed at position #{blkIdx + 1})
                                             </label>
                                             <textarea
@@ -1945,7 +1951,7 @@ export default function SecretCmsModal({
                                         {blk.type === "heading" && (
                                           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
                                             <div>
-                                              <label className="font-bold text-[#0B132B] block mb-1">Heading Type</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Heading Type</label>
                                               <select
                                                 value={blk.level || "h2"}
                                                 onChange={(e) => {
@@ -1961,7 +1967,7 @@ export default function SecretCmsModal({
                                               </select>
                                             </div>
                                             <div className="sm:col-span-3">
-                                              <label className="font-bold text-[#0B132B] block mb-1">Heading Text</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Heading Text</label>
                                               <input
                                                 type="text"
                                                 value={blk.text || ""}
@@ -1979,7 +1985,7 @@ export default function SecretCmsModal({
                                         {/* 3. PARAGRAPH BLOCK */}
                                         {blk.type === "paragraph" && (
                                           <div>
-                                            <label className="font-bold text-[#0B132B] block mb-1 text-[11px]">
+                                            <label className="font-bold text-[#1B315B] block mb-1 text-[11px]">
                                               Paragraph Body Text
                                             </label>
                                             <textarea
@@ -1999,7 +2005,7 @@ export default function SecretCmsModal({
                                         {blk.type === "table" && (
                                           <div className="space-y-3 text-xs bg-white p-3 rounded-lg border border-[#E5E0D8]">
                                             <div>
-                                              <label className="font-bold text-[#0B132B] block mb-1">Table Title / Headline</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Table Title / Headline</label>
                                               <input
                                                 type="text"
                                                 value={blk.title || ""}
@@ -2016,7 +2022,7 @@ export default function SecretCmsModal({
                                             {/* TABLE HEADERS EDIT */}
                                             <div className="space-y-2">
                                               <div className="flex items-center justify-between">
-                                                <label className="font-bold text-[#0B132B]">Table Columns (Headers)</label>
+                                                <label className="font-bold text-[#1B315B]">Table Columns (Headers)</label>
                                                 <button
                                                   type="button"
                                                   onClick={() => {
@@ -2025,7 +2031,7 @@ export default function SecretCmsModal({
                                                     updated[blkIdx].headers = headers;
                                                     updateBlocks(updated);
                                                   }}
-                                                  className="px-2 py-0.5 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
+                                                  className="px-2 py-0.5 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold"
                                                 >
                                                   + Add Column
                                                 </button>
@@ -2043,7 +2049,7 @@ export default function SecretCmsModal({
                                                         updated[blkIdx].headers = newHeaders;
                                                         updateBlocks(updated);
                                                       }}
-                                                      className="p-1 text-xs border rounded bg-white w-32 font-bold text-[#0B132B]"
+                                                      className="p-1 text-xs border rounded bg-white w-32 font-bold text-[#1B315B]"
                                                     />
                                                     <button
                                                       type="button"
@@ -2065,7 +2071,7 @@ export default function SecretCmsModal({
                                             {/* TABLE ROWS EDIT */}
                                             <div className="space-y-2 pt-2 border-t border-[#E5E0D8]">
                                               <div className="flex items-center justify-between">
-                                                <label className="font-bold text-[#0B132B]">Table Data Rows (Grid)</label>
+                                                <label className="font-bold text-[#1B315B]">Table Data Rows (Grid)</label>
                                                 <button
                                                   type="button"
                                                   onClick={() => {
@@ -2076,7 +2082,7 @@ export default function SecretCmsModal({
                                                     updated[blkIdx].rows = rows;
                                                     updateBlocks(updated);
                                                   }}
-                                                  className="px-2 py-0.5 bg-[#0B132B] text-[#C5A059] rounded text-[10px] font-bold"
+                                                  className="px-2 py-0.5 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold"
                                                 >
                                                   + Add Row
                                                 </button>
@@ -2131,7 +2137,7 @@ export default function SecretCmsModal({
                                         {blk.type === "image" && (
                                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                             <div className="sm:col-span-2">
-                                              <label className="font-bold text-[#0B132B] block mb-1">Image URL</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Image URL</label>
                                               <div className="flex gap-2">
                                                 <input
                                                   type="text"
@@ -2143,7 +2149,7 @@ export default function SecretCmsModal({
                                                   }}
                                                   className="flex-1 p-2 border border-[#E5E0D8] rounded bg-white"
                                                 />
-                                                <label className="px-3 py-1.5 bg-[#0B132B] text-[#C5A059] rounded text-xs font-bold cursor-pointer hover:bg-slate-800 shrink-0 flex items-center gap-1">
+                                                <label className="px-3 py-1.5 bg-[#1B315B] text-[#C5A059] rounded text-xs font-bold cursor-pointer hover:bg-slate-800 shrink-0 flex items-center gap-1">
                                                   <Upload className="w-3.5 h-3.5" /> Upload
                                                   <input
                                                     type="file"
@@ -2161,7 +2167,7 @@ export default function SecretCmsModal({
                                               </div>
                                             </div>
                                             <div>
-                                              <label className="font-bold text-[#0B132B] block mb-1">Caption</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Caption</label>
                                               <input
                                                 type="text"
                                                 value={blk.caption || ""}
@@ -2175,7 +2181,7 @@ export default function SecretCmsModal({
                                               />
                                             </div>
                                             <div>
-                                              <label className="font-bold text-[#0B132B] block mb-1">Alt Text</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Alt Text</label>
                                               <input
                                                 type="text"
                                                 value={blk.alt || ""}
@@ -2195,7 +2201,7 @@ export default function SecretCmsModal({
                                         {blk.type === "callout" && (
                                           <div className="space-y-2 text-xs bg-[#FAF8F5] p-3 rounded-lg border border-[#E5E0D8]">
                                             <div>
-                                              <label className="font-bold text-[#0B132B] block mb-1">Callout Title</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Callout Title</label>
                                               <input
                                                 type="text"
                                                 value={blk.title || ""}
@@ -2209,7 +2215,7 @@ export default function SecretCmsModal({
                                               />
                                             </div>
                                             <div>
-                                              <label className="font-bold text-[#0B132B] block mb-1">Callout Text</label>
+                                              <label className="font-bold text-[#1B315B] block mb-1">Callout Text</label>
                                               <textarea
                                                 rows={2}
                                                 value={blk.text || ""}
@@ -2230,7 +2236,7 @@ export default function SecretCmsModal({
 
                                 {/* + ADD NEW BLOCK TOOLBAR */}
                                 <div className="pt-4 border-t border-[#E5E0D8] space-y-2">
-                                  <label className="font-bold text-xs uppercase tracking-wider text-[#0B132B] block">
+                                  <label className="font-bold text-xs uppercase tracking-wider text-[#1B315B] block">
                                     + Add Content Block to Article:
                                   </label>
                                   <div className="flex flex-wrap gap-2 text-xs">
@@ -2360,7 +2366,7 @@ export default function SecretCmsModal({
                   {sectionData.map((item, idx) => (
                     <div key={item.id || idx} className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4">
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-bold text-sm text-[#0B132B]">News #{idx + 1}</span>
+                        <span className="font-bold text-sm text-[#1B315B]">News #{idx + 1}</span>
                         <button
                           onClick={() => {
                             const updated = sectionData.filter((_, i) => i !== idx);
@@ -2447,7 +2453,7 @@ export default function SecretCmsModal({
                   {sectionData.map((ev, idx) => (
                     <div key={ev.id || idx} className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4">
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-bold text-sm text-[#0B132B]">Event #{idx + 1}</span>
+                        <span className="font-bold text-sm text-[#1B315B]">Event #{idx + 1}</span>
                         <button
                           onClick={() => {
                             const updated = sectionData.filter((_, i) => i !== idx);
@@ -2532,7 +2538,7 @@ export default function SecretCmsModal({
                             title: "New Campus Facility",
                             desc: "Photo description...",
                             category: "Campus",
-                            image: "/images/campus_aerial.png",
+                            image: "/images/campus_advocates_lawn.jpg",
                           },
                         ])
                       }
@@ -2545,7 +2551,7 @@ export default function SecretCmsModal({
                   {sectionData.map((item, idx) => (
                     <div key={item.id || idx} className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4">
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-bold text-sm text-[#0B132B]">Gallery Item #{idx + 1}</span>
+                        <span className="font-bold text-sm text-[#1B315B]">Gallery Item #{idx + 1}</span>
                         <button
                           onClick={() => {
                             const updated = sectionData.filter((_, i) => i !== idx);
@@ -2631,7 +2637,7 @@ export default function SecretCmsModal({
                     {sectionData.items?.map((faq: any, idx: number) => (
                       <div key={faq.id || idx} className="bg-[#FAF8F5] p-6 rounded-xl border border-[#E5E0D8] space-y-4">
                         <div className="flex justify-between items-center border-b pb-2">
-                          <span className="font-bold text-sm text-[#0B132B]">Question #{idx + 1}</span>
+                          <span className="font-bold text-sm text-[#1B315B]">Question #{idx + 1}</span>
                           <button
                             onClick={() => {
                               const updated = sectionData.items.filter((_: any, i: number) => i !== idx);
@@ -2682,7 +2688,7 @@ export default function SecretCmsModal({
 
         {/* Bottom Bar Footer */}
         {selectedSection && (
-          <div className="bg-[#0B132B] p-4 px-6 border-t border-slate-800 flex justify-between items-center">
+          <div className="bg-[#1B315B] p-4 px-6 border-t border-slate-800 flex justify-between items-center">
             <button
               onClick={() => {
                 setSelectedSection(null);

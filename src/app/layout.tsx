@@ -3,6 +3,7 @@ import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import SecretCmsTrigger from "@/components/SecretCmsTrigger";
+import ScrollAnimations from "@/components/ScrollAnimations";
 import { JsonLd, INSTITUTION_SCHEMA } from "@/components/JsonLd";
 
 const playfair = Playfair_Display({
@@ -26,14 +27,14 @@ export const metadata: Metadata = {
     template: "%s | Annai College of Law",
   },
   description:
-    "Annai College of Law in Kovilacheri, Kumbakonam is a premier Bar Council of India (BCI) approved institution affiliated with Tamil Nadu Dr. Ambedkar Law University. Offering 5-Year B.A. LL.B. (Hons.) and 3-Year LL.B. degree programmes.",
+    "Annai College of Law in Kovilacheri, Kumbakonam is a premier Bar Council of India (BCI) approved institution affiliated with Tamil Nadu Dr. Ambedkar Law University. Offering 5-Year B.A. LL.B. and 3-Year LL.B. degree programmes.",
   keywords: [
     "Annai College of Law",
     "Law College in Kumbakonam",
     "Best Law College in Tamil Nadu",
     "BCI Approved Law College",
     "Ambedkar Law University Affiliated College",
-    "5 Year BA LLB Hons Tamil Nadu",
+    "5 Year BA LLB Tamil Nadu",
     "3 Year LLB Law College Thanjavur",
     "Top Law Colleges in Thanjavur District",
     "Moot Court Law College Tamil Nadu",
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
     siteName: "Annai College of Law",
     title: "Annai College of Law | BCI Approved Law College in Kumbakonam, Tamil Nadu",
     description:
-      "Bar Council of India (BCI) approved law institution in Kovilacheri, Kumbakonam, affiliated with TNDALU, offering 5-Year B.A. LL.B. (Hons.) and 3-Year LL.B. degrees.",
+      "Bar Council of India (BCI) approved law institution in Kovilacheri, Kumbakonam, affiliated with TNDALU, offering 5-Year B.A. LL.B. and 3-Year LL.B. degrees.",
     images: [
       {
         url: "/images/logo.png",
@@ -133,10 +134,10 @@ export default function RootLayout({
                 let npfWd42233417c945f8b51ec2c32bdf74b76 = new NpfWidgetsInit({
                   "widgetId":"d42233417c945f8b51ec2c32bdf74b76",
                   "baseurl":"widgets.in4.nopaperforms.com",
-                  "formTitle":"Enquiry Form",
-                  "titleColor":"#0B132B",
+                  "formTitle":"Online Admission Application",
+                  "titleColor":"#1B315B",
                   "backgroundColor":"#FAF8F5",
-                  "iframeHeight":"500px",
+                  "iframeHeight":"550px",
                   "buttonbgColor":"#C5A059",
                   "buttonTextColor":"#FFF"
                 });
@@ -145,6 +146,7 @@ export default function RootLayout({
           `}
         </Script>
 
+        <ScrollAnimations />
         {children}
         <SecretCmsTrigger />
       </body>

@@ -13,7 +13,7 @@ export default function LlbThreeYearPage() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -29,7 +29,7 @@ export default function LlbThreeYearPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-8 space-y-10">
             <div className="bg-white p-8 rounded-xl border border-[#E5E0D8] space-y-4 shadow-sm">
-              <h2 className="text-2xl font-bold font-serif text-[#0B132B]">Programme Overview</h2>
+              <h2 className="text-2xl font-bold font-serif text-[#1B315B]">Programme Overview</h2>
               <p className="text-xs text-[#64748B] leading-relaxed">
                 The 3-Year LL.B. programme offers intensive legal instruction covering constitutional law, criminal law, civil procedure, evidence act, contracts, and court practice.
               </p>
@@ -37,11 +37,11 @@ export default function LlbThreeYearPage() {
           </div>
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 space-y-4 shadow-sm">
-              <h3 className="text-lg font-bold font-serif text-[#0B132B]">Quick Facts</h3>
+              <h3 className="text-lg font-bold font-serif text-[#1B315B]">Quick Facts</h3>
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Duration:</span>
-                  <span className="font-bold text-[#0B132B]">3 Years (6 Semesters)</span>
+                  <span className="font-bold text-[#1B315B]">3 Years (6 Semesters)</span>
                 </div>
               </div>
               <button

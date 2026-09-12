@@ -22,7 +22,7 @@ export const INSTITUTION_SCHEMA = {
   "url": "https://annaicollegeoflaw.com",
   "logo": "https://annaicollegeoflaw.com/logo.png",
   "image": "https://annaicollegeoflaw.com/images/logo.png",
-  "description": "Annai College of Law is a Bar Council of India (BCI) approved law college affiliated with The Tamil Nadu Dr. Ambedkar Law University, Chennai. Located in Kumbakonam, Tamil Nadu, offering 5-Year B.A. LL.B. (Hons.) and 3-Year LL.B. degree programmes.",
+  "description": "Annai College of Law is a Bar Council of India (BCI) approved law college affiliated with The Tamil Nadu Dr. Ambedkar Law University, Chennai. Located in Kumbakonam, Tamil Nadu, offering 5-Year B.A. LL.B. and 3-Year LL.B. degree programmes.",
   "telephone": "+91 94422 55940",
   "email": "info@annaicollegeoflaw.com",
   "address": {
@@ -38,7 +38,7 @@ export const INSTITUTION_SCHEMA = {
     "latitude": 10.9856,
     "longitude": 79.3906
   },
-  "hasMap": "https://maps.google.com/?q=Annai+College+of+Law+Kumbakonam",
+  "hasMap": "https://share.google/r6ki3KQQWa1tiEVIq",
   "openingHours": "Mo-Sa 09:00-17:00",
   "priceRange": "$$",
   "sameAs": [
@@ -86,7 +86,7 @@ export const INSTITUTION_SCHEMA = {
     "itemListElement": [
       {
         "@type": "Course",
-        "name": "B.A., LL.B. (Hons.) 5-Year Integrated Course",
+        "name": "B.A., LL.B. 5-Year Integrated Course",
         "description": "5-Year Integrated Bachelor of Arts and Bachelor of Laws Honours degree programme approved by Bar Council of India.",
         "provider": {
           "@id": "https://annaicollegeoflaw.com/#organization"

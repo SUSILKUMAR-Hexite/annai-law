@@ -44,7 +44,7 @@ export default function CoursesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <JsonLd data={courseListSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
@@ -80,7 +80,7 @@ export default function CoursesPage() {
                       </span>
                     )}
                   </div>
-                  <h2 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B132B]">
+                  <h2 className="text-2xl sm:text-4xl font-bold font-serif text-[#1B315B]">
                     {prog.title}
                   </h2>
                 </div>
@@ -95,7 +95,7 @@ export default function CoursesPage() {
 
               {/* Description & Overview */}
               <div className="space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#0B132B]">Programme Overview</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#1B315B]">Programme Overview</h3>
                 <p className="text-xs text-[#64748B] leading-relaxed max-w-4xl">{prog.description}</p>
               </div>
 
@@ -103,7 +103,7 @@ export default function CoursesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
                 {/* Eligibility */}
                 <div className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0B132B]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#1B315B]">
                     <CheckCircle2 className="w-4 h-4 text-[#C5A059]" /> Eligibility Criteria
                   </div>
                   <p className="text-xs text-[#64748B] leading-relaxed">{prog.eligibility}</p>
@@ -112,7 +112,7 @@ export default function CoursesPage() {
                 {/* Core Subjects */}
                 {prog.subjects && Array.isArray(prog.subjects) && (
                   <div className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#0B132B]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#1B315B]">
                       <BookOpen className="w-4 h-4 text-[#C5A059]" /> Core Subjects Covered
                     </div>
                     <ul className="space-y-1 text-xs text-[#64748B]">
@@ -126,7 +126,7 @@ export default function CoursesPage() {
                 {/* Career Scope */}
                 {prog.careerOptions && Array.isArray(prog.careerOptions) && (
                   <div className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#0B132B]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#1B315B]">
                       <Briefcase className="w-4 h-4 text-[#C5A059]" /> Career Prospects
                     </div>
                     <ul className="space-y-1 text-xs text-[#64748B]">

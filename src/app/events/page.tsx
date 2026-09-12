@@ -17,7 +17,7 @@ export default function EventsPage() {
   const events = Array.isArray(rawEvents) ? rawEvents : [];
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -44,7 +44,7 @@ export default function EventsPage() {
                   <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> {(evt as any).date || `${evt.month || ""} ${evt.day || ""}`}
                 </span>
               </div>
-              <h2 className="text-xl font-bold font-serif text-[#0B132B]">
+              <h2 className="text-xl font-bold font-serif text-[#1B315B]">
                 {evt.title}
               </h2>
               <p className="text-xs text-[#64748B] leading-relaxed">{evt.description}</p>

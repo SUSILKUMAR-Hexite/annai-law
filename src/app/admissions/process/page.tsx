@@ -18,7 +18,7 @@ export default function AdmissionProcessPage() {
   const data = fullAdmissions?.admissionProcess || { steps: [] };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -38,7 +38,7 @@ export default function AdmissionProcessPage() {
               <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center text-[#C5A059] shrink-0">
                 <FileCheck className="w-5 h-5" />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B132B]">
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#1B315B]">
                 In short
               </h2>
             </div>
@@ -48,7 +48,7 @@ export default function AdmissionProcessPage() {
           </div>
 
           <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
-            <h3 className="text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-3">
+            <h3 className="text-xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-3">
               Step-by-Step Admission Procedure
             </h3>
 
@@ -63,11 +63,11 @@ export default function AdmissionProcessPage() {
                 const desc = typeof step === "object" ? step.desc : null;
                 return (
                   <div key={idx} className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] flex items-start gap-4 hover:border-[#C5A059] transition">
-                    <div className="w-8 h-8 rounded-lg bg-[#0B132B] text-[#C5A059] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#1B315B] text-[#C5A059] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-sm font-bold text-[#0B132B] font-serif">{title}</h4>
+                      <h4 className="text-sm font-bold text-[#1B315B] font-serif">{title}</h4>
                       {desc && <p className="text-xs text-[#64748B] leading-relaxed">{desc}</p>}
                     </div>
                   </div>
@@ -77,7 +77,7 @@ export default function AdmissionProcessPage() {
           </div>
 
           <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
-            <h3 className="text-xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-3">
+            <h3 className="text-xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-3">
               Related pages
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -85,21 +85,21 @@ export default function AdmissionProcessPage() {
                 href="/admissions/eligibility"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#0B132B] group-hover:text-[#C5A059]">Eligibility</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Eligibility</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
                 href="/admissions/fees"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#0B132B] group-hover:text-[#C5A059]">Fee Structure</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Fee Structure</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
                 href="/admissions/documents"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#0B132B] group-hover:text-[#C5A059]">Required Documents</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Required Documents</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
             </div>

@@ -30,7 +30,7 @@ export default function ApplyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
@@ -39,7 +39,7 @@ export default function ApplyPage() {
       <SubpageHeaderBanner
         category="Admissions Portal"
         title="Apply Online for Law Admission"
-        subtitle="Submit your details for B.A., LL.B. (Hons.) 5-Year Integrated or LL.B. 3-Year Degree admission."
+        subtitle="Submit your details for B.A., LL.B. 5-Year Integrated or LL.B. 3-Year Degree admission."
       />
 
       <section className="py-12 sm:py-16 bg-[#F8F6F0] flex-grow">
@@ -48,7 +48,7 @@ export default function ApplyPage() {
           {/* Official NoPaperForms Online Admission Portal */}
           <div className="space-y-4">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B132B]">
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#1B315B]">
                 Online Application Form
               </h2>
               <p className="text-xs text-[#64748B]">

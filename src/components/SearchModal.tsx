@@ -10,7 +10,7 @@ interface SearchModalProps {
 }
 
 const QUICK_SEARCH_ITEMS = [
-  { title: "B.A., LL.B. (Hons.) — 5 Year Integrated", category: "Courses", link: "/courses/ba-llb-honours" },
+  { title: "B.A., LL.B. — 5 Year Integrated", category: "Courses", link: "/courses/ba-llb-honours" },
   { title: "LL.B. (Three Year Degree)", category: "Courses", link: "/courses/llb-three-year" },
   { title: "Eligibility Requirements 2026-27", category: "Admissions", link: "/admissions/eligibility" },
   { title: "Tuition & Fee Structure", category: "Admissions", link: "/admissions/fees" },
@@ -34,9 +34,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden text-[#0B132B]">
+      <div className="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden text-[#1B315B]">
         {/* Search Bar Input */}
-        <div className="p-4 bg-[#0B132B] flex items-center gap-3 border-b border-amber-600/30">
+        <div className="p-4 bg-[#1B315B] flex items-center gap-3 border-b border-amber-600/30">
           <Search className="w-5 h-5 text-[#C5A059] shrink-0" />
           <input
             type="text"
@@ -56,12 +56,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
         {/* Quick Tag Shortcuts */}
         <div className="p-3 bg-white border-b border-[#E5E0D8] flex items-center gap-2 flex-wrap text-xs text-[#64748B]">
-          <span className="font-semibold text-[#0B132B]">Popular:</span>
+          <span className="font-semibold text-[#1B315B]">Popular:</span>
           {["BA LLB", "Eligibility", "Fees", "Moot Court", "Legal Aid"].map((tag, i) => (
             <button
               key={i}
               onClick={() => setQuery(tag)}
-              className="px-2.5 py-1 bg-[#F8F6F0] hover:bg-[#E5E0D8] text-[#0B132B] rounded font-medium text-[11px] transition"
+              className="px-2.5 py-1 bg-[#F8F6F0] hover:bg-[#E5E0D8] text-[#1B315B] rounded font-medium text-[11px] transition"
             >
               {tag}
             </button>
@@ -84,7 +84,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#C5A059] block">
                     {item.category}
                   </span>
-                  <h4 className="font-bold text-[#0B132B] group-hover:text-[#8C6621]">
+                  <h4 className="font-bold text-[#1B315B] group-hover:text-[#8C6621]">
                     {item.title}
                   </h4>
                 </div>

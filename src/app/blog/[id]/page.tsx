@@ -82,13 +82,13 @@ export default function SingleBlogPage() {
 
   if (!blog) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] text-[#0B132B] flex flex-col font-sans">
+      <div className="min-h-screen bg-[#FAF8F5] text-[#1B315B] flex flex-col font-sans">
         <Header
           onOpenApplyModal={() => setIsApplyModalOpen(true)}
           onOpenSearchModal={() => setIsSearchModalOpen(true)}
         />
         <div className="py-24 text-center space-y-4 max-w-md mx-auto px-4">
-          <h1 className="text-2xl font-bold font-serif text-[#0B132B]">Article Not Found</h1>
+          <h1 className="text-2xl font-bold font-serif text-[#1B315B]">Article Not Found</h1>
           <p className="text-xs text-[#64748B]">The requested blog guide could not be located.</p>
           <Link
             href="/blog"
@@ -131,7 +131,7 @@ export default function SingleBlogPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#0B132B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#1B315B] flex flex-col font-sans">
       <JsonLd data={articleSchema} />
       <Header
         onOpenApplyModal={() => setIsApplyModalOpen(true)}
@@ -149,12 +149,12 @@ export default function SingleBlogPage() {
             <nav className="flex items-center gap-2 text-xs text-[#64748B] flex-wrap pb-4 border-b border-[#E5E0D8]">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 text-[#0B132B] hover:text-[#C5A059] transition font-medium"
+                className="inline-flex items-center gap-1 text-[#1B315B] hover:text-[#C5A059] transition font-medium"
               >
                 <Home className="w-3.5 h-3.5 text-[#C5A059]" /> Home
               </Link>
               <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
-              <Link href="/blog" className="text-[#0B132B] hover:text-[#C5A059] transition font-medium">
+              <Link href="/blog" className="text-[#1B315B] hover:text-[#C5A059] transition font-medium">
                 Blogs
               </Link>
               <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
@@ -168,7 +168,7 @@ export default function SingleBlogPage() {
               <span className="text-[10px] font-bold text-[#C5A059] bg-[#FFFDF5] px-3 py-1 rounded-full border border-[#C5A059]/40 uppercase tracking-widest inline-block">
                 {blog.category || "LAW ADMISSIONS & DEGREES"}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-bold font-serif text-[#0B132B] leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-5xl font-bold font-serif text-[#1B315B] leading-tight tracking-tight">
                 {blog.title}
               </h1>
               {blog.excerpt && (
@@ -179,7 +179,7 @@ export default function SingleBlogPage() {
 
               {/* META INFO LINE (GUIDE FOCUS DETAILS ONLY) */}
               <div className="flex items-center gap-3 text-xs text-[#64748B] pt-3 border-t border-[#E5E0D8] flex-wrap">
-                <span className="flex items-center gap-1.5 text-[#0B132B] font-semibold">
+                <span className="flex items-center gap-1.5 text-[#1B315B] font-semibold">
                   <Calendar className="w-3.5 h-3.5 text-[#C5A059]" /> Last updated: {blog.lastUpdated || blog.date || "May 2026"}
                 </span>
                 <span>•</span>
@@ -205,7 +205,7 @@ export default function SingleBlogPage() {
             {/* TABLE OF CONTENTS (IF PRESENT) */}
             {blog.tableOfContents && Array.isArray(blog.tableOfContents) && blog.tableOfContents.length > 0 && (
               <div id="table-of-contents" className="bg-[#FAF8F5] p-6 rounded-xl border border-[#E5E0D8] space-y-3">
-                <div className="flex items-center gap-2 text-sm font-bold font-serif text-[#0B132B]">
+                <div className="flex items-center gap-2 text-sm font-bold font-serif text-[#1B315B]">
                   <List className="w-4 h-4 text-[#C5A059]" /> In This Guide
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -213,7 +213,7 @@ export default function SingleBlogPage() {
                     <a
                       key={idx}
                       href={`#${tocItem.id}`}
-                      className="p-2.5 rounded-lg bg-white hover:bg-[#0B132B] hover:text-[#C5A059] text-[#0B132B] font-semibold border border-[#E5E0D8] transition flex items-center justify-between group"
+                      className="p-2.5 rounded-lg bg-white hover:bg-[#1B315B] hover:text-[#C5A059] text-[#1B315B] font-semibold border border-[#E5E0D8] transition flex items-center justify-between group"
                     >
                       <span>{tocItem.title}</span>
                       <ChevronRight className="w-3.5 h-3.5 text-[#64748B] group-hover:text-[#C5A059]" />
@@ -231,20 +231,20 @@ export default function SingleBlogPage() {
                     const level = block.level || "h2";
                     if (level === "h1") {
                       return (
-                        <h1 key={idx} className="text-2xl sm:text-3xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2 pt-2">
+                        <h1 key={idx} className="text-2xl sm:text-3xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-2 pt-2">
                           {block.text}
                         </h1>
                       );
                     }
                     if (level === "h3") {
                       return (
-                        <h3 key={idx} className="text-base sm:text-lg font-bold font-serif text-[#0B132B] pt-1">
+                        <h3 key={idx} className="text-base sm:text-lg font-bold font-serif text-[#1B315B] pt-1">
                           {block.text}
                         </h3>
                       );
                     }
                     return (
-                      <h2 key={idx} className="text-xl sm:text-2xl font-bold font-serif text-[#0B132B] border-b border-[#E5E0D8] pb-2 pt-2">
+                      <h2 key={idx} className="text-xl sm:text-2xl font-bold font-serif text-[#1B315B] border-b border-[#E5E0D8] pb-2 pt-2">
                         {block.text}
                       </h2>
                     );
@@ -252,7 +252,7 @@ export default function SingleBlogPage() {
 
                   if (block.type === "paragraph") {
                     return (
-                      <div key={idx} className="text-xs sm:text-sm text-[#0B132B] leading-relaxed whitespace-pre-line font-sans">
+                      <div key={idx} className="text-xs sm:text-sm text-[#1B315B] leading-relaxed whitespace-pre-line font-sans">
                         {block.text}
                       </div>
                     );
@@ -264,7 +264,7 @@ export default function SingleBlogPage() {
                         <div className="flex items-center gap-2 text-[#C5A059] font-bold text-xs uppercase tracking-wider">
                           <Zap className="w-4 h-4 fill-[#C5A059]" /> Quick Answer / Key Summary
                         </div>
-                        <p className="text-xs sm:text-sm text-[#0B132B] leading-relaxed font-medium">
+                        <p className="text-xs sm:text-sm text-[#1B315B] leading-relaxed font-medium">
                           {block.text}
                         </p>
                       </div>
@@ -277,7 +277,7 @@ export default function SingleBlogPage() {
                     return (
                       <div key={idx} className="space-y-3 pt-2">
                         {block.title && (
-                          <div className="flex items-center gap-2 text-sm font-bold font-serif text-[#0B132B]">
+                          <div className="flex items-center gap-2 text-sm font-bold font-serif text-[#1B315B]">
                             <TableIcon className="w-4 h-4 text-[#C5A059]" /> {block.title}
                           </div>
                         )}
@@ -285,7 +285,7 @@ export default function SingleBlogPage() {
                           <table className="w-full text-left text-xs border-collapse">
                             {headers.length > 0 && (
                               <thead>
-                                <tr className="bg-[#0B132B] text-white">
+                                <tr className="bg-[#1B315B] text-white">
                                   {headers.map((h: string, hIdx: number) => (
                                     <th key={hIdx} className="p-3.5 font-bold uppercase tracking-wider border-r border-slate-700 last:border-0">
                                       {h}
@@ -298,7 +298,7 @@ export default function SingleBlogPage() {
                               {rows.map((row: string[], rIdx: number) => (
                                 <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#FAF8F5]"}>
                                   {row.map((cell: string, cIdx: number) => (
-                                    <td key={cIdx} className={`p-3.5 ${cIdx === 0 ? "font-bold text-[#0B132B]" : "text-[#475569]"}`}>
+                                    <td key={cIdx} className={`p-3.5 ${cIdx === 0 ? "font-bold text-[#1B315B]" : "text-[#475569]"}`}>
                                       {cell}
                                     </td>
                                   ))}
@@ -328,7 +328,7 @@ export default function SingleBlogPage() {
                     return (
                       <div key={idx} className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E5E0D8] space-y-2">
                         {block.title && (
-                          <div className="flex items-center gap-2 text-xs font-bold text-[#0B132B]">
+                          <div className="flex items-center gap-2 text-xs font-bold text-[#1B315B]">
                             <Info className="w-4 h-4 text-[#C5A059]" /> {block.title}
                           </div>
                         )}
@@ -348,27 +348,27 @@ export default function SingleBlogPage() {
                     <div className="flex items-center gap-2 text-[#C5A059] font-bold text-xs uppercase tracking-wider">
                       <Zap className="w-4 h-4 fill-[#C5A059]" /> Quick Answer / Key Summary
                     </div>
-                    <p className="text-xs sm:text-sm text-[#0B132B] leading-relaxed font-medium">
+                    <p className="text-xs sm:text-sm text-[#1B315B] leading-relaxed font-medium">
                       {blog.quickAnswer}
                     </p>
                   </div>
                 )}
 
                 {blog.content && (
-                  <div id="overview" className="text-xs sm:text-sm text-[#0B132B] leading-relaxed whitespace-pre-line font-sans space-y-4 pt-2">
+                  <div id="overview" className="text-xs sm:text-sm text-[#1B315B] leading-relaxed whitespace-pre-line font-sans space-y-4 pt-2">
                     {blog.content}
                   </div>
                 )}
 
                 {blog.tableData && blog.tableData.headers && (
                   <div id="comparison-table" className="space-y-3 pt-4">
-                    <div className="flex items-center gap-2 text-sm font-bold font-serif text-[#0B132B]">
+                    <div className="flex items-center gap-2 text-sm font-bold font-serif text-[#1B315B]">
                       <TableIcon className="w-4 h-4 text-[#C5A059]" /> Detailed Comparison
                     </div>
                     <div className="overflow-x-auto border border-[#E5E0D8] rounded-xl">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                          <tr className="bg-[#0B132B] text-white">
+                          <tr className="bg-[#1B315B] text-white">
                             {blog.tableData.headers.map((h: string, idx: number) => (
                               <th key={idx} className="p-3.5 font-bold uppercase tracking-wider border-r border-slate-700 last:border-0">
                                 {h}
@@ -380,7 +380,7 @@ export default function SingleBlogPage() {
                           {blog.tableData.rows.map((row: string[], rIdx: number) => (
                             <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#FAF8F5]"}>
                               {row.map((cell: string, cIdx: number) => (
-                                <td key={cIdx} className={`p-3.5 ${cIdx === 0 ? "font-bold text-[#0B132B]" : "text-[#475569]"}`}>
+                                <td key={cIdx} className={`p-3.5 ${cIdx === 0 ? "font-bold text-[#1B315B]" : "text-[#475569]"}`}>
                                   {cell}
                                 </td>
                               ))}
@@ -396,12 +396,12 @@ export default function SingleBlogPage() {
 
             {/* BOTTOM FOOTER LINE */}
             <div className="pt-6 border-t border-[#E5E0D8] flex flex-col-reverse sm:flex-row justify-between items-center gap-4 text-xs text-[#64748B]">
-              <span className="font-semibold text-[#0B132B] bg-[#FFFDF5] px-3.5 py-2 rounded-lg border border-[#C5A059]/40 flex items-center gap-1.5 self-start sm:self-auto">
-                <UserCheck className="w-4 h-4 text-[#C5A059]" /> Published by: <strong className="text-[#0B132B]">{blog.author || "Admissions Office"}</strong>
+              <span className="font-semibold text-[#1B315B] bg-[#FFFDF5] px-3.5 py-2 rounded-lg border border-[#C5A059]/40 flex items-center gap-1.5 self-start sm:self-auto">
+                <UserCheck className="w-4 h-4 text-[#C5A059]" /> Published by: <strong className="text-[#1B315B]">{blog.author || "Admissions Office"}</strong>
               </span>
               <Link
                 href="/blog"
-                className="px-5 py-2 bg-[#FAF8F5] hover:bg-[#0B132B] hover:text-[#C5A059] text-[#0B132B] font-bold rounded-lg border border-[#E5E0D8] transition w-full sm:w-auto text-center"
+                className="px-5 py-2 bg-[#FAF8F5] hover:bg-[#1B315B] hover:text-[#C5A059] text-[#1B315B] font-bold rounded-lg border border-[#E5E0D8] transition w-full sm:w-auto text-center"
               >
                 ← Return to All Blogs
               </Link>

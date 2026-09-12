@@ -7,8 +7,8 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "exploreCoursesCta": "Explore Courses",
       "applyNowCta": "Apply Now",
       "highlights": [
-        "5-Year B.A. LL.B. (Hons.)",
-        "3-Year LL.B. (Hons.)",
+        "5-Year B.A. LL.B.",
+        "3-Year LL.B.",
         "Moot Court Advocacy",
         "Legal aid cell"
       ]
@@ -16,7 +16,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "about": {
       "sectionTag": "About the college",
       "headline": "Shape your future in legal education",
-      "paragraph1": "Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.",
+      "paragraph1": "Annai College of Law is committed to creating competent, ethical and socially responsible legal professionals. We blend academic excellence with practical training, legal research and professional ethics to shape the leaders of tomorrow.",
       "paragraph2": "Teaching combines classroom instruction with moot court practice, drafting exercises, internships and legal aid work, so students graduate able to read a statute, argue a position and serve a client responsibly.",
       "ctaText": "Discover Annai College of Law"
     },
@@ -53,41 +53,43 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "contactInfo": {
       "phone": "9944144645, 9442628955",
       "email": "admission@annaicollege.com",
-      "address": "Annai College of Law, [Street address to be added], Kumbakonam, Thanjavur District, Tamil Nadu, India",
+      "address": "Annai College of Law, Kumbakonam, Thanjavur District, Tamil Nadu, India",
       "hours": "Monday to Saturday, 9:30 AM – 5:00 PM IST"
     }
   },
   "about": {
     "collegeProfile": {
-      "badge": "Institutional Heritage",
+      "badge": "26 Years of Excellence",
       "title": "College Profile",
-      "subtitle": "Building the Next Generation of Ethical, Dedicated, and Accomplished Legal Professionals in Tamil Nadu.",
-      "inShort": "Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.",
-      "heading": "Welcome to Annai College of Law",
-      "content": "Annai College of Law is a premier legal education institution situated in Tamil Nadu, India. Established with a vision to impart high-caliber legal instruction, judicial exposure, and advocacy training, the college offers Bar Council recognized integrated 5-year law degrees, 3-year LL.B. graduate programmes, and specialized legal education.",
+      "subtitle": "Annai College of Law - Quality Education For Today and Tomorrow",
+      "heading": "About Annai College of Law",
+      "content": "Annai College of Law is committed to creating competent, ethical and socially responsible legal professionals. We blend academic excellence with practical training, legal research and professional ethics to shape the leaders of tomorrow.",
       "locationText": "Kumbakonam, Thanjavur District, Tamil Nadu, India.",
-      "keyOfferings": "B.A. LL.B. (5-Year) & LL.B. (3-Year) Degree Programmes.",
-      "notice": "[Official institutional history and establishment details to be added.]"
+      "keyOfferings": "Academic Excellence, Practical Training, Legal Research, and Social Justice & Ethical Values.",
+      "notice": "Affiliated to Tamil Nadu Dr. Ambedkar Law University | Approved by Bar Council of India | Recognized under 2(f) & 12(B) of UGC Act."
     },
     "visionMission": {
-      "badge": "Institutional Core Values",
-      "title": "Vision & Mission",
-      "subtitle": "Our commitment to ethical legal education, academic excellence, and community justice.",
-      "inShort": "Annai College of Law is dedicated to academic excellence, legal ethics, and social justice. We prepare law students for advocacy, judicial service, corporate counsel, and community legal aid.",
-      "vision": "To be recognized nationally as a center of excellence in legal education, research, advocacy, and community legal empowerment.",
-      "mission": "To nurture ethical legal minds, promote social justice through legal aid initiatives, and provide rigorous academic and clinical courtroom training that prepares students for practice before the Supreme Court, High Courts, and Subordinate Judiciary.",
+      "badge": "Institutional Foundation",
+      "title": "Mission & Vision",
+      "subtitle": "Nurturing competent, ethical and socially responsible legal professionals.",
+      "mission": "To be a premier institution of legal education, nurturing competent, ethical and socially responsible legal professionals.",
+      "vision": "To provide quality legal education that fosters academic excellence, professional competence and ethical values.",
+      "visionPoints": [
+        "To provide quality legal education that fosters academic excellence, professional competence and ethical values.",
+        "To equip students with practical legal skills through advocacy training, moot courts, internships and legal aid activities.",
+        "To cultivate a sense of social justice, constitutional values and ethical thinking."
+      ],
       "values": [
-        "Academic Integrity & Ethical Advocacy",
-        "Equal Access to Legal Services & Legal Aid",
-        "Constitutional Values & Human Rights Preservation",
-        "Clinical Courtroom Skills & Trial Training"
+        "Academic Excellence",
+        "Practical Training",
+        "Legal Research",
+        "Social Justice & Ethical Values"
       ]
     },
     "management": {
       "badge": "Leadership & Governance",
       "title": "Management & Governing Body",
       "subtitle": "Experienced academic administrators, legal luminaries, and institutional trustees.",
-      "inShort": "Annai College of Law is managed by an experienced governing trust dedicated to providing quality educational infrastructure, experienced legal faculty, and student support services.",
       "heading": "Institutional Administration",
       "content": "The governing management guides the institution's strategic vision, infrastructure development, academic collaborations, and legal education standards in compliance with Bar Council of India guidelines.",
       "notice": "[Official trustee members list and management profile to be added.]"
@@ -96,19 +98,18 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Institutional Governance",
       "title": "Principal's Message",
       "subtitle": "Nurturing legal ethics, courtroom advocacy, and academic dedication.",
-      "inShort": "Welcome to Annai College of Law. Legal education is a sacred obligation to uphold constitutional values, fundamental rights, and human dignity.",
       "quote": "Legal education is not merely the study of statutes and case laws; it is a sacred obligation towards society to uphold constitutional values, fundamental rights, and human dignity.",
       "paragraph1": "Welcome to Annai College of Law. As legal practice evolves rapidly with technology, statutory changes, and globalized commercial systems, our academic framework ensures that students master both foundational jurisprudence and modern statutory application.",
       "paragraph2": "Our faculty combines academic rigor with practical courtroom experience. Through compulsory moot court exercises, legal aid camps in surrounding districts, and judicial internships, we prepare our graduates to excel in advocacy, corporate legal counsel, judicial services, and legal research.",
       "paragraph3": "We invite ambitious candidates to join us and embark on a rewarding journey towards legal leadership."
     },
     "recognition": {
-      "badge": "Regulatory Accreditation",
-      "title": "Recognition & Affiliation",
-      "subtitle": "Approved legal education standards, University affiliation, and Bar Council approval.",
-      "inShort": "Annai College of Law operates under recognized legal education standards, delivering Bar Council of India approved curricula.",
-      "barCouncil": "Bar Council of India (BCI) Approved Legal Education Degrees.",
-      "university": "Affiliated to Tamil Nadu Dr. Ambedkar Law University, Chennai.",
+      "badge": "Statutory Accreditations",
+      "title": "Approvals & Affiliations",
+      "subtitle": "Recognized and approved by apex legal and higher education authorities in India.",
+      "barCouncil": "Approved by Bar Council of India (BCI)",
+      "university": "Affiliated to Tamil Nadu Dr. Ambedkar Law University",
+      "ugc": "Recognized under 2(f) & 12(B) of UGC Act",
       "notice": "Course details, fees, dates and eligibility must be verified against the latest official admission notification of the college."
     }
   },
@@ -117,7 +118,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Research & Publications",
       "title": "Legal Research",
       "subtitle": "Fostering academic inquiry, legal scholarship, and publication opportunities for faculty and students.",
-      "inShort": "Annai College of Law promotes academic inquiry, legal scholarship, and publication opportunities for students and faculty through guided research projects, seminar presentations, and legal journal contributions.",
       "heading": "Research Focus Areas",
       "focusAreas": [
         "Constitutional Law & Governance",
@@ -131,7 +131,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Schedule",
       "title": "Academic Calendar",
       "subtitle": "Annual academic timeline, semester examination schedules, and institutional holidays.",
-      "inShort": "The academic calendar outlines semester commencement dates, internal assessment schedules, moot court competitions, sports week, and University examination periods for all undergraduate law degree programmes.",
       "heading": "Semester Schedule Overview",
       "notice": "[Official downloadable academic calendar PDF schedule to be added.]"
     }
@@ -140,8 +139,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "eligibility": {
       "badge": "Admissions Desk",
       "title": "Eligibility Criteria & Guidelines",
-      "subtitle": "Detailed admission eligibility requirements for 5-Year Integrated B.A. LL.B. (Hons.) and 3-Year LL.B. degree programmes.",
-      "inShort": "Candidates applying for law programmes must meet the academic qualification thresholds established by the Bar Council of India and the University.",
+      "subtitle": "Detailed admission eligibility requirements for 5-Year Integrated B.A. LL.B. and 3-Year LL.B. degree programmes.",
       "integratedRules": "Pass in Higher Secondary Examination (10+2 / HSC) or equivalent examination from a recognized board with minimum 45% aggregate marks for General Category and 40% for SC/ST candidates.",
       "degreeRules": "Bachelor's Degree in any discipline (B.A., B.Sc., B.Com., B.Tech, etc.) from a recognized university with minimum 45% aggregate marks for General Category and 40% for SC/ST candidates.",
       "llmRules": "Bachelor's Degree in Law (3-Year LL.B. or 5-Year Integrated LL.B.) from a recognized university."
@@ -178,14 +176,12 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Admissions Desk",
       "title": "Fee Structure & Guidelines",
       "subtitle": "Transparent fee schedules governed by university norms and state committee guidelines.",
-      "inShort": "Tuition fees cover academic lectures, moot court training, library access, legal database subscriptions, and campus facilities.",
       "notice": "Tuition fees cover academic lectures, moot court training, library access, legal database subscriptions, and campus facilities. Hostel and examination fees are collected separately as per official schedules."
     },
     "documents": {
       "badge": "Admissions Checklist",
       "title": "Documents Required",
       "subtitle": "Certificates and documents required at the time of admission verification.",
-      "inShort": "Candidates must produce original certificates along with self-attested photocopies during the admission verification process.",
       "checklist": [
         "10th Standard (SSLC) Mark Sheet & Passing Certificate",
         "12th Standard (HSC) Mark Sheet & Passing Certificate",
@@ -199,7 +195,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Financial Support",
       "title": "Scholarships & Financial Aid",
       "subtitle": "Government scholarships, merit aid, and community fee concessions.",
-      "inShort": "Annai College of Law facilitates government SC/ST post-matric scholarships, merit-based fee concessions, and first-generation graduate government aid for eligible law students.",
       "types": [
         "Government SC / ST / SCC Post-Matric Scholarship",
         "First Generation Graduate Scholarship",
@@ -212,35 +207,30 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Resources",
       "title": "Law Library",
       "subtitle": "Comprehensive collection of statutory law reports, text books, legal journals, and digital research databases.",
-      "inShort": "Our Law Library holds thousands of bound volumes including All India Reporter (AIR), Supreme Court Cases (SCC), Tamil Nadu Law Notes, Criminal Law Journal, and legal encyclopedias.",
       "content": "Students have access to quiet reading bays and high-speed internet terminals for digital legal research."
     },
     "mootCourt": {
       "badge": "Campus Infrastructure",
       "title": "Moot Court Hall",
       "subtitle": "A simulated judicial courtroom designed to train students in appellate presentation, oral arguments, and memorial drafting.",
-      "inShort": "The Moot Court Hall at Annai College of Law replicates the architectural and procedural layout of High Court courtrooms.",
       "content": "Equipped with judicial benches, podiums, audio systems, and legal reference stands, the hall serves as the hub for weekly moot court competitions, client counseling sessions, and trial advocacy exercises."
     },
     "classrooms": {
       "badge": "Campus Infrastructure",
       "title": "Modern Classrooms",
       "subtitle": "Spacious, well-ventilated lecture halls equipped with audio-visual learning aids.",
-      "inShort": "Classrooms are designed to support interactive legal instruction, case method discussions, and multimedia presentations.",
       "content": "Ergonomic seating, whiteboards, digital projectors, and clear acoustics foster an active academic environment."
     },
     "hostel": {
       "badge": "Student Accommodation",
       "title": "Hostel Facilities",
       "subtitle": "Safe, comfortable, and well-managed residential accommodation for outstation students.",
-      "inShort": "Separate residential hostel facilities with nutritious dining, study rooms, 24/7 security, and warden supervision.",
       "content": "Hostel rooms are furnished with individual cots, study desks, and wardrobe storage."
     },
     "sports": {
       "badge": "Campus Life",
       "title": "Sports & Recreation",
       "subtitle": "Outdoor sports grounds, indoor games, and annual athletic meets.",
-      "inShort": "Students are encouraged to maintain physical fitness and team spirit through cricket, volleyball, badminton, chess, and annual sports competitions.",
       "content": "The campus grounds accommodate track events, team games, and recreational activities."
     }
   },
@@ -249,7 +239,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Student Leadership",
       "title": "Clubs & Committees",
       "subtitle": "Co-curricular societies, moot court association, cultural club, and debate society.",
-      "inShort": "Student-led committees organize inter-class competitions, legal debates, cultural fests, and guest lectures throughout the academic year.",
       "list": [
         "Moot Court Association (MCA)",
         "Legal Aid & Community Outreach Society",
@@ -261,24 +250,72 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Exposure",
       "title": "Seminars & Workshops",
       "subtitle": "National seminars, judicial lectures, and practical legal workshops.",
-      "inShort": "Regular academic seminars bring sitting judges, senior advocates, legal academicians, and civil servants to interact with law students.",
       "content": "Workshops cover trial advocacy, legal drafting, consumer rights awareness, and legal research methodology."
     },
     "legalAid": {
-      "badge": "Community Empowerment",
-      "title": "Legal Aid Cell",
-      "subtitle": "Community legal empowerment and pro bono assistance.",
-      "inShort": "The legal aid cell involves students in legal awareness camps and free legal service activity, supervised by faculty, in the communities around the college.",
-      "workOfCell": "Student volunteers explain fundamental rights, consumer remedies, women's and children's rights and the free legal services available through statutory legal services authorities.",
-      "scheduleNote": "[Official legal aid clinic schedule and partnerships to be added.]",
-      "disclaimer": "Course details, fees, dates and eligibility must be verified against the latest official admission notification of the college."
+      "badge": "Clinical Legal Education & Pro-Bono Services",
+      "title": "Free Legal Aid Clinic & Community Justice Centre",
+      "subtitle": "Providing essential clinical counseling, legal drafting assistance, and grassroots rights awareness to marginalized and rural communities across Kumbakonam and the Thanjavur delta.",
+      "overviewHeading": "Clinical Community Justice & Student Advocacy",
+      "overview": "Established under Bar Council of India (BCI) clinical directives and Section 12 of the Legal Services Authorities Act, 1987, the Annai Free Legal Aid Clinic bridges courtroom education with grassroots public service. Law students work under the direct supervision of experienced advocate mentors and law faculty to handle genuine community grievances, provide actionable legal guidance, and facilitate access to statutory legal aid machinery.",
+      "services": [
+        {
+          "title": "Free Legal Consultation & Advisory",
+          "desc": "Pro-bono consultation hours staffed by advocate mentors and senior faculty, guiding citizens on property matters, tenancy rights, family reconciliation, and consumer remedies.",
+          "badge": "Direct Counseling"
+        },
+        {
+          "title": "Legal Drafting & Petition Guidance",
+          "desc": "Assistance for underprivileged citizens in drafting formal representations, Right to Information (RTI) petitions, revenue grievances, and statutory affidavits.",
+          "badge": "Drafting Support"
+        },
+        {
+          "title": "Grassroots Legal Literacy Drives",
+          "desc": "Student outreach camps in surrounding villages, panchayat unions, and schools, educating the public on constitutional rights, domestic violence protection, and senior citizen welfare.",
+          "badge": "Village Outreach"
+        },
+        {
+          "title": "Lok Adalat & Mediation Facilitation",
+          "desc": "Assisting citizens in resolving pre-litigation disputes amicably through alternative dispute resolution (ADR) and Lok Adalats organized in coordination with Taluk Legal Services Committees.",
+          "badge": "ADR & Mediation"
+        }
+      ],
+      "outreachCampaigns": [
+        {
+          "topic": "Know Your Constitutional Rights & Legal Remedies",
+          "channel": "Community Awareness & Media Broadcasts",
+          "desc": "Interactive public awareness programs and radio broadcasts explaining everyday legal protections, police complaint procedures, and free statutory legal services for rural citizens."
+        },
+        {
+          "topic": "Farmers' Welfare, Land Rights & Tenancy Protections",
+          "channel": "Delta Village Panchayat Camps",
+          "desc": "Specialized legal camps across rural Thanjavur blocks addressing agricultural land patta documentation, crop relief procedures, and agricultural debt settlement protections."
+        },
+        {
+          "topic": "Women's Legal Empowerment & Domestic Violence Remedies",
+          "channel": "Self-Help Group (SHG) Workshops",
+          "desc": "Sensitization drives on the Domestic Violence Act, maintenance rights under Section 125 CrPC, and dowry prohibition laws in coordination with local women's welfare groups."
+        },
+        {
+          "topic": "Mediation Day & Court Lok Adalat Volunteer Drive",
+          "channel": "Kumbakonam Combined Court Complex",
+          "desc": "Student volunteers actively participate during National Lok Adalat sessions and Mediation Awareness Days, assisting litigants and facilitating pre-counseling."
+        }
+      ],
+      "clinicSchedule": {
+        "timings": "Every Wednesday & Saturday: 10:00 AM – 1:00 PM",
+        "location": "Legal Aid Clinic Wing, Annai College of Law Campus, Kovilacheri, Kumbakonam",
+        "eligibility": "Free consultation open to economically weaker citizens, agricultural workers, women, senior citizens, and marginalized individuals.",
+        "helpline": "Available during campus office hours for appointment booking and camp schedules."
+      },
+      "disclaimer": "The Free Legal Aid Clinic operates strictly as a pro-bono educational and clinical training initiative in accordance with BCI norms. Services are free of charge for eligible marginalized beneficiaries."
     }
   },
   "programmes": [
     {
       "id": "ba-llb-honours",
       "category": "5-Year Integrated Degree",
-      "title": "B.A., LL.B. (Hons.)",
+      "title": "B.A., LL.B.",
       "description": "A comprehensive five-year integrated undergraduate law programme combining humanities, political science, and sociology with core legal study, moot court practice, and clinical internships.",
       "duration": "5 years (10 semesters)",
       "eligibility": "Pass in Higher Secondary (10+2) or equivalent with a minimum of 45% aggregate (40% for SC/ST). Admission based on university merit standards.",
@@ -325,7 +362,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "id": "blog-1",
       "category": "Law Admissions & Degrees",
       "title": "5-Year Integrated Law Degree vs 3-Year LL.B. in India — Eligibility, Fees, BCI Rules & Career Scope Explained",
-      "excerpt": "Comprehensive India-focused legal education guide comparing 5-year B.A. LL.B. / B.Com. LL.B. with 3-year LL.B. graduate degrees.",
+      "excerpt": "Comprehensive India-focused legal education guide comparing 5-year B.A. LL.B. with 3-year LL.B. graduate degrees.",
       "author": "Prof. S. R. Ramanathan",
       "authorRole": "Head of Academic Studies & Senior Advocate",
       "authorBio": "Over 22 years of legal experience in constitutional litigation, academic curriculum design, and Bar Council advocacy standards.",
@@ -334,7 +371,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "lastUpdated": "August 2026",
       "tagline": "India-focused Legal Education Guide",
       "image": "/images/students_campus.png",
-      "quickAnswer": "The 5-Year Integrated Law Degree (B.A. LL.B. / B.Com. LL.B.) is designed for Class 12 (10+2) pass-outs saving a full academic year. The 3-Year LL.B. is exclusively for university graduates holding a bachelor's degree. Both qualifications are fully recognized by the Bar Council of India (BCI) for Bar Enrollment and judicial service examinations.",
+      "quickAnswer": "The 5-Year Integrated Law Degree (B.A. LL.B.) is designed for Class 12 (10+2) pass-outs saving a full academic year. The 3-Year LL.B. is exclusively for university graduates holding a bachelor's degree. Both qualifications are fully recognized by the Bar Council of India (BCI) for Bar Enrollment and judicial service examinations.",
       "tableOfContents": [
         {
           "id": "overview",
@@ -360,7 +397,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "tableData": {
         "headers": [
           "Parameter",
-          "5-Year Integrated (B.A. / B.Com. LL.B.)",
+          "5-Year Integrated (B.A. LL.B.)",
           "3-Year LL.B. Degree"
         ],
         "rows": [
@@ -381,7 +418,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
           ],
           [
             "Syllabus Focus",
-            "Humanities/Commerce + Core Substantive & Procedural Law",
+            "Humanities + Core Substantive & Procedural Law",
             "Focused Substantive, Procedural & Clinical Law"
           ],
           [
@@ -396,7 +433,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
           ]
         ]
       },
-      "content": "Selecting the right legal education path after Class 12 or graduation is a foundational decision for aspiring lawyers in India. Both the 5-Year Integrated Law Degree (B.A. LL.B. Hons. / B.Com. LL.B. Hons.) and the 3-Year LL.B. degree lead to enrollment with the State Bar Council under the Advocates Act, 1961.\n\n### 1. The 5-Year Integrated Route (For 10+2 School Leavers)\nIntegrated law programmes combine pre-law foundation courses (Political Science, Economics, Sociology, Corporate Accounting) during the initial semesters, progressing smoothly into core legal subjects such as Constitutional Law, Criminal Procedure, Contracts, and Moot Court training. Students complete ten full academic semesters and graduate with a dual degree.\n\n### 2. The 3-Year LL.B. Route (For Degree Holders)\nDesigned for students who have completed a three-year or four-year bachelor's degree in Arts, Science, Commerce, Engineering, or Business Administration. This programme focuses strictly on statutory laws, judicial precedents, pleading, conveyancing, and courtroom practice across six semesters."
+      "content": "Selecting the right legal education path after Class 12 or graduation is a foundational decision for aspiring lawyers in India. Both the 5-Year Integrated Law Degree (B.A. LL.B.) and the 3-Year LL.B. degree lead to enrollment with the State Bar Council under the Advocates Act, 1961.\n\n### 1. The 5-Year Integrated Route (For 10+2 School Leavers)\nIntegrated law programmes combine pre-law foundation courses (Political Science, Economics, Sociology) during the initial semesters, progressing smoothly into core legal subjects such as Constitutional Law, Criminal Procedure, Contracts, and Moot Court training. Students complete ten full academic semesters and graduate with a dual degree.\n\n### 2. The 3-Year LL.B. Route (For Degree Holders)\nDesigned for students who have completed a three-year or four-year bachelor's degree in Arts, Science, Commerce, Engineering, or Business Administration. This programme focuses strictly on statutory laws, judicial precedents, pleading, conveyancing, and courtroom practice across six semesters."
     },
     {
       "id": "blog-2",
@@ -580,40 +617,40 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
   ],
   "gallery": [
     {
-      "title": "Campus Law Students",
-      "desc": "Tamil law students gathered on the green campus grounds near college buildings",
+      "title": "Practical Advocacy & Legal Clinic",
+      "desc": "Students engaging in case analysis, practical advocacy workshops, and peer legal discussions.",
       "category": "Campus",
-      "image": "/images/students_campus.png"
+      "image": "/images/campus_advocates_lawn.jpg"
     },
     {
-      "title": "Moot Court Hall Advocacy",
-      "desc": "Tamil law students practicing oral advocacy in advocate gowns",
+      "title": "Moot Court Training & Advocacy",
+      "desc": "Rigorous simulated appellate proceedings developing courtroom presentation and oral argumentation skills.",
       "category": "Moot Court",
       "image": "/images/moot_court.png"
     },
     {
-      "title": "Law College Library",
-      "desc": "Studious law environment with comprehensive legal journals and textbooks",
+      "title": "Law Library & Legal Research Wing",
+      "desc": "Comprehensive legal repository housing landmark law reports, statutory codes, and national journals.",
       "category": "Library",
       "image": "/images/library.png"
     },
     {
-      "title": "Smart Lecture Hall",
-      "desc": "Interactive law classroom with professor lecturing at the front screen",
+      "title": "Academic Lecture Sessions",
+      "desc": "Interactive discourse on constitutional jurisprudence, procedural codes, and legal theory led by faculty.",
       "category": "Classrooms",
       "image": "/images/lecture_hall.png"
     },
     {
-      "title": "Aerial View of Campus",
-      "desc": "Serene campus in Tamil Nadu with green palm groves and sports grounds",
+      "title": "Case Briefing & Legal Analysis",
+      "desc": "Collaborative peer research groups reviewing trial records, statutory interpretations, and memorial drafts.",
       "category": "Campus",
-      "image": "/images/campus_aerial.png"
+      "image": "/images/campus_case_briefing_hd.jpg"
     },
     {
-      "title": "Academic Block Architecture",
-      "desc": "Students near South Indian architecture with red-tiled roofs and stone arches",
+      "title": "Student Life & Academic Exchange",
+      "desc": "A collegial campus environment fostering debate, legal scholarship, and professional leadership development.",
       "category": "Campus",
-      "image": "/images/academic_block.png"
+      "image": "/images/campus_academic_exchange_hd.jpg"
     }
   ],
   "faqs": {
@@ -622,7 +659,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       {
         "id": "faq-1",
         "question": "What law courses does Annai College of Law offer?",
-        "answer": "Annai College of Law offers integrated 5-year undergraduate law degrees — B.A., LL.B. (Hons.) and B.Com., LL.B. (Hons.) for Class 12 pass students, and the 3-year LL.B. degree programme for university graduates."
+        "answer": "Annai College of Law offers the integrated 5-year undergraduate law degree — 5-Year B.A. LL.B. for Class 12 pass students, and the 3-year LL.B. degree programme for university graduates."
       },
       {
         "id": "faq-2",
@@ -656,7 +693,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Institutional Heritage",
       "title": "College Profile",
       "subtitle": "Building the Next Generation of Ethical, Dedicated, and Accomplished Legal Professionals in Tamilnadu",
-      "inShort": "Annai College of Law is an educational organisation (law college) located in Tamil Nadu, India. It provides legal education programmes, moot court training, legal research exposure and legal aid activities for law students.",
       "heading": "Welcome to Annai College of Law",
       "content": "Annai College of Law is a premier legal education institution situated in Tamil Nadu, India. Established with a vision to impart high-caliber legal instruction, judicial exposure, and advocacy training, the college offers Bar Council recognized integrated 5-year law degrees, 3-year LL.B. graduate programmes, and specialized legal education.",
       "note": "[Official institutional history and campus founding details to be added.]"
@@ -665,7 +701,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Institutional Core Values",
       "title": "Vision & Mission",
       "subtitle": "Our commitment to ethical legal education, academic excellence, and community justice.",
-      "inShort": "Annai College of Law is dedicated to academic excellence, legal ethics, and social justice. We prepare law students for advocacy, judicial service, corporate counsel, and community legal aid.",
       "vision": "To be recognized nationally as a center of excellence in legal education, research, advocacy, and community legal empowerment.",
       "mission": "To nurture ethical legal minds, promote social justice through legal aid initiatives, and provide rigorous academic and clinical courtroom training that prepares students for practice before the Supreme Court, High Courts, and Subordinate Judiciary.",
       "values": [
@@ -679,7 +714,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Leadership & Governance",
       "title": "Management & Governing Body",
       "subtitle": "Experienced academic administrators, legal luminaries, and institutional trustees.",
-      "inShort": "Annai College of Law is managed by an experienced governing trust dedicated to providing quality educational infrastructure, experienced legal faculty, and student support services.",
       "heading": "Institutional Administration",
       "content": "The governing management guides the institution's strategic vision, infrastructure development, academic collaborations, and legal education standards in compliance with Bar Council of India guidelines.",
       "note": "[Official trustee members list and management profile to be added.]"
@@ -688,7 +722,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Institutional Governance",
       "title": "Principal's Message",
       "subtitle": "Nurturing legal ethics, courtroom advocacy, and academic dedication.",
-      "inShort": "Welcome to Annai College of Law. Legal education is a sacred obligation to uphold constitutional values, fundamental rights, and human dignity.",
       "quote": "Legal education is not merely the study of statutes and case laws; it is a sacred obligation towards society to uphold constitutional values, fundamental rights, and human dignity.",
       "paragraph1": "Welcome to Annai College of Law. As legal practice evolves rapidly with technology, statutory changes, and globalized commercial systems, our academic framework ensures that students master both foundational jurisprudence and modern statutory application.",
       "paragraph2": "Our faculty combines academic rigor with practical courtroom experience. Through compulsory moot court exercises, legal aid camps in surrounding districts, and judicial internships, we prepare our graduates to excel in advocacy, corporate legal counsel, judicial services, and legal research.",
@@ -698,7 +731,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Regulatory Accreditation",
       "title": "Recognition & Affiliation",
       "subtitle": "Approved legal education standards, University affiliation, and Bar Council approval.",
-      "inShort": "Annai College of Law operates under recognized legal education standards, delivering Bar Council of India approved curricula.",
       "barCouncil": "Bar Council of India (BCI) Approved Legal Education Degrees.",
       "university": "[Official University affiliation details and approval order numbers to be added.]",
       "disclaimer": "Course details, fees, dates and eligibility must be verified against the latest official admission notification of the college."
@@ -707,7 +739,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Research & Publications",
       "title": "Legal Research",
       "subtitle": "Fostering academic inquiry, legal scholarship, and publication opportunities for faculty and students.",
-      "inShort": "Annai College of Law promotes academic inquiry, legal scholarship, and publication opportunities for students and faculty through guided research projects, seminar presentations, and legal journal contributions.",
       "focusAreas": [
         "Constitutional Law & Governance",
         "Corporate & Commercial Law",
@@ -720,14 +751,12 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Schedule",
       "title": "Academic Calendar",
       "subtitle": "Annual academic timeline, semester examination schedules, and institutional holidays.",
-      "inShort": "The academic calendar outlines semester commencement dates, internal assessment schedules, moot court competitions, sports week, and University examination periods for all undergraduate law degree programmes.",
       "note": "[Official downloadable academic calendar PDF schedule to be added.]"
     },
     "eligibility": {
       "badge": "Admissions Desk",
       "title": "Eligibility Criteria & Guidelines",
-      "subtitle": "Detailed admission eligibility requirements for 5-Year Integrated B.A. LL.B. (Hons.) and 3-Year LL.B. degree programmes.",
-      "inShort": "Candidates applying for law programmes must meet the academic qualification thresholds established by the Bar Council of India and the University.",
+      "subtitle": "Detailed admission eligibility requirements for 5-Year Integrated B.A. LL.B. and 3-Year LL.B. degree programmes.",
       "integratedRules": "Pass in Higher Secondary Examination (10+2 / HSC) or equivalent examination from a recognized board with minimum 45% aggregate marks for General Category and 40% for SC/ST candidates.",
       "degreeRules": "Bachelor's Degree in any discipline (B.A., B.Sc., B.Com., B.Tech, etc.) from a recognized university with minimum 45% aggregate marks for General Category and 40% for SC/ST candidates."
     },
@@ -747,14 +776,12 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Admissions Desk",
       "title": "Fee Structure & Guidelines",
       "subtitle": "Transparent fee schedules governed by university norms and state committee guidelines.",
-      "inShort": "Tuition fees cover academic lectures, moot court training, library access, legal database subscriptions, and campus facilities.",
       "notice": "Hostel, transportation, and University examination fees are collected separately according to official annual schedules."
     },
     "documents": {
       "badge": "Admissions Checklist",
       "title": "Documents Required",
       "subtitle": "Certificates and documents required at the time of admission verification.",
-      "inShort": "Candidates must produce original certificates along with self-attested photocopies during the admission verification process.",
       "checklist": [
         "10th Standard (SSLC) Mark Sheet & Passing Certificate",
         "12th Standard (HSC) Mark Sheet & Passing Certificate",
@@ -768,7 +795,6 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Financial Support",
       "title": "Scholarships & Financial Aid",
       "subtitle": "Government scholarships, merit aid, and community fee concessions.",
-      "inShort": "Annai College of Law facilitates government SC/ST post-matric scholarships, merit-based fee concessions, and first-generation graduate government aid for eligible law students.",
       "types": [
         "Government SC / ST / SCC Post-Matric Scholarship",
         "First Generation Graduate Scholarship",
@@ -779,42 +805,36 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Resources",
       "title": "Law Library",
       "subtitle": "Comprehensive collection of statutory law reports, text books, legal journals, and digital research databases.",
-      "inShort": "Our Law Library holds thousands of bound volumes including All India Reporter (AIR), Supreme Court Cases (SCC), Tamil Nadu Law Notes, Criminal Law Journal, and legal encyclopedias.",
       "content": "Students have access to quiet reading bays and high-speed internet terminals for digital legal research."
     },
     "mootCourt": {
       "badge": "Campus Infrastructure",
       "title": "Moot Court Hall",
       "subtitle": "A simulated judicial courtroom designed to train students in appellate presentation, oral arguments, and memorial drafting.",
-      "inShort": "The Moot Court Hall at Annai College of Law replicates the architectural and procedural layout of High Court courtrooms.",
       "content": "Equipped with judicial benches, podiums, audio systems, and legal reference stands, the hall serves as the hub for weekly moot court competitions, client counseling sessions, and trial advocacy exercises."
     },
     "classrooms": {
       "badge": "Campus Infrastructure",
       "title": "Modern Classrooms",
       "subtitle": "Spacious, well-ventilated lecture halls equipped with audio-visual learning aids.",
-      "inShort": "Classrooms are designed to support interactive legal instruction, case method discussions, and multimedia presentations.",
       "content": "Ergonomic seating, whiteboards, digital projectors, and clear acoustics foster an active academic environment."
     },
     "hostel": {
       "badge": "Student Accommodation",
       "title": "Hostel Facilities",
       "subtitle": "Safe, comfortable, and well-managed residential accommodation for outstation students.",
-      "inShort": "Separate residential hostel facilities with nutritious dining, study rooms, 24/7 security, and warden supervision.",
       "content": "Hostel rooms are furnished with individual cots, study desks, and wardrobe storage."
     },
     "sports": {
       "badge": "Campus Life",
       "title": "Sports & Recreation",
       "subtitle": "Outdoor sports grounds, indoor games, and annual athletic meets.",
-      "inShort": "Students are encouraged to maintain physical fitness and team spirit through cricket, volleyball, badminton, chess, and annual sports competitions.",
       "content": "The campus grounds accommodate track events, team games, and recreational activities."
     },
     "clubs": {
       "badge": "Student Leadership",
       "title": "Clubs & Committees",
       "subtitle": "Co-curricular societies, moot court association, cultural club, and debate society.",
-      "inShort": "Student-led committees organize inter-class competitions, legal debates, cultural fests, and guest lectures throughout the academic year.",
       "list": [
         "Moot Court Association (MCA)",
         "Legal Aid & Community Outreach Society",
@@ -826,17 +846,65 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Exposure",
       "title": "Seminars & Workshops",
       "subtitle": "National seminars, judicial lectures, and practical legal workshops.",
-      "inShort": "Regular academic seminars bring sitting judges, senior advocates, legal academicians, and civil servants to interact with law students.",
       "content": "Workshops cover trial advocacy, legal drafting, consumer rights awareness, and legal research methodology."
     },
     "legalAid": {
-      "badge": "Community Empowerment",
-      "title": "Legal Aid Cell",
-      "subtitle": "Community legal empowerment and pro bono assistance.",
-      "inShort": "The legal aid cell involves students in legal awareness camps and free legal service activity, supervised by faculty, in the communities around the college.",
-      "workOfCell": "Student volunteers explain fundamental rights, consumer remedies, women's and children's rights and the free legal services available through statutory legal services authorities.",
-      "scheduleNote": "[Official legal aid clinic schedule and partnerships to be added.]",
-      "disclaimer": "Course details, fees, dates and eligibility must be verified against the latest official admission notification of the college."
+      "badge": "Clinical Legal Education & Pro-Bono Services",
+      "title": "Free Legal Aid Clinic & Community Justice Centre",
+      "subtitle": "Providing essential clinical counseling, legal drafting assistance, and grassroots rights awareness to marginalized and rural communities across Kumbakonam and the Thanjavur delta.",
+      "overviewHeading": "Clinical Community Justice & Student Advocacy",
+      "overview": "Established under Bar Council of India (BCI) clinical directives and Section 12 of the Legal Services Authorities Act, 1987, the Annai Free Legal Aid Clinic bridges courtroom education with grassroots public service. Law students work under the direct supervision of experienced advocate mentors and law faculty to handle genuine community grievances, provide actionable legal guidance, and facilitate access to statutory legal aid machinery.",
+      "services": [
+        {
+          "title": "Free Legal Consultation & Advisory",
+          "desc": "Pro-bono consultation hours staffed by advocate mentors and senior faculty, guiding citizens on property matters, tenancy rights, family reconciliation, and consumer remedies.",
+          "badge": "Direct Counseling"
+        },
+        {
+          "title": "Legal Drafting & Petition Guidance",
+          "desc": "Assistance for underprivileged citizens in drafting formal representations, Right to Information (RTI) petitions, revenue grievances, and statutory affidavits.",
+          "badge": "Drafting Support"
+        },
+        {
+          "title": "Grassroots Legal Literacy Drives",
+          "desc": "Student outreach camps in surrounding villages, panchayat unions, and schools, educating the public on constitutional rights, domestic violence protection, and senior citizen welfare.",
+          "badge": "Village Outreach"
+        },
+        {
+          "title": "Lok Adalat & Mediation Facilitation",
+          "desc": "Assisting citizens in resolving pre-litigation disputes amicably through alternative dispute resolution (ADR) and Lok Adalats organized in coordination with Taluk Legal Services Committees.",
+          "badge": "ADR & Mediation"
+        }
+      ],
+      "outreachCampaigns": [
+        {
+          "topic": "Know Your Constitutional Rights & Legal Remedies",
+          "channel": "Community Awareness & Media Broadcasts",
+          "desc": "Interactive public awareness programs and radio broadcasts explaining everyday legal protections, police complaint procedures, and free statutory legal services for rural citizens."
+        },
+        {
+          "topic": "Farmers' Welfare, Land Rights & Tenancy Protections",
+          "channel": "Delta Village Panchayat Camps",
+          "desc": "Specialized legal camps across rural Thanjavur blocks addressing agricultural land patta documentation, crop relief procedures, and agricultural debt settlement protections."
+        },
+        {
+          "topic": "Women's Legal Empowerment & Domestic Violence Remedies",
+          "channel": "Self-Help Group (SHG) Workshops",
+          "desc": "Sensitization drives on the Domestic Violence Act, maintenance rights under Section 125 CrPC, and dowry prohibition laws in coordination with local women's welfare groups."
+        },
+        {
+          "topic": "Mediation Day & Court Lok Adalat Volunteer Drive",
+          "channel": "Kumbakonam Combined Court Complex",
+          "desc": "Student volunteers actively participate during National Lok Adalat sessions and Mediation Awareness Days, assisting litigants and facilitating pre-counseling."
+        }
+      ],
+      "clinicSchedule": {
+        "timings": "Every Wednesday & Saturday: 10:00 AM – 1:00 PM",
+        "location": "Legal Aid Clinic Wing, Annai College of Law Campus, Kovilacheri, Kumbakonam",
+        "eligibility": "Free consultation open to economically weaker citizens, agricultural workers, women, senior citizens, and marginalized individuals.",
+        "helpline": "Available during campus office hours for appointment booking and camp schedules."
+      },
+      "disclaimer": "The Free Legal Aid Clinic operates strictly as a pro-bono educational and clinical training initiative in accordance with BCI norms. Services are free of charge for eligible marginalized beneficiaries."
     }
   }
 };

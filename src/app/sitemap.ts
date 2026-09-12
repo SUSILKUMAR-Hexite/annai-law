@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about/college-profile",
     "/about/vision-mission",
     "/about/management",
-    "/about/principals-message",
+    "/about/principal-message",
     "/about/recognition-affiliation",
     "/academics/research",
     "/academics/academic-calendar",
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/legal-aid",
     "/news",
     "/events",
-    "/gallery",
+    "/placements",
     "/faq",
     "/apply",
   ].map((route) => ({
@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticLegalRoutes = [
     "/blog",
     "/terms",
-    "/privacy",
+    "/privacy-policy",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

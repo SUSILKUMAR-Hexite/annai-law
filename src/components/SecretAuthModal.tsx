@@ -52,9 +52,9 @@ export default function SecretAuthModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white border-2 border-[#C5A059] rounded-2xl shadow-2xl max-w-md w-full overflow-hidden text-[#0B132B]">
+      <div className="bg-white border-2 border-[#C5A059] rounded-2xl shadow-2xl max-w-md w-full overflow-hidden text-[#1B315B]">
         {/* Header */}
-        <div className="bg-[#0B132B] text-white p-6 relative flex items-center gap-3">
+        <div className="bg-[#1B315B] text-white p-6 relative flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-[#C5A059]/20 text-[#C5A059] border border-[#C5A059] flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5" />
           </div>
@@ -81,7 +81,7 @@ export default function SecretAuthModal({
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#0B132B] flex items-center gap-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#1B315B] flex items-center gap-1.5">
               <Key className="w-3.5 h-3.5 text-[#C5A059]" /> Secret Key
             </label>
             <input
@@ -89,13 +89,13 @@ export default function SecretAuthModal({
               placeholder="Enter Secret Key"
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs font-mono text-[#0B132B] focus:outline-none focus:border-[#C5A059]"
+              className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs font-mono text-[#1B315B] focus:outline-none focus:border-[#C5A059]"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#0B132B] flex items-center gap-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#1B315B] flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" /> Secret PIN
             </label>
             <input
@@ -104,7 +104,7 @@ export default function SecretAuthModal({
               maxLength={10}
               value={pin}
               onChange={(e) => setPin(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs font-mono text-[#0B132B] focus:outline-none focus:border-[#C5A059]"
+              className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs font-mono text-[#1B315B] focus:outline-none focus:border-[#C5A059]"
               required
             />
           </div>

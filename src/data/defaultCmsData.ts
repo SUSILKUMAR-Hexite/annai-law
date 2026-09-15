@@ -89,19 +89,90 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "management": {
       "badge": "Leadership & Governance",
       "title": "Management & Governing Body",
-      "subtitle": "Experienced academic administrators, legal luminaries, and institutional trustees.",
-      "heading": "Institutional Administration",
-      "content": "The governing management guides the institution's strategic vision, infrastructure development, academic collaborations, and legal education standards in compliance with Bar Council of India guidelines.",
-      "notice": "[Official trustee members list and management profile to be added.]"
+      "subtitle": "Strategic stewardship, educational trust leadership, and academic regulatory governance dedicated to transformative legal education.",
+      "heading": "Institutional Governance & Trust Administration",
+      "content": "Annai College of Law functions under the esteemed auspices of the Annai Educational and Charitable Trust, an established educational foundation with over 26 years of academic excellence and community enrichment across Kumbakonam and the Thanjavur delta.",
+      "contentSecondary": "The governing management provides strategic leadership, ensures statutory compliance with apex regulatory bodies including the Bar Council of India (BCI) and the Tamil Nadu Dr. Ambedkar Law University (TNDALU), and continually invests in state-of-the-art academic infrastructure, clinical legal aid, and student scholarships.",
+      "stat1Value": "26+",
+      "stat1Label": "Years of Educational Trust Legacy",
+      "stat2Value": "100%",
+      "stat2Label": "Statutory Regulatory Compliance",
+      "committeesHeading": "Institutional Councils & Committees",
+      "committeesSubtitle": "Multi-tiered governance framework ensuring ethical stewardship, academic quality, and statutory compliance.",
+      "committees": [
+        {
+          "title": "Board of Trustees & Strategic Council",
+          "badge": "Apex Governing Authority",
+          "desc": "Vested with institutional fiduciary responsibility, long-term strategic master planning, campus capital infrastructure expansion, and statutory university coordination under the Annai Educational and Charitable Trust."
+        },
+        {
+          "title": "Academic & Judicial Advisory Council",
+          "badge": "Curricular & Judicial Guidance",
+          "desc": "Comprising seasoned legal academicians, senior advocates, and judicial experts who review curricular delivery, clinical courtroom training, guest judicial seminars, and trial advocacy standards."
+        },
+        {
+          "title": "Admission & Scholarship Committee",
+          "badge": "Merit & Fair Access",
+          "desc": "Ensures strictly transparent, regulatory-compliant admission procedures for 5-Year B.A.LL.B., and 3-Year LL.B., programmes, administering equitable merit-based scholarships for deserving rural and underprivileged students."
+        },
+        {
+          "title": "Disciplinary & Grievance Redressal Committee",
+          "badge": "Ethics & Student Welfare",
+          "desc": "Upholds the highest standards of professional courtroom decorum, student safety, campus harmony, and zero-tolerance anti-ragging compliance mandated by UGC and Bar Council of India guidelines."
+        },
+        {
+          "title": "Internal Quality Assurance Cell (IQAC)",
+          "badge": "Academic Quality Benchmarks",
+          "desc": "Drives continuous pedagogical improvement, faculty research facilitation, moot court performance audits, and digital law library database enrichment across each academic term."
+        }
+      ],
+      "principlesHeading": "Core Governance Principles",
+      "principlesSubtitle": "Guiding doctrines that define administrative policy and student advocacy at Annai College of Law.",
+      "principles": [
+        {
+          "title": "Constitutional Ethics & Integrity",
+          "desc": "Instilling deep respect for the rule of law, professional advocate ethics, and statutory justice from day one of legal education."
+        },
+        {
+          "title": "Clinical Advocacy Mastery",
+          "desc": "Investing in authentic courtrooms, trial drafting clinics, and regular judicial interactions to bridge doctrine with practice."
+        },
+        {
+          "title": "Inclusive Higher Education",
+          "desc": "Extending accessible legal education to first-generation learners and rural students through institutional financial assistance."
+        },
+        {
+          "title": "Statutory Regulatory Excellence",
+          "desc": "Maintaining seamless alignment with the Bar Council of India, Tamil Nadu Dr. Ambedkar Law University, and UGC norms."
+        }
+      ],
+      "statutoryHeading": "Statutory Governance & Regulatory Affiliation",
+      "statutoryContent": "Annai College of Law complies with all administrative, infrastructural, and instructional directives laid down by the Bar Council of India (BCI), New Delhi and The Tamil Nadu Dr. Ambedkar Law University, Chennai. Faculty recruitment, examination systems, practical court training, and library investments adhere strictly to regulatory standards.",
+      "notice": ""
+    },
+    "chairmanMessage": {
+      "badge": "Leadership & Governance",
+      "title": "Chairman's Message",
+      "subtitle": "Shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "author": "Dr. M. Anwar Kabir.",
+      "role": "Chairman",
+      "image": "/images/chairman_dr_anwar_kabir_portrait.png",
+      "quote": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice. Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership. We welcome you to be a part of our journey towards excellence.",
+      "paragraph1": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "paragraph2": "Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership.",
+      "paragraph3": "We welcome you to be a part of our journey towards excellence."
     },
     "principalMessage": {
-      "badge": "Institutional Governance",
-      "title": "Principal's Message",
-      "subtitle": "Nurturing legal ethics, courtroom advocacy, and academic dedication.",
-      "quote": "Legal education is not merely the study of statutes and case laws; it is a sacred obligation towards society to uphold constitutional values, fundamental rights, and human dignity.",
-      "paragraph1": "Welcome to Annai College of Law. As legal practice evolves rapidly with technology, statutory changes, and globalized commercial systems, our academic framework ensures that students master both foundational jurisprudence and modern statutory application.",
-      "paragraph2": "Our faculty combines academic rigor with practical courtroom experience. Through compulsory moot court exercises, legal aid camps in surrounding districts, and judicial internships, we prepare our graduates to excel in advocacy, corporate legal counsel, judicial services, and legal research.",
-      "paragraph3": "We invite ambitious candidates to join us and embark on a rewarding journey towards legal leadership."
+      "badge": "Leadership & Governance",
+      "title": "Chairman's Message",
+      "subtitle": "Shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "author": "Dr. M. Anwar Kabir.",
+      "role": "Chairman",
+      "image": "/images/chairman_dr_anwar_kabir_portrait.png",
+      "quote": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice. Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership. We welcome you to be a part of our journey towards excellence.",
+      "paragraph1": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "paragraph2": "Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership.",
+      "paragraph3": "We welcome you to be a part of our journey towards excellence."
     },
     "recognition": {
       "badge": "Statutory Accreditations",
@@ -110,29 +181,201 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "barCouncil": "Approved by Bar Council of India (BCI)",
       "university": "Affiliated to Tamil Nadu Dr. Ambedkar Law University",
       "ugc": "Recognized under 2(f) & 12(B) of UGC Act",
-      "notice": "Course details, fees, dates and eligibility must be verified against the latest official admission notification of the college."
+      "notice": ""
     }
   },
   "academics": {
     "research": {
-      "badge": "Academic Research & Publications",
-      "title": "Legal Research",
-      "subtitle": "Fostering academic inquiry, legal scholarship, and publication opportunities for faculty and students.",
-      "heading": "Research Focus Areas",
-      "focusAreas": [
-        "Constitutional Law & Governance",
-        "Corporate & Commercial Law",
-        "Criminal Justice & Human Rights",
-        "Environmental & Land Laws"
+      "badge": "Academic Excellence",
+      "title": "Legal Research & Scholarly Studies",
+      "subtitle": "Advancing constitutional jurisprudence, socio-legal inquiry, trial advocacy doctrine, and statutory policy analysis.",
+      "overviewEyebrow": "Scholarly Inquiry & Jurisprudential Rigor",
+      "overviewHeading": "Center for Socio-Legal Research & Academic Inquiries",
+      "content": "At Annai College of Law, legal research is not merely an academic exercise—it is the bedrock of transformative advocacy and judicial reasoning. Our faculty and student scholars engage with contemporary constitutional disputes, emerging cyber and artificial intelligence regulations, environmental challenges in the Cauvery delta, and grassroots access to statutory justice.",
+      "contentSecondary": "Through continuous colloquia, peer-reviewed publications, student law reviews, and empirical field studies, we foster critical legal thinking that informs legislation, courtroom reform, and equitable public policy.",
+      "stat1Value": "50+",
+      "stat1Label": "Student & Faculty Research Dissertations",
+      "stat2Value": "100%",
+      "stat2Label": "Access to Digital Law Databases (SCC & Manupatra)",
+      "stat3Value": "Peer-Reviewed",
+      "stat3Label": "Annual Legal Research Symposia",
+      "thrustHeading": "RESEARCH THRUST AREAS",
+      "thrustTitle": "Interdisciplinary Legal Domains & Specialized Research",
+      "thrustSubtitle": "Focus areas combining classic doctrinal jurisprudence with modern socioeconomic and technological challenges.",
+      "thrustAreas": [
+        {
+          "title": "Constitutional Law & Human Rights",
+          "badge": "Core Doctrinal Thrust",
+          "description": "Critical inquiry into constitutional federalism, judicial review benchmarks, fundamental rights protection, and landmark Supreme Court constitutional bench jurisprudence.",
+          "topics": "Fundamental Rights & Civil Liberties, Judicial Review & Constitutionalism, Federal Relations & Statutory Powers"
+        },
+        {
+          "title": "Criminal Justice Reform & Forensics",
+          "badge": "Procedural & Penal Studies",
+          "description": "Analysis of modern criminal justice mechanisms, evidentiary standards under new criminal statutes, forensic crime investigation, and criminal appellate advocacy.",
+          "topics": "Bharatiya Nyaya Sanhita (BNS) Transition, Forensic Science & Electronic Evidence, Victimology & Bail Jurisprudence"
+        },
+        {
+          "title": "Corporate Law, IPR & Cyber Regulations",
+          "badge": "Commercial & Tech Law",
+          "description": "Interdisciplinary research covering corporate governance, patent & trademark prosecution, digital data privacy frameworks, and algorithmic liability in fintech.",
+          "topics": "Intellectual Property Commercialization, Data Protection & IT Act Compliance, Corporate Mergers & Regulatory Filings"
+        },
+        {
+          "title": "Environmental Jurisprudence & Agrarian Laws",
+          "badge": "Delta & Ecological Studies",
+          "description": "Focused research on the Cauvery delta agro-ecology, water sharing legalities, National Green Tribunal precedents, and sustainable environmental rights.",
+          "topics": "Delta Water Rights & Inter-State Treaties, National Green Tribunal (NGT) Jurisprudence, Sustainable Agricultural Land Tenures"
+        },
+        {
+          "title": "Alternative Dispute Resolution (ADR)",
+          "badge": "Commercial & Private Justice",
+          "description": "Empirical study of institutional mediation protocols, domestic & international commercial arbitration awards, and court-annexed conciliation mechanisms.",
+          "topics": "Arbitration & Conciliation Act Protocols, Commercial Mediation Case Studies, Cross-Border Dispute Resolution"
+        },
+        {
+          "title": "Clinical Legal Aid & Social Access to Justice",
+          "badge": "Grassroots Socio-Legal",
+          "description": "Action-oriented research documenting rural legal illiteracy, pro-bono aid effectiveness, consumer protection enforcement, and sub-district court accessibility.",
+          "topics": "Rural Rights Awareness Field Surveys, Legal Aid Clinic Impact Assessments, Marginalized Group Advocacy Studies"
+        }
       ],
-      "notice": "[Official research publication repository and annual journal details to be added.]"
+      "pillarsEyebrow": "Research Infrastructure",
+      "pillarsHeading": "Institutional Research Ecosystem",
+      "pillarsSubtitle": "How Annai College of Law supports rigorous scholarly investigations and peer-reviewed legal writing.",
+      "researchPillars": [
+        {
+          "title": "Student Law Review & Editorial Board",
+          "desc": "Peer-reviewed platform encouraging law students to author doctrinal case notes, legislative analyses, and jurisprudential essays under senior faculty editorial guidance."
+        },
+        {
+          "title": "Faculty Mentorship & Dissertations",
+          "desc": "One-on-one academic supervision for final-year research dissertations, empirical courtroom case studies, and national conference paper presentations."
+        },
+        {
+          "title": "SCC Online & Digital Law Repositories",
+          "desc": "Full institutional subscriptions to premier digital repositories including SCC Online, Manupatra, and national law commission reports for scholarly research."
+        },
+        {
+          "title": "Interdisciplinary Research Seminars",
+          "desc": "Regular symposiums bringing together legal academicians, judicial officers, and social scientists to analyze emerging legislative and constitutional trends."
+        }
+      ],
+      "notice": ""
     },
     "academicCalendar": {
       "badge": "Academic Schedule",
-      "title": "Academic Calendar",
-      "subtitle": "Annual academic timeline, semester examination schedules, and institutional holidays.",
-      "heading": "Semester Schedule Overview",
-      "notice": "[Official downloadable academic calendar PDF schedule to be added.]"
+      "title": "Academic Calendar & Term Roadmap",
+      "subtitle": "Annual academic timeline, semester instructional days, clinical courtroom sessions, and examination schedules aligned with TNDALU & BCI norms.",
+      "overviewEyebrow": "Statutory Academic Schedule",
+      "overviewHeading": "Curricular Schedule Aligned with TNDALU Directives",
+      "content": "The academic schedule of Annai College of Law operates strictly in accordance with the regulatory calendar promulgated by The Tamil Nadu Dr. Ambedkar Law University (TNDALU), Chennai and the Bar Council of India (BCI).",
+      "contentSecondary": "The academic year is organized into two rigorous semesters (Odd and Even), structured with comprehensive lecture modules, clinical advocacy drafting, intra-college mooting cycles, legal aid outreach camps, and mandatory term-end judicial internships.",
+      "stat1Value": "90 Days",
+      "stat1Label": "Instructional Days Per Semester",
+      "stat2Value": "2 Cycles",
+      "stat2Label": "Continuous Internal Assessments",
+      "stat3Value": "Mandatory",
+      "stat3Label": "Clinical Courtroom Record Submissions",
+      "oddSemesterHeading": "Odd Semester Schedule (July – December)",
+      "oddSemesterEvents": [
+        {
+          "month": "July",
+          "phase": "Phase 01",
+          "title": "Academic Term Reopening & Orientation",
+          "items": "Commencement of regular lecture classes for 5-Year B.A.LL.B. and 3-Year LL.B., Orientation programme on university regulations, library databases & moot courts, Allotment of academic advisors and student mentors"
+        },
+        {
+          "month": "August – September",
+          "phase": "Phase 02",
+          "title": "Clinical Legal Training & Continuous Assessment I",
+          "items": "Commencement of clinical legal aid training and moot court problem distributions, Conduct of Continuous Internal Assessment (CIA Test – I), Faculty research colloquium and guest judicial guest lecture series"
+        },
+        {
+          "month": "October",
+          "phase": "Phase 03",
+          "title": "Continuous Assessment II & National Moot Week",
+          "items": "Conduct of Continuous Internal Assessment (CIA Test – II), Annual Intra-College Moot Court Competition and client counseling simulations, Last date for submission of internal course assignment records"
+        },
+        {
+          "month": "November – December",
+          "phase": "Phase 04",
+          "title": "Model Exams & TNDALU University Examinations",
+          "items": "Conduct of Model Courtroom Practical Examination & Practical Record Evaluation, Commencement of TNDALU End-Semester Theory Examinations, Winter Judicial Chamber Attachment & Trial Court Internship Break"
+        }
+      ],
+      "evenSemesterHeading": "Even Semester Schedule (January – June)",
+      "evenSemesterEvents": [
+        {
+          "month": "January",
+          "phase": "Phase 01",
+          "title": "Even Semester Resumption & Clinical Outreach",
+          "items": "Commencement of even semester classroom instructional sessions, Submission of Winter Court Internship diaries & advocate verification certificates, National Constitution Law seminar & student research paper presentations"
+        },
+        {
+          "month": "February – March",
+          "phase": "Phase 02",
+          "title": "Continuous Assessment & Village Legal Aid Camp",
+          "items": "Conduct of Continuous Internal Assessment (CIA Test – I), Organizing rural legal literacy awareness camps in Thanjavur delta villages, Alternative Dispute Resolution (ADR) simulation and mediation workshops"
+        },
+        {
+          "month": "April",
+          "phase": "Phase 03",
+          "title": "Sports & Cultural Fest, CIA-II & Practical Records",
+          "items": "Annual College Sports Meet, Cultural Celebrations, and Law Day festivities, Conduct of Continuous Internal Assessment (CIA Test – II), Verification and submission of BCI Clinical Paper practical records"
+        },
+        {
+          "month": "May – June",
+          "phase": "Phase 04",
+          "title": "University Examinations & Summer Internship",
+          "items": "TNDALU Annual & Even Semester Theory and Practical Examinations, Publication of provisional university examination results, Summer Judicial Internship with High Court Advocates, Law Firms & NGOs"
+        }
+      ],
+      "observancesEyebrow": "National Legal Commemorations",
+      "observancesHeading": "Statutory Observance Days",
+      "observancesSubtitle": "Institutional ceremonies, rights awareness drives, and judicial symposiums observed annually.",
+      "statutoryObservances": [
+        {
+          "date": "November 9",
+          "title": "National Legal Services Day",
+          "desc": "Commemorating the enactment of the Legal Services Authorities Act with free legal aid drives, rights awareness rallies, and community literacy camps."
+        },
+        {
+          "date": "November 26",
+          "title": "National Constitution Day",
+          "desc": "Honoring the adoption of the Constitution of India with institutional Preamble reading ceremonies, constitutional law symposia, and debate contests."
+        },
+        {
+          "date": "December 10",
+          "title": "International Human Rights Day",
+          "desc": "Marking the Universal Declaration of Human Rights with specialized panel lectures, civil liberties workshops, and student research presentations."
+        },
+        {
+          "date": "April 14",
+          "title": "Dr. B.R. Ambedkar Jayanti",
+          "desc": "Celebrating the Chief Architect of the Constitution with memorial judicial lectures and awards for academic and advocacy excellence."
+        }
+      ],
+      "normsHeading": "Academic Attendance & Evaluation Regulations",
+      "academicNorms": [
+        {
+          "title": "90 Instructional Days Rule",
+          "desc": "Strict adherence to TNDALU and Bar Council of India norms requiring a mandatory minimum of 90 actual instructional days per semester."
+        },
+        {
+          "title": "70% Minimum Attendance Mandate",
+          "desc": "Students must maintain at least 70% attendance in lectures and practical clinical hours to be eligible for TNDALU semester examinations."
+        },
+        {
+          "title": "Continuous Internal Assessment (CIA)",
+          "desc": "Internal marks computed based on two written periodic tests, seminar presentations, classroom moot arguments, and assignments."
+        },
+        {
+          "title": "Mandatory Court Internships",
+          "desc": "BCI-mandated internships with trial court advocates, legal aid cells, corporate legal departments, or judicial chambers during term breaks."
+        }
+      ],
+      "notice": ""
     }
   },
   "admissions": {
@@ -147,36 +390,110 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "admissionProcess": {
       "badge": "Admissions Desk",
       "title": "Admission Process",
-      "subtitle": "Four clear steps to secure your seat at Annai College of Law.",
-      "inShort": "Submit your application online or on campus. Applications are scrutinized by the Selection Committee, followed by personal interviews and final seat allocation.",
+      "subtitle": "Five clear steps to secure your seat at Annai College of Law.",
+      "inShort": "Submit your application online or on campus. Applications are shortlisted for counseling and document verification, followed by admission confirmation and fees payment.",
+      "scholarshipNote": "Merit-based scholarships and financial assistance are offered to deserving students.",
       "steps": [
         {
           "step": "01",
-          "title": "Online Application",
-          "desc": "Submit your application through the official application portal."
+          "title": "Application Submission",
+          "desc": "Submit your application through the official admission portal or on campus."
         },
         {
           "step": "02",
-          "title": "Application Scrutiny",
-          "desc": "Your application will be reviewed by the Selection Committee based on the prescribed admission criteria."
+          "title": "Application short listing",
+          "desc": "Applications are scrutinized and shortlisted by the Admission Committee based on prescribed criteria."
         },
         {
           "step": "03",
-          "title": "Personal Interview",
-          "desc": "Shortlisted applicants will be invited for an in-person interaction along with their parent/guardian."
+          "title": "Counseling & Document Verification",
+          "desc": "Shortlisted candidates attend counseling session with original certificates for statutory verification."
         },
         {
           "step": "04",
-          "title": "Final Selection",
-          "desc": "The final selection list for Management Quota seats will be communicated by the College after completion of the selection process."
+          "title": "Admission Confirmation",
+          "desc": "Provisional seat allotment and admission confirmation offer issued by the college."
+        },
+        {
+          "step": "05",
+          "title": "Fees payment",
+          "desc": "Payment of prescribed tuition and college fees to finalize seat registration and enrollment."
         }
       ]
     },
     "fees": {
       "badge": "Admissions Desk",
       "title": "Fee Structure & Guidelines",
-      "subtitle": "Transparent fee schedules governed by university norms and state committee guidelines.",
-      "notice": "Tuition fees cover academic lectures, moot court training, library access, legal database subscriptions, and campus facilities. Hostel and examination fees are collected separately as per official schedules."
+      "subtitle": "Transparent, regulatory-compliant fee schedules governed by university norms and state committee guidelines.",
+      "overviewHeading": "Transparent & Regulated Fee Policy",
+      "overviewContent": "Annai College of Law maintains an ethical, transparent, and non-exploitative fee structure strictly adhering to the norms established by the Tamil Nadu Dr. Ambedkar Law University (TNDALU) and the Tamil Nadu State Fee Fixation Committee. We ensure that quality legal education remains accessible to meritorious aspirants from all socioeconomic backgrounds.",
+      "stat1Value": "100%",
+      "stat1Label": "Fee Transparency & Receipts",
+      "stat2Value": "Zero",
+      "stat2Label": "Hidden or Capitation Charges",
+      "coursesHeading": "Academic Fee Schedules",
+      "coursesSubtitle": "Annual and semester fee structures for approved law degree programmes.",
+      "courses": [
+        {
+          "courseName": "5-Year Integrated B.A. LL.B.",
+          "duration": "5 Years (10 Semesters)",
+          "tuitionPerYear": "As Prescribed by State Committee / University Norms",
+          "admissionFee": "One-time registration and university affiliation fee",
+          "inclusions": "Academic lectures, moot court coaching, library research access, legal database access, and co-curricular cell activities."
+        },
+        {
+          "courseName": "3-Year LL.B. Degree Programme",
+          "duration": "3 Years (6 Semesters)",
+          "tuitionPerYear": "As Prescribed by State Committee / University Norms",
+          "admissionFee": "One-time registration and university affiliation fee",
+          "inclusions": "Classroom instruction, clinical drafting workshops, trial advocacy practice, court visitations, and seminar resources."
+        }
+      ],
+      "breakdownHeading": "Fee Inclusions & Components",
+      "breakdownSubtitle": "Understanding how your academic fees are allocated to support your legal training.",
+      "breakdown": [
+        {
+          "title": "Instruction & Clinical Pedagogy",
+          "badge": "Core Academic",
+          "desc": "Lectures by experienced faculty, guest jurist masterclasses, practical advocacy workshops, and procedural law clinics."
+        },
+        {
+          "title": "Moot Court & Trial Advocacy",
+          "badge": "Practical Skills",
+          "desc": "Air-conditioned Moot Court Hall training, memorial drafting mentoring, trial simulations, and intra-college moot competitions."
+        },
+        {
+          "title": "Digital Law Library & Online Databases",
+          "badge": "Research Resources",
+          "desc": "Access to 10,000+ legal volumes, standard law journals (AIR, SCC, MLJ), and digital legal research platforms (SCC Online, Manupatra)."
+        },
+        {
+          "title": "Legal Aid & Community Engagement",
+          "badge": "Clinical Cell",
+          "desc": "Participation in Free Legal Aid Clinic drives, village Lok Adalat volunteer camps, and human rights awareness projects."
+        }
+      ],
+      "paymentHeading": "Payment Modes & Instructions",
+      "paymentSubtitle": "Authorized institutional payment procedures for tuition and college dues.",
+      "paymentModes": [
+        {
+          "mode": "Online Bank Transfer (NEFT / RTGS / IMPS)",
+          "details": "Direct payment to the official Annai College of Law designated institutional bank account. UTR number must be furnished at the accounts desk for official receipt generation."
+        },
+        {
+          "mode": "Demand Draft (DD)",
+          "details": "Demand Draft drawn in favor of 'Annai College of Law', payable at Kumbakonam, submitted directly to the Accounts & Admissions Office."
+        },
+        {
+          "mode": "Campus Accounts Desk (Point of Sale)",
+          "details": "Debit card / Credit card / UPI payments accepted at the campus administrative cash counter during college working hours."
+        }
+      ],
+      "financialAidHeading": "Scholarships & Fee Concessions",
+      "financialAidContent": "Eligible candidates from SC, ST, SCC, and First-Generation Graduate categories are facilitated to avail full State and Central Government Post-Matric Scholarships. Institutional merit concessions are also awarded to top-ranking applicants.",
+      "disclaimerHeading": "Official Fee Regulatory Notice",
+      "disclaimerContent": "All fees are collected strictly in accordance with government fee regulatory committee guidelines. The college does not solicit, demand, or accept capitation fees or donations in any form. Hostel accommodation, transportation, and University examination fees are levied separately as per official annual schedules.",
+      "notice": ""
     },
     "documents": {
       "badge": "Admissions Checklist",
@@ -207,31 +524,66 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Resources",
       "title": "Law Library",
       "subtitle": "Comprehensive collection of statutory law reports, text books, legal journals, and digital research databases.",
-      "content": "Students have access to quiet reading bays and high-speed internet terminals for digital legal research."
+      "content": "The Annai College of Law Library is the academic cornerstone of our institution, offering students, research scholars, and faculty members access to an extensive collection of over 10,000 legal volumes, national and international law reports, judicial commentaries, and leading law journals. Equipped with dedicated high-speed internet terminals, digital research kiosks, and quiet study bays, it empowers aspiring advocates to master statutory research, case analysis, and legal drafting in a serene learning atmosphere.",
+      "features": [
+        "Comprehensive archives of All India Reporter (AIR), Supreme Court Cases (SCC), and Madras Law Journal (MLJ)",
+        "Digital legal database access including Manupatra, SCC Online, and open-access legal research networks",
+        "Extensive collection of standard legal commentaries by eminent jurists across civil, criminal, and constitutional law",
+        "Quiet individual reading bays, dedicated moot court preparation zones, and group discussion rooms",
+        "Automated library cataloguing and lending system with digital book tracking and reprographic services"
+      ]
     },
     "mootCourt": {
       "badge": "Campus Infrastructure",
       "title": "Moot Court Hall",
       "subtitle": "A simulated judicial courtroom designed to train students in appellate presentation, oral arguments, and memorial drafting.",
-      "content": "Equipped with judicial benches, podiums, audio systems, and legal reference stands, the hall serves as the hub for weekly moot court competitions, client counseling sessions, and trial advocacy exercises."
+      "content": "Equipped with authentic judicial benches, advocate podiums, witness boxes, and digital acoustic systems, the Moot Court Hall at Annai College of Law replicates the solemn architecture and proceedings of High Courts and the Supreme Court. The hall serves as the nucleus for weekly moot competitions, trial advocacy drills, client counseling simulations, and appellate debate workshops, transforming doctrinal legal theory into persuasive courtroom mastery.",
+      "features": [
+        "Authentic three-judge bench configuration with premium judicial seating and mahogany casework",
+        "Counsel presentation podiums with integrated microphones, digital countdown timers, and evidence displays",
+        "Integrated high-definition audio-visual recording setup for post-session advocacy review and performance analysis",
+        "Spacious gallery seating for over 120 students to observe live trials and national moot court competitions",
+        "Regular training sessions presided over by sitting judges, senior advocates, and legal luminaries"
+      ]
     },
     "classrooms": {
       "badge": "Campus Infrastructure",
       "title": "Modern Classrooms",
       "subtitle": "Spacious, well-ventilated lecture halls equipped with audio-visual learning aids.",
-      "content": "Ergonomic seating, whiteboards, digital projectors, and clear acoustics foster an active academic environment."
+      "content": "Designed to cultivate intellectual curiosity and active legal debate, our lecture halls feature tiered amphitheater seating, high-resolution multimedia projectors, and optimal acoustic dampening. Each classroom is engineered to support the Socratic teaching methodology, encouraging vigorous dialogue between professors and students while seamlessly integrating digital statutes, case briefs, and statutory commentaries into daily lectures.",
+      "features": [
+        "Tiered gallery seating arrangements ensuring unobstructed sightlines and clear visual focus",
+        "Smart interactive displays and ceiling-mounted sound reinforcement for dynamic lectures",
+        "Natural daylighting and climate-controlled cross-ventilation for an energetic academic environment",
+        "High-speed campus Wi-Fi connectivity for instantaneous statute reference and case law retrieval",
+        "Dedicated seminar rooms for focused clinical legal studies, tutorial discussions, and drafting clinics"
+      ]
     },
     "hostel": {
       "badge": "Student Accommodation",
       "title": "Hostel Facilities",
       "subtitle": "Safe, comfortable, and well-managed residential accommodation for outstation students.",
-      "content": "Hostel rooms are furnished with individual cots, study desks, and wardrobe storage."
+      "content": "Annai College of Law provides secure, hygienic, and well-appointed residential facilities for outstation students, creating a supportive home away from home. Supervised by resident wardens and protected by 24/7 security personnel and surveillance systems, the hostel offers spacious furnished rooms, round-the-clock power and water utilities, hygienic dining halls, and dedicated quiet study lounges that nurture academic discipline and lasting friendships.",
+      "features": [
+        "Well-ventilated twin and triple-sharing rooms furnished with individual cots, study desks, and storage wardrobes",
+        "24/7 campus security personnel, electronic biometric access control, and complete CCTV corridor coverage",
+        "Hygienic steam-cooking dining facility serving wholesome, nutritious South and North Indian meals",
+        "Dedicated quiet evening study halls and discussion lounges with high-speed Wi-Fi access",
+        "On-campus medical first-aid center with 24/7 doctor-on-call support and emergency ambulance arrangement"
+      ]
     },
     "sports": {
       "badge": "Campus Life",
       "title": "Sports & Recreation",
       "subtitle": "Outdoor sports grounds, indoor games, and annual athletic meets.",
-      "content": "The campus grounds accommodate track events, team games, and recreational activities."
+      "content": "Believing that mental clarity and legal resilience are forged through physical vitality, Annai College of Law offers expansive sports infrastructure and recreational spaces. Students have access to well-maintained outdoor athletic fields for cricket, football, and volleyball, alongside modern indoor facilities for table tennis, chess, and badminton. Regular athletic meets and sports tournaments foster camaraderie, leadership, and a healthy balance to intensive legal studies.",
+      "features": [
+        "Full-sized multi-purpose sports field for cricket, football, and track and field events",
+        "Standard outdoor volleyball, basketball, and throwball courts with floodlighting for evening practice",
+        "Indoor recreational arena featuring competitive table tennis, carrom boards, and chess corners",
+        "Fully equipped student fitness center and gymnasium with cardio and strength conditioning equipment",
+        "Annual inter-collegiate sports championship and yoga wellness sessions for mental relaxation"
+      ]
     }
   },
   "student_life": {
@@ -247,10 +599,85 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       ]
     },
     "seminars": {
-      "badge": "Academic Exposure",
-      "title": "Seminars & Workshops",
-      "subtitle": "National seminars, judicial lectures, and practical legal workshops.",
-      "content": "Workshops cover trial advocacy, legal drafting, consumer rights awareness, and legal research methodology."
+      "badge": "Student Life & Practical Training",
+      "title": "Seminars, Workshops & Judicial Masterclasses",
+      "subtitle": "Bridging academic jurisprudence with courtroom realities through intensive workshops, judicial guest lectures, and practical drafting masterclasses.",
+      "overviewEyebrow": "Live Courtroom Perspectives",
+      "overviewHeading": "Experiential Legal Learning Through Judicial & Academic Seminars",
+      "content": "At Annai College of Law, practical seminars and legal workshops are integrated into our core educational philosophy. We regularly invite distinguished judicial officers, senior advocates, corporate counsel, and national jurists to guide students through real-world trial dynamics, pleading drafting, and contemporary statutory developments.",
+      "contentSecondary": "These intensive sessions transform abstract legal doctrines into actionable courtroom skills, preparing students for successful careers across trial advocacy, corporate advisory, judicial competitive examinations, and civil litigation.",
+      "stat1Value": "15+",
+      "stat1Label": "Annual Judicial Lectures & Workshops",
+      "stat2Value": "100%",
+      "stat2Label": "Student Hands-on Drafting Practice",
+      "stat3Value": "National",
+      "stat3Label": "Seminar & Conference Credentials",
+      "streamsHeading": "Curated Seminar Tracks & Masterclasses",
+      "streamsSubtitle": "Specialized programs conducted throughout the academic term to build well-rounded, practice-ready advocates.",
+      "workshopStreams": [
+        {
+          "title": "Judicial Colloquia & Distinguished Guest Lectures",
+          "badge": "Judicial Insights",
+          "description": "High-level interactions featuring retired Supreme Court & High Court Justices, Principal District Judges, and Senior Advocates analyzing landmark constitutional benches and judicial decorum.",
+          "topics": "Landmark Supreme Court Precedents Review, Judicial Ethics, Court Decorum & Advocacy Standards, Evolving Constitutional Doctrines & Fundamental Rights"
+        },
+        {
+          "title": "Practical Trial Advocacy & Drafting Masterclasses",
+          "badge": "Clinical Litigation Skills",
+          "description": "Hands-on procedural drafting workshops covering criminal complaints, regular and anticipatory bail petitions, civil plaints, written statements, and writ petitions under Article 226/32.",
+          "topics": "Criminal Bail Application Drafting & Arguments, Civil Plaint, Written Statement & Interlocutory Petitions, Writ Petition Drafting for High Courts & Supreme Court"
+        },
+        {
+          "title": "Alternative Dispute Resolution (ADR) & Mediation",
+          "badge": "Mediation & Arbitration",
+          "description": "Simulated dispute resolution workshops introducing students to commercial mediation techniques, conciliation protocols, and domestic arbitration proceedings under the Arbitration Act.",
+          "topics": "Commercial Mediation Case Simulations, Arbitral Tribunal Procedure & Award Drafting, Lok Adalat Conciliation Methodologies"
+        },
+        {
+          "title": "Cyber Forensics & Digital Evidence Practicals",
+          "badge": "Emerging Technology Law",
+          "description": "Practical training covering the Information Technology Act, cyber forensic investigations, electronic evidence certification under the Bharatiya Sakshya Adhiniyam, and data privacy.",
+          "topics": "Electronic Evidence Certification Protocols, Cyber Fraud, Phishing & Forensic Digital Audit, Digital Personal Data Protection (DPDP) Act Compliance"
+        },
+        {
+          "title": "Constitutional Law & Human Rights National Symposia",
+          "badge": "National Conferences",
+          "description": "Annual national academic conferences providing a premier platform for faculty and students to present research papers, debate socio-legal policies, and publish in seminar proceedings.",
+          "topics": "Annual National Constitution Day Symposium, Human Rights & Social Justice Panel Debates, Peer-Reviewed Research Paper Presentations"
+        }
+      ],
+      "outcomesEyebrow": "Measurable Competence",
+      "outcomesHeading": "Student Learning Outcomes",
+      "outcomesSubtitle": "How our seminar and workshop series equips Annai law students with distinctive courtroom advantages.",
+      "outcomes": [
+        {
+          "title": "Professional Litigation Drafting Portfolio",
+          "desc": "Every student builds a curated portfolio of court-ready civil, criminal, and constitutional drafts reviewed by senior advocate mentors."
+        },
+        {
+          "title": "Direct Bench & Bar Networking",
+          "desc": "Live interactive Q&A sessions allowing students to network directly with designated Senior Advocates, Public Prosecutors, and Jurists."
+        },
+        {
+          "title": "Certificates & Publication Opportunities",
+          "desc": "Participants receive official certificates of participation and opportunities to publish peer-reviewed papers in annual seminar proceeding volumes."
+        },
+        {
+          "title": "Trial Courtroom Readiness",
+          "desc": "Accelerated practical competence that directly bridges doctrinal classroom law with day-one courtroom advocacy and judicial competitive exams."
+        }
+      ],
+      "cadenceHeading": "Academic Year Seminar Cadence",
+      "term1Period": "Semester 1 (July – Oct)",
+      "term1Title": "Orientation & Pleading Basics",
+      "term1Desc": "Legal drafting foundation workshops, legal research database orientations, and intro to civil procedure.",
+      "term2Period": "Mid-Year (Nov – Dec)",
+      "term2Title": "National Conference & ADR",
+      "term2Desc": "National Constitution Day symposia, paper presentations, and simulated commercial mediation clinics.",
+      "term3Period": "Semester 2 (Jan – April)",
+      "term3Title": "Judicial Colloquia & Trial Clinics",
+      "term3Desc": "Cross-examination masterclasses, criminal trial workshops, cyber forensic seminars, and model courtroom trials.",
+      "notice": ""
     },
     "legalAid": {
       "badge": "Clinical Legal Education & Pro-Bono Services",
@@ -315,17 +742,18 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     {
       "id": "ba-llb-honours",
       "category": "5-Year Integrated Degree",
-      "title": "B.A., LL.B.",
-      "description": "A comprehensive five-year integrated undergraduate law programme combining humanities, political science, and sociology with core legal study, moot court practice, and clinical internships.",
-      "duration": "5 years (10 semesters)",
-      "eligibility": "Pass in Higher Secondary (10+2) or equivalent with a minimum of 45% aggregate (40% for SC/ST). Admission based on university merit standards.",
+      "title": "B.A.LL.B.,",
+      "course": "B.A.LL.B.,",
+      "description": "A comprehensive five-year integrated undergraduate law programme combining humanities and social sciences with core legal training, moot court advocacy, and clinical legal exposure.",
+      "duration": "5 Years",
+      "eligibility": "10+2 in any stream",
       "slug": "/courses/ba-llb-honours",
-      "subjects": [
-        "Political Science & Legal History",
-        "Constitutional Law of India",
-        "Indian Penal Code & Criminal Procedure",
-        "Law of Contracts & Torts",
-        "Clinical Legal Training & Moot Court"
+      "programHighlights": [
+        "Integrated curriculum with theory and practical exposure",
+        "Regular moot court, seminars and workshops",
+        "Internship and field visit opportunities",
+        "Focus on research, legal writing and advocacy skills",
+        "Student mentoring and career guidance"
       ],
       "careerOptions": [
         "Litigation Advocate",
@@ -337,17 +765,18 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     {
       "id": "llb-three-year",
       "category": "3-Year Degree",
-      "title": "LL.B. (Three Year Degree)",
-      "description": "The professional three-year LL.B. degree for university graduates seeking entry into statutory legal practice, litigation, and judicial examinations.",
-      "duration": "3 years (6 semesters)",
-      "eligibility": "Bachelor's Degree in any discipline (B.A., B.Sc., B.Com., etc.) from a recognized university with minimum 45% marks (40% for SC/ST).",
+      "title": "LL.B.,",
+      "course": "LL.B.,",
+      "description": "The professional three-year LL.B. degree designed for university graduates seeking entry into advocacy, litigation practice, corporate legal counsel, and judicial services.",
+      "duration": "3 Years",
+      "eligibility": "Any Degree from recognized University",
       "slug": "/courses/llb-three-year",
-      "subjects": [
-        "Jurisprudence & Legal Theory",
-        "Civil Procedure Code & Limitation Act",
-        "Law of Evidence",
-        "Property Law & Transfer of Property",
-        "Alternative Dispute Resolution (ADR)"
+      "programHighlights": [
+        "Integrated curriculum with theory and practical exposure",
+        "Regular moot court, seminars and workshops",
+        "Internship and field visit opportunities",
+        "Focus on research, legal writing and advocacy skills",
+        "Student mentoring and career guidance"
       ],
       "careerOptions": [
         "High Court & District Court Advocate",
@@ -713,19 +1142,34 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "management": {
       "badge": "Leadership & Governance",
       "title": "Management & Governing Body",
-      "subtitle": "Experienced academic administrators, legal luminaries, and institutional trustees.",
-      "heading": "Institutional Administration",
-      "content": "The governing management guides the institution's strategic vision, infrastructure development, academic collaborations, and legal education standards in compliance with Bar Council of India guidelines.",
-      "note": "[Official trustee members list and management profile to be added.]"
+      "subtitle": "Strategic stewardship, educational trust leadership, and academic regulatory governance dedicated to transformative legal education.",
+      "heading": "Institutional Governance & Trust Administration",
+      "content": "Annai College of Law functions under the esteemed auspices of the Annai Educational and Charitable Trust, backed by more than 26 years of academic excellence and community enrichment across the Cauvery delta region. The Board of Trustees and academic councils ensure rigorous adherence to Bar Council of India norms, clinical courtroom training, and inclusive merit scholarships.",
+      "note": "All administrative appointments, regulatory filings, and academic governance standards are conducted in accordance with Bar Council of India rules and Tamil Nadu Dr. Ambedkar Law University statutes."
+    },
+    "chairmanMessage": {
+      "badge": "Leadership & Governance",
+      "title": "Chairman's Message",
+      "subtitle": "Shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "author": "Dr. M. Anwar Kabir.",
+      "role": "Chairman",
+      "image": "/images/chairman_dr_anwar_kabir_portrait.png",
+      "quote": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice. Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership. We welcome you to be a part of our journey towards excellence.",
+      "paragraph1": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "paragraph2": "Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership.",
+      "paragraph3": "We welcome you to be a part of our journey towards excellence."
     },
     "principalMessage": {
-      "badge": "Institutional Governance",
-      "title": "Principal's Message",
-      "subtitle": "Nurturing legal ethics, courtroom advocacy, and academic dedication.",
-      "quote": "Legal education is not merely the study of statutes and case laws; it is a sacred obligation towards society to uphold constitutional values, fundamental rights, and human dignity.",
-      "paragraph1": "Welcome to Annai College of Law. As legal practice evolves rapidly with technology, statutory changes, and globalized commercial systems, our academic framework ensures that students master both foundational jurisprudence and modern statutory application.",
-      "paragraph2": "Our faculty combines academic rigor with practical courtroom experience. Through compulsory moot court exercises, legal aid camps in surrounding districts, and judicial internships, we prepare our graduates to excel in advocacy, corporate legal counsel, judicial services, and legal research.",
-      "paragraph3": "We invite ambitious candidates to join us and embark on a rewarding journey towards legal leadership."
+      "badge": "Leadership & Governance",
+      "title": "Chairman's Message",
+      "subtitle": "Shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "author": "Dr. M. Anwar Kabir.",
+      "role": "Chairman",
+      "image": "/images/chairman_dr_anwar_kabir_portrait.png",
+      "quote": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice. Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership. We welcome you to be a part of our journey towards excellence.",
+      "paragraph1": "At Annai College of Law, we believe in shaping competent legal professionals with strong ethical values and a commitment to justice.",
+      "paragraph2": "Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership.",
+      "paragraph3": "We welcome you to be a part of our journey towards excellence."
     },
     "recognition": {
       "badge": "Regulatory Accreditation",
@@ -745,13 +1189,13 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         "Criminal Justice & Human Rights",
         "Environmental & Land Laws"
       ],
-      "note": "[Official research publication repository and annual journal details to be added.]"
+      "note": ""
     },
     "academicCalendar": {
       "badge": "Academic Schedule",
       "title": "Academic Calendar",
       "subtitle": "Annual academic timeline, semester examination schedules, and institutional holidays.",
-      "note": "[Official downloadable academic calendar PDF schedule to be added.]"
+      "note": ""
     },
     "eligibility": {
       "badge": "Admissions Desk",
@@ -765,18 +1209,88 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "title": "Admission Process",
       "subtitle": "Step-by-step guidance for online application, document verification, and seat confirmation.",
       "inShort": "Admission to undergraduate law programmes is conducted through application submission, merit evaluation, certificate verification, and fee payment as per official notifications.",
+      "scholarshipNote": "Merit-based scholarships and financial assistance are offered to deserving students.",
       "steps": [
-        "Application Submission (Online / Offline)",
-        "Merit Evaluation & Application Review",
-        "Original Certificate Verification",
-        "Fee Payment & Provisional Admission Confirmation"
+        "Step 1: Application Submission",
+        "Step 2: Application short listing",
+        "Step 3: Counseling & Document Verification",
+        "Step 4: Admission Confirmation",
+        "Step 5: Fees payment"
       ]
     },
     "fees": {
       "badge": "Admissions Desk",
       "title": "Fee Structure & Guidelines",
-      "subtitle": "Transparent fee schedules governed by university norms and state committee guidelines.",
-      "notice": "Hostel, transportation, and University examination fees are collected separately according to official annual schedules."
+      "subtitle": "Transparent, regulatory-compliant fee schedules governed by university norms and state committee guidelines.",
+      "overviewHeading": "Transparent & Regulated Fee Policy",
+      "overviewContent": "Annai College of Law maintains an ethical, transparent, and non-exploitative fee structure strictly adhering to the norms established by the Tamil Nadu Dr. Ambedkar Law University (TNDALU) and the Tamil Nadu State Fee Fixation Committee. We ensure that quality legal education remains accessible to meritorious aspirants from all socioeconomic backgrounds.",
+      "stat1Value": "100%",
+      "stat1Label": "Fee Transparency & Receipts",
+      "stat2Value": "Zero",
+      "stat2Label": "Hidden or Capitation Charges",
+      "coursesHeading": "Academic Fee Schedules",
+      "coursesSubtitle": "Annual and semester fee structures for approved law degree programmes.",
+      "courses": [
+        {
+          "courseName": "5-Year Integrated B.A. LL.B.",
+          "duration": "5 Years (10 Semesters)",
+          "tuitionPerYear": "As Prescribed by State Committee / University Norms",
+          "admissionFee": "One-time registration and university affiliation fee",
+          "inclusions": "Academic lectures, moot court coaching, library research access, legal database access, and co-curricular cell activities."
+        },
+        {
+          "courseName": "3-Year LL.B. Degree Programme",
+          "duration": "3 Years (6 Semesters)",
+          "tuitionPerYear": "As Prescribed by State Committee / University Norms",
+          "admissionFee": "One-time registration and university affiliation fee",
+          "inclusions": "Classroom instruction, clinical drafting workshops, trial advocacy practice, court visitations, and seminar resources."
+        }
+      ],
+      "breakdownHeading": "Fee Inclusions & Components",
+      "breakdownSubtitle": "Understanding how your academic fees are allocated to support your legal training.",
+      "breakdown": [
+        {
+          "title": "Instruction & Clinical Pedagogy",
+          "badge": "Core Academic",
+          "desc": "Lectures by experienced faculty, guest jurist masterclasses, practical advocacy workshops, and procedural law clinics."
+        },
+        {
+          "title": "Moot Court & Trial Advocacy",
+          "badge": "Practical Skills",
+          "desc": "Air-conditioned Moot Court Hall training, memorial drafting mentoring, trial simulations, and intra-college moot competitions."
+        },
+        {
+          "title": "Digital Law Library & Online Databases",
+          "badge": "Research Resources",
+          "desc": "Access to 10,000+ legal volumes, standard law journals (AIR, SCC, MLJ), and digital legal research platforms (SCC Online, Manupatra)."
+        },
+        {
+          "title": "Legal Aid & Community Engagement",
+          "badge": "Clinical Cell",
+          "desc": "Participation in Free Legal Aid Clinic drives, village Lok Adalat volunteer camps, and human rights awareness projects."
+        }
+      ],
+      "paymentHeading": "Payment Modes & Instructions",
+      "paymentSubtitle": "Authorized institutional payment procedures for tuition and college dues.",
+      "paymentModes": [
+        {
+          "mode": "Online Bank Transfer (NEFT / RTGS / IMPS)",
+          "details": "Direct payment to the official Annai College of Law designated institutional bank account. UTR number must be furnished at the accounts desk for official receipt generation."
+        },
+        {
+          "mode": "Demand Draft (DD)",
+          "details": "Demand Draft drawn in favor of 'Annai College of Law', payable at Kumbakonam, submitted directly to the Accounts & Admissions Office."
+        },
+        {
+          "mode": "Campus Accounts Desk (Point of Sale)",
+          "details": "Debit card / Credit card / UPI payments accepted at the campus administrative cash counter during college working hours."
+        }
+      ],
+      "financialAidHeading": "Scholarships & Fee Concessions",
+      "financialAidContent": "Eligible candidates from SC, ST, SCC, and First-Generation Graduate categories are facilitated to avail full State and Central Government Post-Matric Scholarships. Institutional merit concessions are also awarded to top-ranking applicants.",
+      "disclaimerHeading": "Official Fee Regulatory Notice",
+      "disclaimerContent": "All fees are collected strictly in accordance with government fee regulatory committee guidelines. The college does not solicit, demand, or accept capitation fees or donations in any form. Hostel accommodation, transportation, and University examination fees are levied separately as per official annual schedules.",
+      "notice": ""
     },
     "documents": {
       "badge": "Admissions Checklist",
@@ -805,31 +1319,66 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Resources",
       "title": "Law Library",
       "subtitle": "Comprehensive collection of statutory law reports, text books, legal journals, and digital research databases.",
-      "content": "Students have access to quiet reading bays and high-speed internet terminals for digital legal research."
+      "content": "The Annai College of Law Library is the academic cornerstone of our institution, offering students, research scholars, and faculty members access to an extensive collection of over 10,000 legal volumes, national and international law reports, judicial commentaries, and leading law journals. Equipped with dedicated high-speed internet terminals, digital research kiosks, and quiet study bays, it empowers aspiring advocates to master statutory research, case analysis, and legal drafting in a serene learning atmosphere.",
+      "features": [
+        "Comprehensive archives of All India Reporter (AIR), Supreme Court Cases (SCC), and Madras Law Journal (MLJ)",
+        "Digital legal database access including Manupatra, SCC Online, and open-access legal research networks",
+        "Extensive collection of standard legal commentaries by eminent jurists across civil, criminal, and constitutional law",
+        "Quiet individual reading bays, dedicated moot court preparation zones, and group discussion rooms",
+        "Automated library cataloguing and lending system with digital book tracking and reprographic services"
+      ]
     },
     "mootCourt": {
       "badge": "Campus Infrastructure",
       "title": "Moot Court Hall",
       "subtitle": "A simulated judicial courtroom designed to train students in appellate presentation, oral arguments, and memorial drafting.",
-      "content": "Equipped with judicial benches, podiums, audio systems, and legal reference stands, the hall serves as the hub for weekly moot court competitions, client counseling sessions, and trial advocacy exercises."
+      "content": "Equipped with authentic judicial benches, advocate podiums, witness boxes, and digital acoustic systems, the Moot Court Hall at Annai College of Law replicates the solemn architecture and proceedings of High Courts and the Supreme Court. The hall serves as the nucleus for weekly moot competitions, trial advocacy drills, client counseling simulations, and appellate debate workshops, transforming doctrinal legal theory into persuasive courtroom mastery.",
+      "features": [
+        "Authentic three-judge bench configuration with premium judicial seating and mahogany casework",
+        "Counsel presentation podiums with integrated microphones, digital countdown timers, and evidence displays",
+        "Integrated high-definition audio-visual recording setup for post-session advocacy review and performance analysis",
+        "Spacious gallery seating for over 120 students to observe live trials and national moot court competitions",
+        "Regular training sessions presided over by sitting judges, senior advocates, and legal luminaries"
+      ]
     },
     "classrooms": {
       "badge": "Campus Infrastructure",
       "title": "Modern Classrooms",
       "subtitle": "Spacious, well-ventilated lecture halls equipped with audio-visual learning aids.",
-      "content": "Ergonomic seating, whiteboards, digital projectors, and clear acoustics foster an active academic environment."
+      "content": "Designed to cultivate intellectual curiosity and active legal debate, our lecture halls feature tiered amphitheater seating, high-resolution multimedia projectors, and optimal acoustic dampening. Each classroom is engineered to support the Socratic teaching methodology, encouraging vigorous dialogue between professors and students while seamlessly integrating digital statutes, case briefs, and statutory commentaries into daily lectures.",
+      "features": [
+        "Tiered gallery seating arrangements ensuring unobstructed sightlines and clear visual focus",
+        "Smart interactive displays and ceiling-mounted sound reinforcement for dynamic lectures",
+        "Natural daylighting and climate-controlled cross-ventilation for an energetic academic environment",
+        "High-speed campus Wi-Fi connectivity for instantaneous statute reference and case law retrieval",
+        "Dedicated seminar rooms for focused clinical legal studies, tutorial discussions, and drafting clinics"
+      ]
     },
     "hostel": {
       "badge": "Student Accommodation",
       "title": "Hostel Facilities",
       "subtitle": "Safe, comfortable, and well-managed residential accommodation for outstation students.",
-      "content": "Hostel rooms are furnished with individual cots, study desks, and wardrobe storage."
+      "content": "Annai College of Law provides secure, hygienic, and well-appointed residential facilities for outstation students, creating a supportive home away from home. Supervised by resident wardens and protected by 24/7 security personnel and surveillance systems, the hostel offers spacious furnished rooms, round-the-clock power and water utilities, hygienic dining halls, and dedicated quiet study lounges that nurture academic discipline and lasting friendships.",
+      "features": [
+        "Well-ventilated twin and triple-sharing rooms furnished with individual cots, study desks, and storage wardrobes",
+        "24/7 campus security personnel, electronic biometric access control, and complete CCTV corridor coverage",
+        "Hygienic steam-cooking dining facility serving wholesome, nutritious South and North Indian meals",
+        "Dedicated quiet evening study halls and discussion lounges with high-speed Wi-Fi access",
+        "On-campus medical first-aid center with 24/7 doctor-on-call support and emergency ambulance arrangement"
+      ]
     },
     "sports": {
       "badge": "Campus Life",
       "title": "Sports & Recreation",
       "subtitle": "Outdoor sports grounds, indoor games, and annual athletic meets.",
-      "content": "The campus grounds accommodate track events, team games, and recreational activities."
+      "content": "Believing that mental clarity and legal resilience are forged through physical vitality, Annai College of Law offers expansive sports infrastructure and recreational spaces. Students have access to well-maintained outdoor athletic fields for cricket, football, and volleyball, alongside modern indoor facilities for table tennis, chess, and badminton. Regular athletic meets and sports tournaments foster camaraderie, leadership, and a healthy balance to intensive legal studies.",
+      "features": [
+        "Full-sized multi-purpose sports field for cricket, football, and track and field events",
+        "Standard outdoor volleyball, basketball, and throwball courts with floodlighting for evening practice",
+        "Indoor recreational arena featuring competitive table tennis, carrom boards, and chess corners",
+        "Fully equipped student fitness center and gymnasium with cardio and strength conditioning equipment",
+        "Annual inter-collegiate sports championship and yoga wellness sessions for mental relaxation"
+      ]
     },
     "clubs": {
       "badge": "Student Leadership",
@@ -843,10 +1392,85 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       ]
     },
     "seminars": {
-      "badge": "Academic Exposure",
-      "title": "Seminars & Workshops",
-      "subtitle": "National seminars, judicial lectures, and practical legal workshops.",
-      "content": "Workshops cover trial advocacy, legal drafting, consumer rights awareness, and legal research methodology."
+      "badge": "Student Life & Practical Training",
+      "title": "Seminars, Workshops & Judicial Masterclasses",
+      "subtitle": "Bridging academic jurisprudence with courtroom realities through intensive workshops, judicial guest lectures, and practical drafting masterclasses.",
+      "overviewEyebrow": "Live Courtroom Perspectives",
+      "overviewHeading": "Experiential Legal Learning Through Judicial & Academic Seminars",
+      "content": "At Annai College of Law, practical seminars and legal workshops are integrated into our core educational philosophy. We regularly invite distinguished judicial officers, senior advocates, corporate counsel, and national jurists to guide students through real-world trial dynamics, pleading drafting, and contemporary statutory developments.",
+      "contentSecondary": "These intensive sessions transform abstract legal doctrines into actionable courtroom skills, preparing students for successful careers across trial advocacy, corporate advisory, judicial competitive examinations, and civil litigation.",
+      "stat1Value": "15+",
+      "stat1Label": "Annual Judicial Lectures & Workshops",
+      "stat2Value": "100%",
+      "stat2Label": "Student Hands-on Drafting Practice",
+      "stat3Value": "National",
+      "stat3Label": "Seminar & Conference Credentials",
+      "streamsHeading": "Curated Seminar Tracks & Masterclasses",
+      "streamsSubtitle": "Specialized programs conducted throughout the academic term to build well-rounded, practice-ready advocates.",
+      "workshopStreams": [
+        {
+          "title": "Judicial Colloquia & Distinguished Guest Lectures",
+          "badge": "Judicial Insights",
+          "description": "High-level interactions featuring retired Supreme Court & High Court Justices, Principal District Judges, and Senior Advocates analyzing landmark constitutional benches and judicial decorum.",
+          "topics": "Landmark Supreme Court Precedents Review, Judicial Ethics, Court Decorum & Advocacy Standards, Evolving Constitutional Doctrines & Fundamental Rights"
+        },
+        {
+          "title": "Practical Trial Advocacy & Drafting Masterclasses",
+          "badge": "Clinical Litigation Skills",
+          "description": "Hands-on procedural drafting workshops covering criminal complaints, regular and anticipatory bail petitions, civil plaints, written statements, and writ petitions under Article 226/32.",
+          "topics": "Criminal Bail Application Drafting & Arguments, Civil Plaint, Written Statement & Interlocutory Petitions, Writ Petition Drafting for High Courts & Supreme Court"
+        },
+        {
+          "title": "Alternative Dispute Resolution (ADR) & Mediation",
+          "badge": "Mediation & Arbitration",
+          "description": "Simulated dispute resolution workshops introducing students to commercial mediation techniques, conciliation protocols, and domestic arbitration proceedings under the Arbitration Act.",
+          "topics": "Commercial Mediation Case Simulations, Arbitral Tribunal Procedure & Award Drafting, Lok Adalat Conciliation Methodologies"
+        },
+        {
+          "title": "Cyber Forensics & Digital Evidence Practicals",
+          "badge": "Emerging Technology Law",
+          "description": "Practical training covering the Information Technology Act, cyber forensic investigations, electronic evidence certification under the Bharatiya Sakshya Adhiniyam, and data privacy.",
+          "topics": "Electronic Evidence Certification Protocols, Cyber Fraud, Phishing & Forensic Digital Audit, Digital Personal Data Protection (DPDP) Act Compliance"
+        },
+        {
+          "title": "Constitutional Law & Human Rights National Symposia",
+          "badge": "National Conferences",
+          "description": "Annual national academic conferences providing a premier platform for faculty and students to present research papers, debate socio-legal policies, and publish in seminar proceedings.",
+          "topics": "Annual National Constitution Day Symposium, Human Rights & Social Justice Panel Debates, Peer-Reviewed Research Paper Presentations"
+        }
+      ],
+      "outcomesEyebrow": "Measurable Competence",
+      "outcomesHeading": "Student Learning Outcomes",
+      "outcomesSubtitle": "How our seminar and workshop series equips Annai law students with distinctive courtroom advantages.",
+      "outcomes": [
+        {
+          "title": "Professional Litigation Drafting Portfolio",
+          "desc": "Every student builds a curated portfolio of court-ready civil, criminal, and constitutional drafts reviewed by senior advocate mentors."
+        },
+        {
+          "title": "Direct Bench & Bar Networking",
+          "desc": "Live interactive Q&A sessions allowing students to network directly with designated Senior Advocates, Public Prosecutors, and Jurists."
+        },
+        {
+          "title": "Certificates & Publication Opportunities",
+          "desc": "Participants receive official certificates of participation and opportunities to publish peer-reviewed papers in annual seminar proceeding volumes."
+        },
+        {
+          "title": "Trial Courtroom Readiness",
+          "desc": "Accelerated practical competence that directly bridges doctrinal classroom law with day-one courtroom advocacy and judicial competitive exams."
+        }
+      ],
+      "cadenceHeading": "Academic Year Seminar Cadence",
+      "term1Period": "Semester 1 (July – Oct)",
+      "term1Title": "Orientation & Pleading Basics",
+      "term1Desc": "Legal drafting foundation workshops, legal research database orientations, and intro to civil procedure.",
+      "term2Period": "Mid-Year (Nov – Dec)",
+      "term2Title": "National Conference & ADR",
+      "term2Desc": "National Constitution Day symposia, paper presentations, and simulated commercial mediation clinics.",
+      "term3Period": "Semester 2 (Jan – April)",
+      "term3Title": "Judicial Colloquia & Trial Clinics",
+      "term3Desc": "Cross-examination masterclasses, criminal trial workshops, cyber forensic seminars, and model courtroom trials.",
+      "notice": ""
     },
     "legalAid": {
       "badge": "Clinical Legal Education & Pro-Bono Services",

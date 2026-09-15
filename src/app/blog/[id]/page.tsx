@@ -121,7 +121,7 @@ export default function SingleBlogPage() {
       "name": "Annai College of Law",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://annaicollegeoflaw.com/logo.png"
+        "url": "https://annaicollegeoflaw.com/images/logo.png"
       }
     },
     "mainEntityOfPage": {

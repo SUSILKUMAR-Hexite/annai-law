@@ -200,6 +200,15 @@ export default function SecretCmsModal({
 
     const backendSec = getBackendSection(selectedSection);
 
+    const payloadData = { ...sectionData };
+    if (backendSec === "about") {
+      if (payloadData.principalMessage) {
+        payloadData.chairmanMessage = { ...payloadData.principalMessage };
+      } else if (payloadData.chairmanMessage) {
+        payloadData.principalMessage = { ...payloadData.chairmanMessage };
+      }
+    }
+
     try {
       const res = await fetch("/api/cms", {
         method: "POST",
@@ -208,7 +217,7 @@ export default function SecretCmsModal({
           key: credentials.key,
           pin: credentials.pin,
           section: backendSec,
-          data: sectionData,
+          data: payloadData,
         }),
       });
 
@@ -288,12 +297,12 @@ export default function SecretCmsModal({
       id: "pages_about",
       title: "🏛️ About Us Pages",
       icon: Users,
-      desc: "College Profile, Vision & Mission, Management, Principal's Message, Recognition.",
+      desc: "College Profile, Vision & Mission, Management, Chairman's Message, Recognition.",
       subTabs: [
         { id: "collegeProfile", label: "College Profile" },
         { id: "visionMission", label: "Vision & Mission" },
         { id: "management", label: "Management" },
-        { id: "principalMessage", label: "Principal's Message" },
+        { id: "principalMessage", label: "Chairman's Message" },
         { id: "recognition", label: "Recognition & Affiliation" },
       ],
     },
@@ -806,8 +815,97 @@ export default function SecretCmsModal({
                     </div>
                   </div>
 
+                  <h3 className="font-bold text-sm uppercase text-[#C5A059] border-b border-[#E5E0D8] pb-2 pt-4 flex items-center justify-between">
+                    <span>Why Choose Annai Section</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const currentCards = sectionData.whyChoose?.cards || [];
+                        const newCards = [...currentCards, { title: "New Feature", description: "Description of the feature" }];
+                        setSectionData({
+                          ...sectionData,
+                          whyChoose: { ...sectionData.whyChoose, cards: newCards },
+                        });
+                      }}
+                      className="px-2.5 py-1 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold"
+                    >
+                      + Add Card
+                    </button>
+                  </h3>
+                  <div className="space-y-4 text-xs">
+                    <div>
+                      <label className="font-bold text-[#1B315B] block mb-1">Section Headline</label>
+                      <input
+                        type="text"
+                        value={sectionData.whyChoose?.headline || ""}
+                        onChange={(e) =>
+                          setSectionData({
+                            ...sectionData,
+                            whyChoose: { ...sectionData.whyChoose, headline: e.target.value },
+                          })
+                        }
+                        className="w-full p-2.5 border rounded bg-[#FAF8F5]"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {(sectionData.whyChoose?.cards || []).map((card: any, cIdx: number) => (
+                        <div key={cIdx} className="bg-[#FAF8F5] p-3.5 rounded-lg border border-[#E5E0D8] space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-bold uppercase text-[#C5A059]">Highlight #{cIdx + 1}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const currentCards = sectionData.whyChoose?.cards || [];
+                                const newCards = currentCards.filter((_: any, idx: number) => idx !== cIdx);
+                                setSectionData({
+                                  ...sectionData,
+                                  whyChoose: { ...sectionData.whyChoose, cards: newCards },
+                                });
+                              }}
+                              className="px-2 py-0.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded text-[10px] font-bold"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                          <div>
+                            <label className="text-[10px] font-bold text-[#64748B] block mb-0.5">Card Title</label>
+                            <input
+                              type="text"
+                              value={card.title || ""}
+                              onChange={(e) => {
+                                const newCards = [...(sectionData.whyChoose?.cards || [])];
+                                newCards[cIdx] = { ...newCards[cIdx], title: e.target.value };
+                                setSectionData({
+                                  ...sectionData,
+                                  whyChoose: { ...sectionData.whyChoose, cards: newCards },
+                                });
+                              }}
+                              className="w-full p-2 border rounded bg-white text-xs font-bold"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-[10px] font-bold text-[#64748B] block mb-0.5">Description</label>
+                            <textarea
+                              rows={2}
+                              value={card.description || ""}
+                              onChange={(e) => {
+                                const newCards = [...(sectionData.whyChoose?.cards || [])];
+                                newCards[cIdx] = { ...newCards[cIdx], description: e.target.value };
+                                setSectionData({
+                                  ...sectionData,
+                                  whyChoose: { ...sectionData.whyChoose, cards: newCards },
+                                });
+                              }}
+                              className="w-full p-2 border rounded bg-white text-xs"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
                   <h3 className="font-bold text-sm uppercase text-[#C5A059] border-b border-[#E5E0D8] pb-2 pt-4">
-                    Contact & Hours
+                    Contact Page, Header Helpline &amp; Campus Office Hours
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div>
@@ -996,6 +1094,124 @@ export default function SecretCmsModal({
                             .trim();
 
                           if (Array.isArray(val)) {
+                            const isObjectArray = val.length > 0 && typeof val[0] === "object" && val[0] !== null;
+
+                            if (isObjectArray) {
+                              return (
+                                <div key={fieldKey} className="space-y-3 bg-[#FAF8F5] p-3.5 rounded-xl border border-[#E5E0D8]">
+                                  <div className="flex items-center justify-between">
+                                    <label className="font-bold text-xs uppercase tracking-wider text-[#1B315B]">
+                                      {fieldLabel} ({val.length} Cards)
+                                    </label>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const sampleKeys = Object.keys(val[0] || {});
+                                        const newObj: Record<string, string> = {};
+                                        sampleKeys.forEach((k) => {
+                                          newObj[k] = `New ${k}`;
+                                        });
+                                        const newList = [...val, newObj];
+                                        setSectionData({
+                                          ...sectionData,
+                                          [activeSubTab]: { ...sectionData[activeSubTab], [fieldKey]: newList },
+                                        });
+                                      }}
+                                      className="px-2.5 py-1 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold hover:bg-[#1B315B]/90 transition"
+                                    >
+                                      + Add Card
+                                    </button>
+                                  </div>
+
+                                  <div className="space-y-3">
+                                    {val.map((itemObj: Record<string, any>, itemIdx: number) => (
+                                      <div key={itemIdx} className="bg-white p-3.5 rounded-lg border border-[#E5E0D8] space-y-2.5 shadow-sm">
+                                        <div className="flex items-center justify-between pb-1.5 border-b border-[#E5E0D8]">
+                                          <span className="text-[10px] font-bold uppercase text-[#C5A059]">
+                                            {fieldLabel} #{itemIdx + 1}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            onClick={() => {
+                                              const newList = val.filter((_: any, idx: number) => idx !== itemIdx);
+                                              setSectionData({
+                                                ...sectionData,
+                                                [activeSubTab]: { ...sectionData[activeSubTab], [fieldKey]: newList },
+                                              });
+                                            }}
+                                            className="px-2 py-0.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded text-[10px] font-bold"
+                                          >
+                                            Delete
+                                          </button>
+                                        </div>
+
+                                        <div className="space-y-2">
+                                          {Object.keys(itemObj).map((subKey) => {
+                                            const subVal = itemObj[subKey];
+                                            const subLabel = subKey
+                                              .replace(/([A-Z])/g, " $1")
+                                              .replace(/^./, (str) => str.toUpperCase())
+                                              .trim();
+
+                                            const isLong =
+                                              typeof subVal === "string" &&
+                                              (subVal.length > 50 || subKey.includes("desc") || subKey.includes("topic"));
+
+                                            return (
+                                              <div key={subKey}>
+                                                <label className="text-[10px] font-bold text-[#64748B] block mb-0.5">
+                                                  {subLabel}
+                                                </label>
+                                                {isLong ? (
+                                                  <textarea
+                                                    rows={2}
+                                                    value={Array.isArray(subVal) ? subVal.join(", ") : (subVal || "")}
+                                                    onChange={(e) => {
+                                                      const newList = [...val];
+                                                      newList[itemIdx] = {
+                                                        ...newList[itemIdx],
+                                                        [subKey]: Array.isArray(subVal)
+                                                          ? e.target.value.split(",").map((s) => s.trim())
+                                                          : e.target.value,
+                                                      };
+                                                      setSectionData({
+                                                        ...sectionData,
+                                                        [activeSubTab]: { ...sectionData[activeSubTab], [fieldKey]: newList },
+                                                      });
+                                                    }}
+                                                    className="w-full p-2 border border-[#E5E0D8] rounded bg-[#FAF8F5] text-xs leading-relaxed"
+                                                  />
+                                                ) : (
+                                                  <input
+                                                    type="text"
+                                                    value={Array.isArray(subVal) ? subVal.join(", ") : (subVal || "")}
+                                                    onChange={(e) => {
+                                                      const newList = [...val];
+                                                      newList[itemIdx] = {
+                                                        ...newList[itemIdx],
+                                                        [subKey]: Array.isArray(subVal)
+                                                          ? e.target.value.split(",").map((s) => s.trim())
+                                                          : e.target.value,
+                                                      };
+                                                      setSectionData({
+                                                        ...sectionData,
+                                                        [activeSubTab]: { ...sectionData[activeSubTab], [fieldKey]: newList },
+                                                      });
+                                                    }}
+                                                    className="w-full p-2 border border-[#E5E0D8] rounded bg-[#FAF8F5] text-xs"
+                                                  />
+                                                )}
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              );
+                            }
+
                             return (
                               <div key={fieldKey} className="space-y-2 bg-[#FAF8F5] p-3 rounded-lg border border-[#E5E0D8]">
                                 <div className="flex items-center justify-between">
@@ -1015,11 +1231,11 @@ export default function SecretCmsModal({
                                   </button>
                                 </div>
                                 <div className="space-y-2">
-                                  {val.map((item: string, itemIdx: number) => (
+                                  {val.map((item: any, itemIdx: number) => (
                                     <div key={itemIdx} className="flex items-center gap-2">
                                       <input
                                         type="text"
-                                        value={item}
+                                        value={typeof item === "string" ? item : JSON.stringify(item)}
                                         onChange={(e) => {
                                           const newList = [...val];
                                           newList[itemIdx] = e.target.value;
@@ -1051,6 +1267,65 @@ export default function SecretCmsModal({
                           }
 
                           if (typeof val === "string") {
+                            const isImageField =
+                              fieldKey.toLowerCase().includes("image") ||
+                              fieldKey.toLowerCase().includes("photo") ||
+                              fieldKey.toLowerCase().includes("banner");
+
+                            if (isImageField) {
+                              return (
+                                <div key={fieldKey} className="bg-[#FAF8F5] p-3 rounded-lg border border-[#E5E0D8] space-y-2">
+                                  <label className="font-bold text-[#1B315B] block text-xs">
+                                    {fieldLabel}
+                                  </label>
+                                  <div className="flex items-center gap-3">
+                                    {val && (val.startsWith("/") || val.startsWith("http")) ? (
+                                      <div className="w-14 h-14 rounded-lg overflow-hidden border border-[#E5E0D8] shrink-0 bg-white relative">
+                                        <img src={val} alt="Preview" className="w-full h-full object-cover" />
+                                      </div>
+                                    ) : null}
+                                    <div className="flex-1 space-y-1.5">
+                                      <input
+                                        type="text"
+                                        value={val}
+                                        onChange={(e) =>
+                                          setSectionData({
+                                            ...sectionData,
+                                            [activeSubTab]: {
+                                              ...sectionData[activeSubTab],
+                                              [fieldKey]: e.target.value,
+                                            },
+                                          })
+                                        }
+                                        placeholder="Image path e.g. /images/portrait.png or upload below"
+                                        className="w-full p-2 border border-[#E5E0D8] rounded bg-white text-xs"
+                                      />
+                                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold cursor-pointer hover:bg-[#1B315B]/90 transition">
+                                        <Upload className="w-3 h-3" />
+                                        <span>Upload New Image</span>
+                                        <input
+                                          type="file"
+                                          accept="image/*"
+                                          className="hidden"
+                                          onChange={(e) =>
+                                            handleFileUpload(e, (url) => {
+                                              setSectionData({
+                                                ...sectionData,
+                                                [activeSubTab]: {
+                                                  ...sectionData[activeSubTab],
+                                                  [fieldKey]: url,
+                                                },
+                                              });
+                                            })
+                                          }
+                                        />
+                                      </label>
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            }
+
                             const isLong =
                               val.length > 50 ||
                               fieldKey.includes("content") ||
@@ -1100,6 +1375,82 @@ export default function SecretCmsModal({
                                     className="w-full p-2.5 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5] text-xs"
                                   />
                                 )}
+                              </div>
+                            );
+                          }
+
+                          if (typeof val === "object" && val !== null && !Array.isArray(val)) {
+                            return (
+                              <div key={fieldKey} className="space-y-3 bg-[#FAF8F5] p-3.5 rounded-xl border border-[#E5E0D8]">
+                                <label className="font-bold text-xs uppercase tracking-wider text-[#1B315B] block border-b border-[#E5E0D8] pb-1.5">
+                                  {fieldLabel}
+                                </label>
+                                <div className="space-y-2.5">
+                                  {Object.keys(val).map((nestedKey) => {
+                                    const nestedVal = val[nestedKey];
+                                    const nestedLabel = nestedKey
+                                      .replace(/([A-Z])/g, " $1")
+                                      .replace(/^./, (str) => str.toUpperCase())
+                                      .trim();
+                                    const isLong =
+                                      typeof nestedVal === "string" &&
+                                      (nestedVal.length > 50 ||
+                                        nestedKey.includes("desc") ||
+                                        nestedKey.includes("eligibility") ||
+                                        nestedKey.includes("location") ||
+                                        nestedKey.includes("items") ||
+                                        nestedKey.includes("topics"));
+
+                                    return (
+                                      <div key={nestedKey}>
+                                        <label className="text-[10px] font-bold text-[#64748B] block mb-0.5">
+                                          {nestedLabel}
+                                        </label>
+                                        {isLong ? (
+                                          <textarea
+                                            rows={2}
+                                            value={Array.isArray(nestedVal) ? nestedVal.join(", ") : nestedVal || ""}
+                                            onChange={(e) => {
+                                              setSectionData({
+                                                ...sectionData,
+                                                [activeSubTab]: {
+                                                  ...sectionData[activeSubTab],
+                                                  [fieldKey]: {
+                                                    ...val,
+                                                    [nestedKey]: Array.isArray(nestedVal)
+                                                      ? e.target.value.split(",").map((s) => s.trim())
+                                                      : e.target.value,
+                                                  },
+                                                },
+                                              });
+                                            }}
+                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white text-xs leading-relaxed"
+                                          />
+                                        ) : (
+                                          <input
+                                            type="text"
+                                            value={Array.isArray(nestedVal) ? nestedVal.join(", ") : nestedVal || ""}
+                                            onChange={(e) => {
+                                              setSectionData({
+                                                ...sectionData,
+                                                [activeSubTab]: {
+                                                  ...sectionData[activeSubTab],
+                                                  [fieldKey]: {
+                                                    ...val,
+                                                    [nestedKey]: Array.isArray(nestedVal)
+                                                      ? e.target.value.split(",").map((s) => s.trim())
+                                                      : e.target.value,
+                                                  },
+                                                },
+                                              });
+                                            }}
+                                            className="w-full p-2 border border-[#E5E0D8] rounded bg-white text-xs"
+                                          />
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
                               </div>
                             );
                           }
@@ -1209,6 +1560,55 @@ export default function SecretCmsModal({
                             }}
                             className="w-full p-2 border rounded bg-[#FAF8F5]"
                           />
+                        </div>
+
+                        <div className="md:col-span-2 space-y-2">
+                          <label className="font-bold block text-[#1B315B]">
+                            Program Highlights ({prog.programHighlights?.length || 0})
+                          </label>
+                          {(prog.programHighlights || []).map((hl: string, hlIdx: number) => (
+                            <div key={hlIdx} className="flex items-center gap-2">
+                              <span className="w-5 h-5 rounded-full bg-[#1B315B] text-[#C5A059] text-[10px] font-bold flex items-center justify-center shrink-0">
+                                {hlIdx + 1}
+                              </span>
+                              <input
+                                type="text"
+                                value={hl}
+                                onChange={(e) => {
+                                  const updated = [...sectionData];
+                                  const newHl = [...(updated[idx].programHighlights || [])];
+                                  newHl[hlIdx] = e.target.value;
+                                  updated[idx].programHighlights = newHl;
+                                  setSectionData(updated);
+                                }}
+                                className="flex-1 p-2 border rounded bg-[#FAF8F5] text-xs"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = [...sectionData];
+                                  const newHl = (updated[idx].programHighlights || []).filter((_: any, i: number) => i !== hlIdx);
+                                  updated[idx].programHighlights = newHl;
+                                  setSectionData(updated);
+                                }}
+                                className="text-rose-500 hover:text-rose-700 p-1"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updated = [...sectionData];
+                              const newHl = [...(updated[idx].programHighlights || []), "New Program Highlight"];
+                              updated[idx].programHighlights = newHl;
+                              setSectionData(updated);
+                            }}
+                            className="text-xs text-[#C5A059] font-bold inline-flex items-center gap-1 hover:underline pt-1"
+                          >
+                            <Plus className="w-3.5 h-3.5" /> Add Highlight
+                          </button>
                         </div>
                       </div>
                     </div>

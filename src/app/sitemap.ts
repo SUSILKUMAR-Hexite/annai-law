@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about/college-profile",
     "/about/vision-mission",
     "/about/management",
+    "/about/chairman-message",
     "/about/principal-message",
     "/about/recognition-affiliation",
     "/academics/research",

@@ -185,73 +185,79 @@ export default function Home() {
       </section>
 
       {/* Approvals & Affiliations Showcase */}
-      <section className="bg-[#FAF8F5] py-10 sm:py-12 border-b border-[#E5E0D8]">
+      <section className="bg-[#FAF8F5] py-14 sm:py-16 border-b border-[#E5E0D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-6">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="flex items-center justify-center gap-3">
               <div className="h-[1px] w-12 sm:w-24 bg-[#C5A059]" />
-              <div className="w-2 h-2 rounded-full bg-[#C5A059]" />
-              <h2 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#1B315B]">
-                APPROVALS & AFFILIATIONS
+              <div className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />
+              <h2 className="text-sm sm:text-base font-bold uppercase tracking-widest text-[#1B315B]">
+                APPROVALS &amp; AFFILIATIONS
               </h2>
-              <div className="w-2 h-2 rounded-full bg-[#C5A059]" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />
               <div className="h-[1px] w-12 sm:w-24 bg-[#C5A059]" />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E5E0D8] shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E0D8]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* 1. Affiliated to Tamil Nadu Dr. Ambedkar Law University */}
-            <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-3 hover:bg-[#FAF8F5]/60 transition group">
-              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:border-[#C5A059] group-hover:text-[#C5A059] transition-all duration-300 shadow-sm">
-                <Landmark className="w-7 h-7" />
-              </div>
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
-                  State Law University
-                </span>
-                <h3 className="text-sm sm:text-base font-bold font-serif text-[#1B315B] leading-snug">
+            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
+              <div className="space-y-4 flex flex-col items-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <Landmark className="w-8 h-8 sm:w-10 sm:h-10" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-[#1B315B] leading-snug">
                   Affiliated to Tamil Nadu Dr. Ambedkar Law University
                 </h3>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  Tamil Nadu&apos;s apex specialized state university governing comprehensive legal education, standardized syllabus, and official degree conferment.
+                </p>
               </div>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Tamil Nadu's apex specialized university for legal instruction & curriculum.
-              </p>
+              <div className="pt-4 border-t border-[#E5E0D8] w-full flex justify-center">
+                <span className="text-xs font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
+                  State Government University
+                </span>
+              </div>
             </div>
 
             {/* 2. Approved by Bar Council of India */}
-            <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-3 hover:bg-[#FAF8F5]/60 transition group">
-              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:border-[#C5A059] group-hover:text-[#C5A059] transition-all duration-300 shadow-sm">
-                <Scale className="w-7 h-7" />
-              </div>
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
-                  Apex Statutory Council
-                </span>
-                <h3 className="text-sm sm:text-base font-bold font-serif text-[#1B315B] leading-snug">
+            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
+              <div className="space-y-4 flex flex-col items-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <Scale className="w-8 h-8 sm:w-10 sm:h-10" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-[#1B315B] leading-snug">
                   Approved by Bar Council of India
                 </h3>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  Apex statutory regulatory council in New Delhi, entitling our graduates to enroll as Advocates across all State Bar Councils throughout India.
+                </p>
               </div>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Apex statutory body regulating legal profession & qualification across India.
-              </p>
+              <div className="pt-4 border-t border-[#E5E0D8] w-full flex justify-center">
+                <span className="text-xs font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
+                  Statutory Professional Body
+                </span>
+              </div>
             </div>
 
             {/* 3. Recognized under 2(f) & 12(B) of UGC Act */}
-            <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-3 hover:bg-[#FAF8F5]/60 transition group">
-              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:border-[#C5A059] group-hover:text-[#C5A059] transition-all duration-300 shadow-sm">
-                <GraduationCap className="w-7 h-7" />
-              </div>
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
-                  Central University Grants Commission
-                </span>
-                <h3 className="text-sm sm:text-base font-bold font-serif text-[#1B315B] leading-snug">
-                  Recognized under 2(f) & 12(B) of UGC Act
+            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
+              <div className="space-y-4 flex flex-col items-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <GraduationCap className="w-8 h-8 sm:w-10 sm:h-10" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-[#1B315B] leading-snug">
+                  Recognized under 2(f) &amp; 12(B) of UGC Act
                 </h3>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  Central statutory accreditation by the University Grants Commission, New Delhi, validating institutional equivalence and central scholarship eligibility.
+                </p>
               </div>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Central statutory recognition under UGC Act, 1956 for higher legal education.
-              </p>
+              <div className="pt-4 border-t border-[#E5E0D8] w-full flex justify-center">
+                <span className="text-xs font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
+                  Central Higher Education Status
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -411,7 +417,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4-Step Admission Process Stepper */}
+      {/* 5-Step Admission Process Stepper */}
       <section className="py-20 bg-[#1B315B] text-white border-t border-b border-amber-600/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3 reveal-fade-up">
@@ -422,47 +428,59 @@ export default function Home() {
               Admission Process
             </h2>
             <p className="text-xs sm:text-sm text-slate-200">
-              Four clear steps to secure your seat at Annai College of Law.
+              Five clear steps to secure your seat at Annai College of Law.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-stagger">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 reveal-stagger">
             {[
               {
-                step: "01",
-                title: "Online Application",
-                desc: "Submit your application through the official application portal.",
+                step: "Step 1",
+                title: "Application Submission",
+                desc: "Submit your online or offline application form along with academic credentials.",
               },
               {
-                step: "02",
-                title: "Application Scrutiny",
-                desc: "Your application will be reviewed by the Selection Committee based on the prescribed admission criteria.",
+                step: "Step 2",
+                title: "Application short listing",
+                desc: "Application scrutiny and merit-based shortlisting by the admissions committee.",
               },
               {
-                step: "03",
-                title: "Personal Interview",
-                desc: "Shortlisted applicants will be invited for an in-person interaction along with their parent/guardian.",
+                step: "Step 3",
+                title: "Counseling & Document Verification",
+                desc: "In-person counseling session and verification of original certificates.",
               },
               {
-                step: "04",
-                title: "Final Selection",
-                desc: "The final selection list for Management Quota seats will be communicated by the College after completion of the selection process.",
+                step: "Step 4",
+                title: "Admission Confirmation",
+                desc: "Provisional seat allocation and admission confirmation letter issued.",
+              },
+              {
+                step: "Step 5",
+                title: "Fees payment",
+                desc: "Payment of prescribed tuition fees to finalize admission registration.",
               },
             ].map((st) => (
               <div
                 key={st.step}
-                className="bg-[#122342]/80 p-6 rounded-xl border border-white/10 space-y-3 text-center hover:border-[#C5A059] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-start shadow-md reveal-fade-up"
+                className="bg-[#122342]/80 p-5 rounded-xl border border-white/10 space-y-3 text-center hover:border-[#C5A059] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-start shadow-md reveal-fade-up"
               >
-                <div className="w-10 h-10 rounded-full bg-[#C5A059] text-[#1B315B] font-bold text-sm flex items-center justify-center shrink-0 shadow-md">
+                <div className="px-3 py-1 rounded-full bg-[#C5A059] text-[#1B315B] font-bold text-xs shrink-0 shadow-md">
                   {st.step}
                 </div>
-                <h4 className="font-bold text-base font-serif text-white">{st.title}</h4>
-                <p className="text-xs text-slate-200 leading-relaxed">{st.desc}</p>
+                <h4 className="font-bold text-sm font-serif text-white">{st.title}</h4>
+                <p className="text-xs text-slate-300 leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="text-center pt-4 reveal-fade-up delay-200">
+          {/* Scholarship Note */}
+          <div className="text-center pt-1">
+            <p className="text-xs text-[#C5A059] italic tracking-wide">
+              Merit-based scholarships and financial assistance are offered to deserving students.
+            </p>
+          </div>
+
+          <div className="text-center pt-2 reveal-fade-up delay-200">
             <button
               onClick={() => setIsApplyModalOpen(true)}
               className="gold-btn px-8 py-3.5 rounded-sm font-bold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-transform"

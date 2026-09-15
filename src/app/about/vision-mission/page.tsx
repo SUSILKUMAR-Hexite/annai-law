@@ -164,10 +164,10 @@ export default function VisionMissionPage() {
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
-                href="/about/principal-message"
+                href="/about/chairman-message"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Principal's Message</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Chairman&apos;s Message</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link

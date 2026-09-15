@@ -20,11 +20,11 @@ export const INSTITUTION_SCHEMA = {
     "Annai College of Law Kovilacheri"
   ],
   "url": "https://annaicollegeoflaw.com",
-  "logo": "https://annaicollegeoflaw.com/logo.png",
+  "logo": "https://annaicollegeoflaw.com/images/logo.png",
   "image": "https://annaicollegeoflaw.com/images/logo.png",
   "description": "Annai College of Law is a Bar Council of India (BCI) approved law college affiliated with The Tamil Nadu Dr. Ambedkar Law University, Chennai. Located in Kumbakonam, Tamil Nadu, offering 5-Year B.A. LL.B. and 3-Year LL.B. degree programmes.",
   "telephone": "+91 94422 55940",
-  "email": "info@annaicollegeoflaw.com",
+  "email": "admission@annaicollege.com",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Annamalai Nagar, Kovilacheri",

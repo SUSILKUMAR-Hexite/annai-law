@@ -56,57 +56,87 @@ export default function ScrollAnimations() {
     const applyRevealClasses = () => {
       // 1. Target all content sections on any page (subpages and homepage)
       const sections = document.querySelectorAll("section");
-      sections.forEach((sec) => {
+      sections.forEach((sec, secIdx) => {
         if (isExcluded(sec)) return;
 
-        // Auto-animate headings inside sections
+        // Headings: crystal clear entrance with no blur
         const headings = sec.querySelectorAll("h2, h3");
-        headings.forEach((h) => {
-          if (!isExcluded(h) && !h.classList.contains("reveal-fade-up")) {
+        headings.forEach((h, hIdx) => {
+          if (!isExcluded(h) && 
+              !h.classList.contains("reveal-fade-up") && 
+              !h.classList.contains("reveal-fade-left")) {
             h.classList.add("reveal-fade-up");
           }
         });
 
-        // Auto-animate grids and their direct cards
+        // Auto-animate grids with varied stagger and directional cards
         const grids = sec.querySelectorAll(".grid");
-        grids.forEach((grid) => {
+        grids.forEach((grid, gIdx) => {
           if (isExcluded(grid)) return;
           if (!grid.classList.contains("reveal-stagger")) {
             grid.classList.add("reveal-stagger");
           }
-          Array.from(grid.children).forEach((child) => {
-            if (!isExcluded(child) && !child.classList.contains("reveal-fade-up")) {
-              child.classList.add("reveal-fade-up");
+          const children = Array.from(grid.children);
+          children.forEach((child, cIdx) => {
+            if (isExcluded(child)) return;
+            const hasExisting = child.classList.contains("reveal-fade-up") ||
+              child.classList.contains("reveal-fade-left") ||
+              child.classList.contains("reveal-fade-right") ||
+              child.classList.contains("reveal-scale") ||
+              child.classList.contains("reveal-card-pop");
+
+            if (!hasExisting) {
+              // Distribute diverse animations across grid cards:
+              // 2-column grids get left/right entrances, 3+ column grids get pop or scale
+              if (children.length === 2) {
+                child.classList.add(cIdx === 0 ? "reveal-fade-right" : "reveal-fade-left");
+              } else if (cIdx % 3 === 0) {
+                child.classList.add("reveal-scale");
+              } else if (cIdx % 3 === 1) {
+                child.classList.add("reveal-card-pop");
+              } else {
+                child.classList.add("reveal-fade-up");
+              }
             }
           });
         });
 
-        // Auto-animate white cards, containers, tables, and content blocks
+        // Auto-animate standalone cards, tables, and content articles
         const cards = sec.querySelectorAll(
           ".rounded-2xl, .rounded-xl, .bg-white, table, form, article"
         );
-        cards.forEach((card) => {
+        cards.forEach((card, cardIdx) => {
           if (isExcluded(card)) return;
-          // Don't double-animate small inline tags, icons, or badges
+          // Don't double-animate small inline tags, icons, buttons or child items of grids
           const tagName = card.tagName.toLowerCase();
-          if (tagName === "span" || tagName === "svg" || tagName === "path") return;
+          if (tagName === "span" || tagName === "svg" || tagName === "path" || tagName === "button") return;
+          if (card.closest(".grid") && card !== card.closest(".grid")) return;
 
-          // If it's a card container with size
           if (
             !card.classList.contains("reveal-fade-up") &&
             !card.classList.contains("reveal-fade-left") &&
             !card.classList.contains("reveal-fade-right") &&
             !card.classList.contains("reveal-scale") &&
+            !card.classList.contains("reveal-blur") &&
+            !card.classList.contains("reveal-card-pop") &&
             !card.classList.contains("reveal-stagger")
           ) {
-            card.classList.add("reveal-fade-up");
+            if (cardIdx % 4 === 1) {
+              card.classList.add("reveal-scale");
+            } else if (cardIdx % 4 === 2) {
+              card.classList.add("reveal-fade-right");
+            } else if (cardIdx % 4 === 3) {
+              card.classList.add("reveal-card-pop");
+            } else {
+              card.classList.add("reveal-fade-up");
+            }
           }
         });
       });
 
       // 2. Observe all tagged elements
       const targets = document.querySelectorAll(
-        ".reveal-on-scroll, .reveal-fade-up, .reveal-fade-left, .reveal-fade-right, .reveal-scale, .reveal-stagger"
+        ".reveal-on-scroll, .reveal-fade-up, .reveal-fade-down, .reveal-fade-left, .reveal-fade-right, .reveal-scale, .reveal-blur, .reveal-card-pop, .reveal-stagger"
       );
 
       targets.forEach((target) => {

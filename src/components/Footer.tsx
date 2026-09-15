@@ -102,7 +102,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
               <li><Link href="/about/college-profile" className="hover:text-[#C5A059] transition">College Profile</Link></li>
               <li><Link href="/about/vision-mission" className="hover:text-[#C5A059] transition">Vision & Mission</Link></li>
               <li><Link href="/about/management" className="hover:text-[#C5A059] transition">Management</Link></li>
-              <li><Link href="/about/principal-message" className="hover:text-[#C5A059] transition">Principal's Message</Link></li>
+              <li><Link href="/about/chairman-message" className="hover:text-[#C5A059] transition">Chairman&apos;s Message</Link></li>
               <li><Link href="/about/recognition-affiliation" className="hover:text-[#C5A059] transition">Recognition & Affiliation</Link></li>
             </ul>
           </div>
@@ -163,11 +163,11 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-400">
+        <div className="pt-8 pb-6 sm:pb-2 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-400 sm:pr-28">
           <p>© {new Date().getFullYear()} Annai College of Law, Tamil Nadu, India. All Rights Reserved.</p>
-          <div className="flex items-center gap-4 text-slate-300">
+          <div className="flex items-center gap-6 text-slate-300">
             <Link href="/privacy-policy" className="hover:text-[#C5A059] transition">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#C5A059] transition">Terms of Service</Link>
+            <Link href="/terms" className="hover:text-[#C5A059] transition">Terms & Conditions</Link>
           </div>
         </div>
       </div>

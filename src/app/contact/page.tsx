@@ -130,15 +130,6 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-
-              <div className="pt-4 border-t border-[#E5E0D8]">
-                <button
-                  onClick={() => setIsApplyModalOpen(true)}
-                  className="gold-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md"
-                >
-                  Open Online Application Pop-Up
-                </button>
-              </div>
             </div>
 
             {/* Embedded Admission Application Form */}

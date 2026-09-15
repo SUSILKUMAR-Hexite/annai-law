@@ -32,8 +32,7 @@ export default function CollegeProfilePage() {
       "Annai College of Law is committed to creating competent, ethical and socially responsible legal professionals. We blend academic excellence with practical training, legal research and professional ethics to shape the leaders of tomorrow.",
     locationText: "Kumbakonam, Thanjavur District, Tamil Nadu, India.",
     keyOfferings: "Academic Excellence, Practical Training, Legal Research, and Social Justice & Ethical Values.",
-    notice:
-      "Affiliated to Tamil Nadu Dr. Ambedkar Law University | Approved by Bar Council of India | Recognized under 2(f) & 12(B) of UGC Act.",
+    notice: "",
   });
 
   useEffect(() => {
@@ -126,45 +125,60 @@ export default function CollegeProfilePage() {
           </div>
 
           {/* Approvals & Affiliations */}
-          <div className="bg-white p-8 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
-            <div className="flex items-center gap-3 border-b border-[#E5E0D8] pb-3">
-              <div className="h-[1px] w-6 bg-[#C5A059]" />
-              <h3 className="text-sm font-bold uppercase tracking-widest text-[#1B315B]">
-                APPROVALS & AFFILIATIONS
+          <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm">
+            <div className="flex items-center gap-3 border-b border-[#E5E0D8] pb-4">
+              <div className="h-[1px] w-8 bg-[#C5A059]" />
+              <h3 className="text-sm sm:text-base font-bold uppercase tracking-widest text-[#1B315B]">
+                APPROVALS &amp; AFFILIATIONS
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] text-center space-y-2">
-                <Landmark className="w-6 h-6 text-[#C5A059] mx-auto" />
-                <p className="text-xs font-bold text-[#1B315B]">
-                  Affiliated to Tamil Nadu Dr. Ambedkar Law University
-                </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center space-y-3 flex flex-col items-center justify-between hover:border-[#C5A059] transition group">
+                <div className="w-14 h-14 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
+                  <Landmark className="w-7 h-7" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm sm:text-base font-bold font-serif text-[#1B315B]">
+                    Affiliated to Tamil Nadu Dr. Ambedkar Law University
+                  </p>
+                  <p className="text-xs text-[#64748B]">Apex State Law University, Chennai</p>
+                </div>
               </div>
 
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] text-center space-y-2">
-                <Scale className="w-6 h-6 text-[#C5A059] mx-auto" />
-                <p className="text-xs font-bold text-[#1B315B]">
-                  Approved by Bar Council of India
-                </p>
+              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center space-y-3 flex flex-col items-center justify-between hover:border-[#C5A059] transition group">
+                <div className="w-14 h-14 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
+                  <Scale className="w-7 h-7" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm sm:text-base font-bold font-serif text-[#1B315B]">
+                    Approved by Bar Council of India
+                  </p>
+                  <p className="text-xs text-[#64748B]">Statutory Professional Body, New Delhi</p>
+                </div>
               </div>
 
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E5E0D8] text-center space-y-2">
-                <GraduationCap className="w-6 h-6 text-[#C5A059] mx-auto" />
-                <p className="text-xs font-bold text-[#1B315B]">
-                  Recognized under 2(f) & 12(B) of UGC Act
-                </p>
+              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center space-y-3 flex flex-col items-center justify-between hover:border-[#C5A059] transition group">
+                <div className="w-14 h-14 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
+                  <GraduationCap className="w-7 h-7" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm sm:text-base font-bold font-serif text-[#1B315B]">
+                    Recognized under 2(f) &amp; 12(B) of UGC Act
+                  </p>
+                  <p className="text-xs text-[#64748B]">University Grants Commission, New Delhi</p>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Official Notice Callout */}
-          {data.notice && (
+          {/* Official Notice Callout (Displays only if entered in CMS) */}
+          {data.notice && typeof data.notice === "string" && data.notice.trim() !== "" && !data.notice.startsWith("[") && (
             <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold text-[#C5A059] uppercase tracking-wider">
-                <Info className="w-4 h-4" /> Statutory Accreditation Notice
+                <Info className="w-4 h-4" /> Official Notice
               </div>
-              <p className="text-xs sm:text-sm text-[#1B315B] font-mono italic">
+              <p className="text-xs sm:text-sm text-[#1B315B] font-mono leading-relaxed">
                 {data.notice}
               </p>
             </div>
@@ -184,10 +198,10 @@ export default function CollegeProfilePage() {
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
-                href="/about/principal-message"
+                href="/about/chairman-message"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Principal's Message</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Chairman&apos;s Message</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link

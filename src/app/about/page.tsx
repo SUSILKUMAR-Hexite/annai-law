@@ -170,46 +170,72 @@ export default function AboutPage() {
           </div>
 
           {/* Approvals & Affiliations */}
-          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">
+          <div className="bg-white p-8 sm:p-12 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-8 shadow-sm">
             <div className="text-center max-w-xl mx-auto space-y-2">
               <div className="flex items-center justify-center gap-3">
-                <div className="h-[1px] w-12 bg-[#C5A059]" />
-                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#1B315B]">
-                  APPROVALS & AFFILIATIONS
+                <div className="h-[1px] w-12 sm:w-20 bg-[#C5A059]" />
+                <div className="w-2 h-2 rounded-full bg-[#C5A059]" />
+                <h3 className="text-sm sm:text-base font-bold uppercase tracking-widest text-[#1B315B]">
+                  APPROVALS &amp; AFFILIATIONS
                 </h3>
-                <div className="h-[1px] w-12 bg-[#C5A059]" />
+                <div className="w-2 h-2 rounded-full bg-[#C5A059]" />
+                <div className="h-[1px] w-12 sm:w-20 bg-[#C5A059]" />
               </div>
+              <p className="text-xs sm:text-sm text-[#64748B]">
+                Apex state university and statutory national body accreditations
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-              <div className="bg-[#FAF8F5] p-6 rounded-xl border border-[#E5E0D8] text-center flex flex-col items-center space-y-3 hover:border-[#C5A059] transition">
-                <div className="w-12 h-12 rounded-xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center">
-                  <Landmark className="w-6 h-6" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
+                <div className="space-y-3 flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
+                    <Landmark className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-base sm:text-lg font-bold font-serif text-[#1B315B]">
+                    Affiliated to Tamil Nadu Dr. Ambedkar Law University
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                    Apex State Law University, Chennai, governing syllabus, examinations &amp; degrees.
+                  </p>
                 </div>
-                <h4 className="text-sm font-bold font-serif text-[#1B315B]">
-                  Affiliated to Tamil Nadu Dr. Ambedkar Law University
-                </h4>
-                <p className="text-xs text-[#64748B]">State Apex Law University, Chennai</p>
+                <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
+                  State University
+                </span>
               </div>
 
-              <div className="bg-[#FAF8F5] p-6 rounded-xl border border-[#E5E0D8] text-center flex flex-col items-center space-y-3 hover:border-[#C5A059] transition">
-                <div className="w-12 h-12 rounded-xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center">
-                  <Scale className="w-6 h-6" />
+              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
+                <div className="space-y-3 flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
+                    <Scale className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-base sm:text-lg font-bold font-serif text-[#1B315B]">
+                    Approved by Bar Council of India
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                    Apex Statutory Regulatory Body, New Delhi, authorizing pan-India advocate practice.
+                  </p>
                 </div>
-                <h4 className="text-sm font-bold font-serif text-[#1B315B]">
-                  Approved by Bar Council of India
-                </h4>
-                <p className="text-xs text-[#64748B]">Apex Statutory Regulatory Body, New Delhi</p>
+                <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
+                  Statutory Body
+                </span>
               </div>
 
-              <div className="bg-[#FAF8F5] p-6 rounded-xl border border-[#E5E0D8] text-center flex flex-col items-center space-y-3 hover:border-[#C5A059] transition">
-                <div className="w-12 h-12 rounded-xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center">
-                  <GraduationCap className="w-6 h-6" />
+              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
+                <div className="space-y-3 flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
+                    <GraduationCap className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-base sm:text-lg font-bold font-serif text-[#1B315B]">
+                    Recognized under 2(f) &amp; 12(B) of UGC Act
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                    University Grants Commission, New Delhi, ensuring central higher education standards.
+                  </p>
                 </div>
-                <h4 className="text-sm font-bold font-serif text-[#1B315B]">
-                  Recognized under 2(f) & 12(B) of UGC Act
-                </h4>
-                <p className="text-xs text-[#64748B]">University Grants Commission, New Delhi</p>
+                <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
+                  Central UGC Status
+                </span>
               </div>
             </div>
           </div>
@@ -219,12 +245,12 @@ export default function AboutPage() {
             <h3 className="text-sm font-bold font-serif text-[#1B315B] uppercase tracking-wider mb-4 border-b border-[#E5E0D8] pb-3">
               Explore More About Annai College of Law
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <Link
-                href="/about/vision-mission"
+                href="/about/chairman-message"
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
-                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Vision & Mission</span>
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Chairman&apos;s Message</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link
@@ -232,6 +258,13 @@ export default function AboutPage() {
                 className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
               >
                 <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">College Profile</span>
+                <ChevronRight className="w-4 h-4 text-slate-400" />
+              </Link>
+              <Link
+                href="/about/vision-mission"
+                className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center justify-between group"
+              >
+                <span className="font-bold text-xs text-[#1B315B] group-hover:text-[#C5A059]">Vision & Mission</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
               </Link>
               <Link

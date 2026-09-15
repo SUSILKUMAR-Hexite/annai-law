@@ -43,7 +43,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
           <nav className="hidden xl:flex items-center gap-1 2xl:gap-2 text-[11px] xl:text-xs 2xl:text-[13px] font-bold text-[#1B315B] ml-2 2xl:ml-4 shrink-0">
             <Link
               href="/"
-              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
+              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated"
             >
               Home
             </Link>
@@ -54,11 +54,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               onMouseEnter={() => setActiveDropdown("about")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated">
                 About <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "about" && (
-                <div className="absolute top-full left-0 w-60 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 w-60 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 nav-dropdown-animate">
                   <Link
                     href="/about/college-profile"
                     onClick={closeAll}
@@ -81,11 +81,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
                     Management
                   </Link>
                   <Link
-                    href="/about/principal-message"
+                    href="/about/chairman-message"
                     onClick={closeAll}
                     className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
                   >
-                    Principal's Message
+                    Chairman&apos;s Message
                   </Link>
                   <Link
                     href="/about/recognition-affiliation"
@@ -104,11 +104,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               onMouseEnter={() => setActiveDropdown("academics")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated">
                 Academics <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "academics" && (
-                <div className="absolute top-full left-0 w-52 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 w-52 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 nav-dropdown-animate">
                   <Link
                     href="/courses"
                     onClick={closeAll}
@@ -140,11 +140,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               onMouseEnter={() => setActiveDropdown("admissions")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated">
                 Admissions <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "admissions" && (
-                <div className="absolute top-full left-0 w-56 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 w-56 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 nav-dropdown-animate">
                   <Link
                     href="/admissions/eligibility"
                     onClick={closeAll}
@@ -190,11 +190,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               onMouseEnter={() => setActiveDropdown("campus")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated">
                 Campus <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "campus" && (
-                <div className="absolute top-full left-0 w-48 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 w-48 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 nav-dropdown-animate">
                   <Link
                     href="/campus/library"
                     onClick={closeAll}
@@ -240,11 +240,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               onMouseEnter={() => setActiveDropdown("studentLife")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated">
                 Student Life <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "studentLife" && (
-                <div className="absolute top-full left-0 w-52 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 w-52 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 nav-dropdown-animate">
                   <Link
                     href="/student-life/clubs"
                     onClick={closeAll}
@@ -269,11 +269,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               onMouseEnter={() => setActiveDropdown("news")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap">
+              <button className="flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated">
                 News & Events <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
               {activeDropdown === "news" && (
-                <div className="absolute top-full left-0 w-44 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 w-44 bg-white border border-[#E5E0D8] rounded-xl shadow-xl py-2 nav-dropdown-animate">
                   <Link
                     href="/news"
                     onClick={closeAll}
@@ -295,7 +295,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
             {/* Blog Direct Link */}
             <Link
               href="/blog"
-              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
+              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated"
             >
               Blog
             </Link>
@@ -303,7 +303,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
             {/* Contact Direct Link */}
             <Link
               href="/contact"
-              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap"
+              className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated"
             >
               Contact
             </Link>
@@ -356,7 +356,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               <Link href="/about/college-profile" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">College Profile</Link>
               <Link href="/about/vision-mission" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Vision & Mission</Link>
               <Link href="/about/management" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Management</Link>
-              <Link href="/about/principal-message" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Principal's Message</Link>
+              <Link href="/about/chairman-message" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Chairman&apos;s Message</Link>
               <Link href="/about/recognition-affiliation" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Recognition & Affiliation</Link>
             </div>
           </div>

@@ -29,7 +29,6 @@ export default function Home() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [activeCampusFilter, setActiveCampusFilter] = useState("All");
 
   // Dynamic Live State loaded from Server APIs (initialized with DEFAULT_CMS_DATA.site for zero-flicker render)
   const [siteData, setSiteData] = useState<any>(DEFAULT_CMS_DATA.site);
@@ -102,10 +101,7 @@ export default function Home() {
     fetchAllCmsData();
   }, []);
 
-  const filteredGallery =
-    activeCampusFilter === "All"
-      ? galleryData
-      : galleryData.filter((item) => item.category === activeCampusFilter);
+
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
@@ -485,27 +481,9 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 reveal-fade-up delay-100">
-            {["All", "Campus", "Library", "Moot Court", "Classrooms", "Events", "Student Activities"].map(
-              (cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCampusFilter(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition ${activeCampusFilter === cat
-                    ? "bg-[#1B315B] text-white shadow"
-                    : "bg-white text-[#64748B] border border-[#E5E0D8] hover:text-[#1B315B]"
-                    }`}
-                >
-                  {cat}
-                </button>
-              )
-            )}
-          </div>
-
           {/* Gallery Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger">
-            {filteredGallery.map((item, idx) => (
+            {galleryData.map((item, idx) => (
               <div
                 key={idx}
                 className="bg-white rounded-xl overflow-hidden border border-[#E5E0D8] shadow-sm group hover:border-[#C5A059] hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 flex flex-col justify-between reveal-scale"

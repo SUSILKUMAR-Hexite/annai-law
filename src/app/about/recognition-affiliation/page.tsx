@@ -8,7 +8,7 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
-import { Landmark, Scale, GraduationCap, ChevronRight, Info } from "lucide-react";
+import { Landmark, Scale, ChevronRight, Info } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
 
 export default function RecognitionAffiliationPage() {
@@ -27,7 +27,7 @@ export default function RecognitionAffiliationPage() {
       <SubpageHeaderBanner
         category="About Annai College of Law"
         title={data.title || "Approvals & Affiliations"}
-        subtitle={data.subtitle || "Recognized and approved by apex legal and higher education authorities in India."}
+        subtitle={data.subtitle || "Approved and affiliated with apex statutory legal and state university authorities in India."}
       />
 
       <section className="py-14 sm:py-20 bg-[#F8F6F0] flex-grow">
@@ -48,7 +48,7 @@ export default function RecognitionAffiliationPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* 1. University Affiliation */}
             <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
               <div className="space-y-5">
@@ -121,41 +121,6 @@ export default function RecognitionAffiliationPage() {
               </div>
             </div>
 
-            {/* 3. UGC Recognition */}
-            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
-              <div className="space-y-5">
-                <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
-                  <GraduationCap className="w-8 h-8" />
-                </div>
-                <h3 className="font-bold text-xl sm:text-2xl text-[#1B315B] font-serif leading-snug">
-                  Recognized under 2(f) &amp; 12(B) of UGC Act
-                </h3>
-                <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                  Officially recognized under Section 2(f) and Section 12(B) of the University Grants Commission (UGC) Act, 1956, Ministry of Education, Government of India.
-                </p>
-
-                <ul className="space-y-2.5 pt-2 text-xs sm:text-sm text-[#64748B]">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
-                    <span>UGC Act 1956 Statutory Recognition</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
-                    <span>Central Higher Education Standards</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
-                    <span>Eligible for Central Scholarships &amp; Grants</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-5 border-t border-[#E5E0D8] flex items-center justify-between">
-                <span className="text-xs sm:text-sm font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
-                  Central Higher Education Status
-                </span>
-              </div>
-            </div>
           </div>
 
           {data.notice && typeof data.notice === "string" && data.notice.trim() !== "" && !data.notice.startsWith("[") && (

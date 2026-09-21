@@ -100,7 +100,7 @@ export default function TermsPage() {
               </p>
               <p>
                 <strong>Withdrawal and Refund:</strong> Fee refund requests upon voluntary withdrawal of admission are governed 
-                by University guidelines and applicable UGC / statutory norms as notified in the admission prospectus.
+                by University guidelines and applicable statutory norms as notified in the admission prospectus.
               </p>
             </div>
           </div>

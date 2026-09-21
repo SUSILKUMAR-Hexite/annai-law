@@ -66,7 +66,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "content": "Annai College of Law is committed to creating competent, ethical and socially responsible legal professionals. We blend academic excellence with practical training, legal research and professional ethics to shape the leaders of tomorrow.",
       "locationText": "Kumbakonam, Thanjavur District, Tamil Nadu, India.",
       "keyOfferings": "Academic Excellence, Practical Training, Legal Research, and Social Justice & Ethical Values.",
-      "notice": "Affiliated to Tamil Nadu Dr. Ambedkar Law University | Approved by Bar Council of India | Recognized under 2(f) & 12(B) of UGC Act."
+      "notice": ""
     },
     "visionMission": {
       "badge": "Institutional Foundation",
@@ -118,7 +118,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         {
           "title": "Disciplinary & Grievance Redressal Committee",
           "badge": "Ethics & Student Welfare",
-          "desc": "Upholds the highest standards of professional courtroom decorum, student safety, campus harmony, and zero-tolerance anti-ragging compliance mandated by UGC and Bar Council of India guidelines."
+          "desc": "Upholds the highest standards of professional courtroom decorum, student safety, campus harmony, and zero-tolerance anti-ragging compliance mandated by Bar Council of India and State University guidelines."
         },
         {
           "title": "Internal Quality Assurance Cell (IQAC)",
@@ -143,7 +143,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         },
         {
           "title": "Statutory Regulatory Excellence",
-          "desc": "Maintaining seamless alignment with the Bar Council of India, Tamil Nadu Dr. Ambedkar Law University, and UGC norms."
+          "desc": "Maintaining seamless alignment with the Bar Council of India and Tamil Nadu Dr. Ambedkar Law University norms."
         }
       ],
       "statutoryHeading": "Statutory Governance & Regulatory Affiliation",
@@ -177,10 +177,9 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "recognition": {
       "badge": "Statutory Accreditations",
       "title": "Approvals & Affiliations",
-      "subtitle": "Recognized and approved by apex legal and higher education authorities in India.",
+      "subtitle": "Approved and affiliated with apex statutory legal and state university authorities in India.",
       "barCouncil": "Approved by Bar Council of India (BCI)",
       "university": "Affiliated to Tamil Nadu Dr. Ambedkar Law University",
-      "ugc": "Recognized under 2(f) & 12(B) of UGC Act",
       "notice": ""
     }
   },

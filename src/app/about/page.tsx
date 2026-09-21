@@ -11,7 +11,6 @@ import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import {
   Landmark,
   Scale,
-  GraduationCap,
   BookOpen,
   Feather,
   Users,
@@ -186,7 +185,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 max-w-4xl mx-auto">
               <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
                 <div className="space-y-3 flex flex-col items-center">
                   <div className="w-16 h-16 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
@@ -218,23 +217,6 @@ export default function AboutPage() {
                 </div>
                 <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
                   Statutory Body
-                </span>
-              </div>
-
-              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
-                <div className="space-y-3 flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
-                    <GraduationCap className="w-8 h-8" />
-                  </div>
-                  <h4 className="text-base sm:text-lg font-bold font-serif text-[#1B315B]">
-                    Recognized under 2(f) &amp; 12(B) of UGC Act
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                    University Grants Commission, New Delhi, ensuring central higher education standards.
-                  </p>
-                </div>
-                <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
-                  Central UGC Status
                 </span>
               </div>
             </div>

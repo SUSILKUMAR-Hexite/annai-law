@@ -38,7 +38,6 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
             <div className="pt-2 flex flex-wrap gap-2 text-[10px] text-amber-300/80 font-medium">
               <span>• Affiliated to TNDALU</span>
               <span>• Approved by BCI</span>
-              <span>• UGC 2(f) & 12(B)</span>
             </div>
           </div>
 

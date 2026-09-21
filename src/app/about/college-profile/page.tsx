@@ -11,7 +11,6 @@ import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import {
   Landmark,
   Scale,
-  GraduationCap,
   BookOpen,
   Feather,
   Users,
@@ -133,7 +132,7 @@ export default function CollegeProfilePage() {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
               <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center space-y-3 flex flex-col items-center justify-between hover:border-[#C5A059] transition group">
                 <div className="w-14 h-14 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
                   <Landmark className="w-7 h-7" />
@@ -155,18 +154,6 @@ export default function CollegeProfilePage() {
                     Approved by Bar Council of India
                   </p>
                   <p className="text-xs text-[#64748B]">Statutory Professional Body, New Delhi</p>
-                </div>
-              </div>
-
-              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center space-y-3 flex flex-col items-center justify-between hover:border-[#C5A059] transition group">
-                <div className="w-14 h-14 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
-                  <GraduationCap className="w-7 h-7" />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-sm sm:text-base font-bold font-serif text-[#1B315B]">
-                    Recognized under 2(f) &amp; 12(B) of UGC Act
-                  </p>
-                  <p className="text-xs text-[#64748B]">University Grants Commission, New Delhi</p>
                 </div>
               </div>
             </div>

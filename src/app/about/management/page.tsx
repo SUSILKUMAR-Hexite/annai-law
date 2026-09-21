@@ -44,7 +44,7 @@ export default function ManagementPage() {
     {
       title: "Disciplinary & Grievance Redressal Committee",
       badge: "Ethics & Student Welfare",
-      desc: "Upholds the highest standards of professional courtroom decorum, student safety, campus harmony, and zero-tolerance anti-ragging compliance mandated by UGC and Bar Council of India guidelines."
+      desc: "Upholds the highest standards of professional courtroom decorum, student safety, campus harmony, and zero-tolerance anti-ragging compliance mandated by Bar Council of India and State University guidelines."
     },
     {
       title: "Internal Quality Assurance Cell (IQAC)",
@@ -68,7 +68,7 @@ export default function ManagementPage() {
     },
     {
       title: "Statutory Regulatory Excellence",
-      desc: "Maintaining seamless alignment with the Bar Council of India, Tamil Nadu Dr. Ambedkar Law University, and UGC norms."
+      desc: "Maintaining seamless alignment with the Bar Council of India and Tamil Nadu Dr. Ambedkar Law University norms."
     }
   ];
 

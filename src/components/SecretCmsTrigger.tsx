@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import SecretAuthModal from "./SecretAuthModal";
 import SecretCmsModal from "./SecretCmsModal";
-import { Settings, LogOut, ShieldAlert } from "lucide-react";
+import { Settings, LogOut } from "lucide-react";
 
 interface SecretCmsTriggerProps {
   onContentUpdated?: () => void;
@@ -13,6 +13,23 @@ export default function SecretCmsTrigger({ onContentUpdated }: SecretCmsTriggerP
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [cmsModalOpen, setCmsModalOpen] = useState(false);
   const [credentials, setCredentials] = useState<{ key: string; pin: string } | null>(null);
+
+  const handleLock = useCallback(() => {
+    setCredentials(null);
+    sessionStorage.removeItem("annai_cms_key");
+    sessionStorage.removeItem("annai_cms_pin");
+    setCmsModalOpen(false);
+  }, []);
+
+  const handleAuthSuccess = (creds: { key: string; pin: string }) => {
+    setCredentials(creds);
+    setCmsModalOpen(true);
+  };
+
+  const handleCloseCmsModal = () => {
+    // Automatically lock session on close for high security
+    handleLock();
+  };
 
   // Keyboard shortcut listener: Ctrl + Shift + K
   useEffect(() => {
@@ -34,24 +51,7 @@ export default function SecretCmsTrigger({ onContentUpdated }: SecretCmsTriggerP
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [credentials, cmsModalOpen]);
-
-  const handleAuthSuccess = (creds: { key: string; pin: string }) => {
-    setCredentials(creds);
-    setCmsModalOpen(true);
-  };
-
-  const handleLock = () => {
-    setCredentials(null);
-    sessionStorage.removeItem("annai_cms_key");
-    sessionStorage.removeItem("annai_cms_pin");
-    setCmsModalOpen(false);
-  };
-
-  const handleCloseCmsModal = () => {
-    // Automatically lock session on close for high security
-    handleLock();
-  };
+  }, [credentials, cmsModalOpen, handleLock]);
 
   return (
     <>

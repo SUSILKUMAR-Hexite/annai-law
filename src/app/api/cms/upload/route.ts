@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
-
-const SECRET_KEY = "annai2026";
-const SECRET_PIN = "9000";
+import { verifyCmsCredentials } from "@/lib/cmsAuth";
 
 export async function POST(request: Request) {
   try {
@@ -12,7 +10,7 @@ export async function POST(request: Request) {
     const pin = formData.get("pin") as string;
     const file = formData.get("file") as File;
 
-    if (key !== SECRET_KEY || pin !== SECRET_PIN) {
+    if (!verifyCmsCredentials(key, pin)) {
       return NextResponse.json(
         { success: false, message: "Unauthorized: Invalid Secret Key or PIN" },
         { status: 401 }

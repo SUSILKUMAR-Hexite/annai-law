@@ -68,10 +68,6 @@ export default function SecretCmsModal({
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const [applications, setApplications] = useState<any[]>([]);
-  const [enquiries, setEnquiries] = useState<any[]>([]);
-  const [appSearch, setAppSearch] = useState("");
-  const [enquirySearch, setEnquirySearch] = useState("");
 
   const getBackendSection = (secId: string) => {
     if (secId === "pages_about") return "about";
@@ -94,40 +90,6 @@ export default function SecretCmsModal({
     setLoading(true);
     setMessage(null);
 
-    if (sec === "applications_view") {
-      try {
-        const res = await fetch("/api/apply");
-        const data = await res.json();
-        if (data.success) {
-          setApplications(data.data || []);
-        } else {
-          setMessage({ type: "error", text: data.message || "Failed to load applications" });
-        }
-      } catch (err) {
-        setMessage({ type: "error", text: "Error loading applications" });
-      } finally {
-        setLoading(false);
-      }
-      return;
-    }
-
-    if (sec === "enquiries_view") {
-      try {
-        const res = await fetch("/api/enquiry");
-        const data = await res.json();
-        if (data.success) {
-          setEnquiries(data.data || []);
-        } else {
-          setMessage({ type: "error", text: data.message || "Failed to load enquiries" });
-        }
-      } catch (err) {
-        setMessage({ type: "error", text: "Error loading enquiries" });
-      } finally {
-        setLoading(false);
-      }
-      return;
-    }
-
     const backendSec = getBackendSection(sec);
     try {
       const res = await fetch(`/api/cms?section=${backendSec}`);
@@ -142,55 +104,6 @@ export default function SecretCmsModal({
     } finally {
       setLoading(false);
     }
-  };
-
-  const downloadApplicationsCsv = () => {
-    if (applications.length === 0) return;
-    const headers = ["Ref ID", "Full Name", "Phone", "Email", "Target Programme", "Qualification", "Percentage", "City", "Status", "Date Submitted"];
-    const rows = applications.map((app) => [
-      `"${app.refId || ""}"`,
-      `"${(app.fullName || "").replace(/"/g, '""')}"`,
-      `"${(app.phone || "").replace(/"/g, '""')}"`,
-      `"${(app.email || "").replace(/"/g, '""')}"`,
-      `"${(app.course || "").replace(/"/g, '""')}"`,
-      `"${(app.qualification || "").replace(/"/g, '""')}"`,
-      `"${(app.percentage || "").replace(/"/g, '""')}"`,
-      `"${(app.city || "").replace(/"/g, '""')}"`,
-      `"${(app.status || "").replace(/"/g, '""')}"`,
-      `"${new Date(app.createdAt).toLocaleString("en-IN")}"`,
-    ]);
-
-    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `admission_applications_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const downloadEnquiriesCsv = () => {
-    if (enquiries.length === 0) return;
-    const headers = ["Name", "Phone", "Email", "Subject", "Message", "Status", "Date Submitted"];
-    const rows = enquiries.map((enq) => [
-      `"${(enq.name || "").replace(/"/g, '""')}"`,
-      `"${(enq.phone || "").replace(/"/g, '""')}"`,
-      `"${(enq.email || "").replace(/"/g, '""')}"`,
-      `"${(enq.subject || "").replace(/"/g, '""')}"`,
-      `"${(enq.message || "").replace(/"/g, '""').replace(/\n/g, " ")}"`,
-      `"${(enq.status || "").replace(/"/g, '""')}"`,
-      `"${new Date(enq.createdAt).toLocaleString("en-IN")}"`,
-    ]);
-
-    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `contact_enquiries_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
   };
 
   const handleSaveSection = async () => {
@@ -270,21 +183,6 @@ export default function SecretCmsModal({
     desc: string;
     subTabs?: { id: string; label: string }[];
   }
-
-  const VIEW_SECTIONS: CmsSectionItem[] = [
-    {
-      id: "applications_view",
-      title: "📝 Online Admission Applications",
-      icon: UserCheck,
-      desc: "View candidate online admission form submissions.",
-    },
-    {
-      id: "enquiries_view",
-      title: "📩 Contact & General Enquiries",
-      icon: Mail,
-      desc: "View visitor contact messages and general enquiries.",
-    },
-  ];
 
   const EDIT_SECTIONS: CmsSectionItem[] = [
     {
@@ -391,7 +289,7 @@ export default function SecretCmsModal({
     },
   ];
 
-  const SECTIONS = [...VIEW_SECTIONS, ...EDIT_SECTIONS];
+  const SECTIONS = EDIT_SECTIONS;
 
   const currentSectionMeta = SECTIONS.find((s) => s.id === selectedSection);
 
@@ -536,183 +434,6 @@ export default function SecretCmsModal({
                       {tab.label}
                     </button>
                   ))}
-                </div>
-              )}
-
-              {/* 0. ONLINE ADMISSION APPLICATIONS VIEW (DATABASE) */}
-              {selectedSection === "applications_view" && (
-                <div className="space-y-6 bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
-                    <div>
-                      <h3 className="font-bold text-lg font-serif text-[#1B315B] flex items-center gap-2">
-                        <UserCheck className="w-5 h-5 text-[#C5A059]" />
-                        Student Online Admission Applications
-                      </h3>
-                      <p className="text-xs text-[#64748B]">
-                        Live student applications ({applications.length} total entries).
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 w-full sm:w-auto">
-                      <div className="relative flex-1 sm:w-64">
-                        <input
-                          type="text"
-                          placeholder="Search applicant name, phone, refId..."
-                          value={appSearch}
-                          onChange={(e) => setAppSearch(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2 text-xs border border-[#E5E0D8] rounded-xl bg-[#FAF8F5] focus:outline-none focus:border-[#C5A059]"
-                        />
-                        <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-2.5" />
-                      </div>
-                      <button
-                        onClick={downloadApplicationsCsv}
-                        disabled={applications.length === 0}
-                        className="px-3.5 py-2 bg-[#C5A059] hover:bg-[#b38f4d] disabled:opacity-50 text-white rounded-xl font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition shrink-0 cursor-pointer"
-                        title="Export Applications to CSV"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        Download CSV
-                      </button>
-                    </div>
-                  </div>
-
-                  {applications.length === 0 ? (
-                    <div className="text-center py-12 text-[#64748B] space-y-2">
-                      <p className="font-bold text-sm">No Admission Applications Found</p>
-                      <p className="text-xs">When candidates submit forms via the site modal, they will display here in real-time.</p>
-                    </div>
-                  ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs border-collapse">
-                        <thead>
-                          <tr className="bg-[#1B315B] text-white">
-                            <th className="p-3 font-bold rounded-tl-lg">Ref ID</th>
-                            <th className="p-3 font-bold">Applicant Name</th>
-                            <th className="p-3 font-bold">Mobile & Email</th>
-                            <th className="p-3 font-bold">Target Programme</th>
-                            <th className="p-3 font-bold">Qualification & Marks</th>
-                            <th className="p-3 font-bold">City</th>
-                            <th className="p-3 font-bold rounded-tr-lg">Submitted Date</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#E5E0D8]">
-                          {applications
-                            .filter((app) =>
-                              appSearch === ""
-                                ? true
-                                : (app.fullName + app.phone + app.email + app.refId + app.course)
-                                  .toLowerCase()
-                                  .includes(appSearch.toLowerCase())
-                            )
-                            .map((app) => (
-                              <tr key={app.id} className="hover:bg-[#FAF8F5]">
-                                <td className="p-3 font-mono font-bold text-[#C5A059]">{app.refId}</td>
-                                <td className="p-3 font-bold text-[#1B315B]">{app.fullName}</td>
-                                <td className="p-3">
-                                  <div className="font-semibold text-[#1B315B]">{app.phone}</div>
-                                  <div className="text-[11px] text-[#64748B]">{app.email}</div>
-                                </td>
-                                <td className="p-3 font-medium text-[#1B315B]">{app.course}</td>
-                                <td className="p-3">
-                                  <div className="font-semibold text-[#1B315B]">{app.percentage}</div>
-                                  <div className="text-[11px] text-[#64748B]">{app.qualification}</div>
-                                </td>
-                                <td className="p-3 font-medium">{app.city}</td>
-                                <td className="p-3 text-[#64748B] text-[11px]">
-                                  {new Date(app.createdAt).toLocaleDateString("en-IN", {
-                                    day: "numeric",
-                                    month: "short",
-                                    year: "numeric",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })}
-                                </td>
-                              </tr>
-                            ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* 0B. CONTACT & GENERAL ENQUIRIES VIEW (DATABASE) */}
-              {selectedSection === "enquiries_view" && (
-                <div className="space-y-6 bg-white p-6 rounded-xl border border-[#E5E0D8] shadow-sm">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
-                    <div>
-                      <h3 className="font-bold text-lg font-serif text-[#1B315B] flex items-center gap-2">
-                        <Mail className="w-5 h-5 text-[#C5A059]" />
-                        Contact & Visitor Enquiries
-                      </h3>
-                      <p className="text-xs text-[#64748B]">
-                        General contact messages and questions ({enquiries.length} total entries).
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 w-full sm:w-auto">
-                      <div className="relative flex-1 sm:w-64">
-                        <input
-                          type="text"
-                          placeholder="Search name, email, message..."
-                          value={enquirySearch}
-                          onChange={(e) => setEnquirySearch(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2 text-xs border border-[#E5E0D8] rounded-xl bg-[#FAF8F5] focus:outline-none focus:border-[#C5A059]"
-                        />
-                        <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-2.5" />
-                      </div>
-                      <button
-                        onClick={downloadEnquiriesCsv}
-                        disabled={enquiries.length === 0}
-                        className="px-3.5 py-2 bg-[#C5A059] hover:bg-[#b38f4d] disabled:opacity-50 text-white rounded-xl font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition shrink-0 cursor-pointer"
-                        title="Export Enquiries to CSV"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        Download CSV
-                      </button>
-                    </div>
-                  </div>
-
-                  {enquiries.length === 0 ? (
-                    <div className="text-center py-12 text-[#64748B] space-y-2">
-                      <p className="font-bold text-sm">No Contact Enquiries Found</p>
-                      <p className="text-xs">When visitors submit messages via the contact page form, they will appear here.</p>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {enquiries
-                        .filter((enq) =>
-                          enquirySearch === ""
-                            ? true
-                            : (enq.name + enq.phone + enq.email + enq.subject + enq.message)
-                              .toLowerCase()
-                              .includes(enquirySearch.toLowerCase())
-                        )
-                        .map((enq) => (
-                          <div key={enq.id} className="p-4 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] space-y-2">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D8] pb-2">
-                              <div>
-                                <span className="font-bold text-sm text-[#1B315B]">{enq.name}</span>
-                                <span className="text-xs text-[#64748B] ml-2">({enq.phone} • {enq.email})</span>
-                              </div>
-                              <span className="text-[11px] text-[#64748B]">
-                                {new Date(enq.createdAt).toLocaleDateString("en-IN", {
-                                  day: "numeric",
-                                  month: "short",
-                                  year: "numeric",
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                })}
-                              </span>
-                            </div>
-                            <div>
-                              <span className="text-xs font-bold text-[#C5A059] block">Subject: {enq.subject}</span>
-                              <p className="text-xs text-[#1B315B] mt-1 leading-relaxed bg-white p-3 rounded-lg border border-[#E5E0D8]">
-                                "{enq.message}"
-                              </p>
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-                  )}
                 </div>
               )}
 
@@ -3099,23 +2820,14 @@ export default function SecretCmsModal({
               ← Back to Section Dashboard
             </button>
 
-            {["applications_view", "enquiries_view"].includes(selectedSection) ? (
-              <button
-                onClick={() => fetchSectionData(selectedSection)}
-                className="gold-btn px-6 py-2.5 rounded font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg"
-              >
-                🔄 Refresh Records
-              </button>
-            ) : (
-              <button
-                onClick={handleSaveSection}
-                disabled={saving}
-                className="gold-btn px-6 py-2.5 rounded font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg"
-              >
-                <Save className="w-4 h-4" />
-                {saving ? "Saving..." : "Save Live Updates"}
-              </button>
-            )}
+            <button
+              onClick={handleSaveSection}
+              disabled={saving}
+              className="gold-btn px-6 py-2.5 rounded font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg"
+            >
+              <Save className="w-4 h-4" />
+              {saving ? "Saving..." : "Save Live Updates"}
+            </button>
           </div>
         )}
       </div>

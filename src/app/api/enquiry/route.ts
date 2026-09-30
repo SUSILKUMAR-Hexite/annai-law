@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, phone, email, subject, message } = body || {};
+    const { name, phone, email, message } = body || {};
 
     if (!name || !phone || !email || !message) {
       return NextResponse.json(
@@ -15,21 +14,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const enquiry = await (prisma as any).contactEnquiry.create({
-      data: {
-        name,
-        phone,
-        email,
-        subject: subject || "General Admission Enquiry",
-        message,
-        status: "UNREAD",
-      },
-    });
-
+    // No PII is stored in the database. Returns immediate confirmation to visitor.
     return NextResponse.json({
       success: true,
-      message: "Enquiry submitted successfully! Our desk will contact you soon.",
-      enquiry,
+      message: "Enquiry submitted successfully! Our help desk will contact you soon.",
     });
   } catch (error: any) {
     console.error("Enquiry API error:", error);
@@ -41,15 +29,9 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  try {
-    const enquiries = await (prisma as any).contactEnquiry.findMany({
-      orderBy: { createdAt: "desc" },
-    });
-    return NextResponse.json({ success: true, count: enquiries.length, data: enquiries });
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, message: error?.message || "Failed to fetch enquiries" },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json({
+    success: true,
+    message: "Enquiry data storage on website database is disabled for privacy.",
+    data: [],
+  });
 }

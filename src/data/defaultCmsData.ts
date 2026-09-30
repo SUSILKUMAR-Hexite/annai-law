@@ -143,7 +143,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         },
         {
           "title": "Statutory Regulatory Excellence",
-          "desc": "Maintaining seamless alignment with the Bar Council of India and Tamil Nadu Dr. Ambedkar Law University norms."
+          "desc": "Maintaining seamless alignment with the Bar Council of India, Tamil Nadu Dr. Ambedkar Law University norms."
         }
       ],
       "statutoryHeading": "Statutory Governance & Regulatory Affiliation",
@@ -177,7 +177,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     "recognition": {
       "badge": "Statutory Accreditations",
       "title": "Approvals & Affiliations",
-      "subtitle": "Approved and affiliated with apex statutory legal and state university authorities in India.",
+      "subtitle": "Recognized and approved by apex legal and higher education authorities in India.",
       "barCouncil": "Approved by Bar Council of India (BCI)",
       "university": "Affiliated to Tamil Nadu Dr. Ambedkar Law University",
       "notice": ""

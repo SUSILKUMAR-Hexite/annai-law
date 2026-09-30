@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
+import { verifyCmsCredentials } from "@/lib/cmsAuth";
 
 export const dynamic = "force-dynamic";
-
-const SECRET_KEY = "annai2026";
-const SECRET_PIN = "9000";
 
 const NO_CACHE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
@@ -82,7 +80,7 @@ export async function POST(request: Request) {
 
     const { key, pin, section, data } = body || {};
 
-    if (key !== SECRET_KEY || pin !== SECRET_PIN) {
+    if (!verifyCmsCredentials(key, pin)) {
       return NextResponse.json(
         { success: false, message: "Unauthorized: Invalid Secret Key or PIN" },
         { status: 401 }

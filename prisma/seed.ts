@@ -1,55 +1,28 @@
 import { PrismaClient } from "@prisma/client";
-import fs from "fs";
-import path from "path";
+import { DEFAULT_CMS_DATA } from "../src/data/defaultCmsData";
 
 const prisma = new PrismaClient();
 
-const SECTIONS = [
-  "site",
-  "about",
-  "academics",
-  "admissions",
-  "campus",
-  "student_life",
-  "programmes",
-  "blogs",
-  "news",
-  "events",
-  "gallery",
-  "faqs",
-  "pages",
-];
-
 async function main() {
-  console.log("Seeding CMS Content into Database...");
+  console.log("Seeding CMS content into database...");
+  const sections = Object.keys(DEFAULT_CMS_DATA);
 
-  const dataDir = path.join(process.cwd(), "src", "data");
-
-  for (const section of SECTIONS) {
-    const filePath = path.join(dataDir, `${section}.json`);
-    if (fs.existsSync(filePath)) {
-      const fileContent = fs.readFileSync(filePath, "utf-8");
-      const jsonData = JSON.parse(fileContent);
-
-      await prisma.cmsContent.upsert({
-        where: { section },
-        update: { data: JSON.stringify(jsonData) },
-        create: {
-          section,
-          data: JSON.stringify(jsonData),
-        },
-      });
-
-      console.log(`✓ Seeded section: ${section}`);
-    }
+  for (const section of sections) {
+    const data = JSON.stringify(DEFAULT_CMS_DATA[section]);
+    await prisma.cmsContent.upsert({
+      where: { section },
+      update: { data },
+      create: { section, data },
+    });
+    console.log(`✓ Seeded section: ${section}`);
   }
 
-  console.log("Database seeding completed successfully!");
+  console.log(`Successfully populated ${sections.length} CMS sections into database!`);
 }
 
 main()
   .catch((e) => {
-    console.error("Seeding error:", e);
+    console.error("Seed error:", e);
     process.exit(1);
   })
   .finally(async () => {

@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
-
-const SECRET_KEY = "annai2026";
-const SECRET_PIN = "9000";
+import { verifyCmsCredentials } from "@/lib/cmsAuth";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { key, pin } = body;
 
-    if (key === SECRET_KEY && pin === SECRET_PIN) {
+    if (verifyCmsCredentials(key, pin)) {
       return NextResponse.json({
         success: true,
         message: "Authenticated successfully",

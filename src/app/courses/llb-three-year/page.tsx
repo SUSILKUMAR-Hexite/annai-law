@@ -9,18 +9,26 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { CheckCircle2, Clock, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function LlbThreeYearPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const rawProgrammes = useCmsData<any[]>("programmes", []);
+  const prog = rawProgrammes?.find(
+    (p: any) => p.id === "llb-three-year" || p.slug === "/courses/llb-three-year"
+  ) || {};
 
-  const programHighlights = [
-    "Integrated curriculum with theory and practical exposure",
-    "Regular moot court, seminars and workshops",
-    "Internship and field visit opportunities",
-    "Focus on research, legal writing and advocacy skills",
-    "Student mentoring and career guidance"
-  ];
+  const programHighlights: string[] =
+    prog.programHighlights && Array.isArray(prog.programHighlights) && prog.programHighlights.length > 0
+      ? (prog.programHighlights as string[])
+      : [
+          "Integrated curriculum with theory and practical exposure",
+          "Regular moot court, seminars and workshops",
+          "Internship and field visit opportunities",
+          "Focus on research, legal writing and advocacy skills",
+          "Student mentoring and career guidance",
+        ];
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
@@ -30,9 +38,12 @@ export default function LlbThreeYearPage() {
       />
 
       <SubpageHeaderBanner
-        category="3-Year Graduate Degree"
-        title="LL.B.,"
-        subtitle="Designed for university graduates holding a bachelor's degree seeking entry into advocacy, litigation, corporate counsel, and judicial services."
+        category={prog.category || "3-Year Graduate Degree"}
+        title={prog.title || "LL.B.,"}
+        subtitle={
+          prog.description ||
+          "Designed for university graduates holding a bachelor's degree seeking entry into advocacy, litigation, corporate counsel, and judicial services."
+        }
       />
 
       <section className="py-16 bg-[#F8F6F0] flex-grow">
@@ -58,7 +69,7 @@ export default function LlbThreeYearPage() {
                 </h2>
               </div>
               <ul className="space-y-3.5 text-xs sm:text-sm text-[#1B315B]">
-                {programHighlights.map((hl, idx) => (
+                {programHighlights.map((hl: string, idx: number) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
                     <span className="leading-relaxed font-medium">{hl}</span>
@@ -87,15 +98,15 @@ export default function LlbThreeYearPage() {
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between py-1 border-b border-[#E5E0D8]/60">
                   <span className="text-[#64748B]">Course:</span>
-                  <span className="font-bold text-[#1B315B]">LL.B.,</span>
+                  <span className="font-bold text-[#1B315B]">{prog.course || prog.title || "LL.B.,"}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-[#E5E0D8]/60">
                   <span className="text-[#64748B]">Duration:</span>
-                  <span className="font-bold text-[#1B315B]">3 Years</span>
+                  <span className="font-bold text-[#1B315B]">{prog.duration || "3 Years"}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-[#E5E0D8]/60">
                   <span className="text-[#64748B]">Eligibility:</span>
-                  <span className="font-bold text-[#1B315B]">Any Degree from recognized University</span>
+                  <span className="font-bold text-[#1B315B]">{prog.eligibility || "Any Degree from recognized University"}</span>
                 </div>
               </div>
               <button

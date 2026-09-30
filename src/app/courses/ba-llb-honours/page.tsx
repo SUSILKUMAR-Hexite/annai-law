@@ -9,18 +9,26 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { CheckCircle2, Clock, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
+import { useCmsData } from "@/hooks/useCmsData";
 
 export default function BaLlbHonoursPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const rawProgrammes = useCmsData<any[]>("programmes", []);
+  const prog = rawProgrammes?.find(
+    (p: any) => p.id === "ba-llb-honours" || p.slug === "/courses/ba-llb-honours"
+  ) || {};
 
-  const programHighlights = [
-    "Integrated curriculum with theory and practical exposure",
-    "Regular moot court, seminars and workshops",
-    "Internship and field visit opportunities",
-    "Focus on research, legal writing and advocacy skills",
-    "Student mentoring and career guidance"
-  ];
+  const programHighlights: string[] =
+    prog.programHighlights && Array.isArray(prog.programHighlights) && prog.programHighlights.length > 0
+      ? (prog.programHighlights as string[])
+      : [
+          "Integrated curriculum with theory and practical exposure",
+          "Regular moot court, seminars and workshops",
+          "Internship and field visit opportunities",
+          "Focus on research, legal writing and advocacy skills",
+          "Student mentoring and career guidance",
+        ];
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] text-[#1B315B] flex flex-col font-sans">
@@ -30,9 +38,12 @@ export default function BaLlbHonoursPage() {
       />
 
       <SubpageHeaderBanner
-        category="5-Year Integrated Degree"
-        title="B.A.LL.B.,"
-        subtitle="A comprehensive five-year integrated undergraduate law programme combining humanities and social sciences with core legal subjects and practical advocacy training."
+        category={prog.category || "5-Year Integrated Degree"}
+        title={prog.title || "B.A.LL.B.,"}
+        subtitle={
+          prog.description ||
+          "A comprehensive five-year integrated undergraduate law programme combining humanities and social sciences with core legal subjects and practical advocacy training."
+        }
       />
 
       <section className="py-16 bg-[#F8F6F0] flex-grow">
@@ -58,7 +69,7 @@ export default function BaLlbHonoursPage() {
                 </h2>
               </div>
               <ul className="space-y-3.5 text-xs sm:text-sm text-[#1B315B]">
-                {programHighlights.map((hl, idx) => (
+                {programHighlights.map((hl: string, idx: number) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
                     <span className="leading-relaxed font-medium">{hl}</span>
@@ -87,15 +98,15 @@ export default function BaLlbHonoursPage() {
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between py-1 border-b border-[#E5E0D8]/60">
                   <span className="text-[#64748B]">Course:</span>
-                  <span className="font-bold text-[#1B315B]">B.A.LL.B.,</span>
+                  <span className="font-bold text-[#1B315B]">{prog.course || prog.title || "B.A.LL.B.,"}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-[#E5E0D8]/60">
                   <span className="text-[#64748B]">Duration:</span>
-                  <span className="font-bold text-[#1B315B]">5 Years</span>
+                  <span className="font-bold text-[#1B315B]">{prog.duration || "5 Years"}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-[#E5E0D8]/60">
                   <span className="text-[#64748B]">Eligibility:</span>
-                  <span className="font-bold text-[#1B315B]">10+2 in any stream</span>
+                  <span className="font-bold text-[#1B315B]">{prog.eligibility || "10+2 in any stream"}</span>
                 </div>
               </div>
               <button

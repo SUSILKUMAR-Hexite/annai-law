@@ -102,7 +102,11 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
               <li><Link href="/about/vision-mission" className="hover:text-[#C5A059] transition">Vision & Mission</Link></li>
               <li><Link href="/about/management" className="hover:text-[#C5A059] transition">Management</Link></li>
               <li><Link href="/about/chairman-message" className="hover:text-[#C5A059] transition">Chairman&apos;s Message</Link></li>
+              <li><Link href="/about/principal-message" className="hover:text-[#C5A059] transition">Principal&apos;s Message</Link></li>
+              <li><Link href="/about/faculty" className="hover:text-[#C5A059] transition">Faculty Profiles</Link></li>
               <li><Link href="/about/recognition-affiliation" className="hover:text-[#C5A059] transition">Recognition & Affiliation</Link></li>
+              <li><Link href="/governance/committees" className="hover:text-[#C5A059] transition">Statutory Committees</Link></li>
+              <li><Link href="/public-information/rti" className="hover:text-[#C5A059] transition">RTI & Public Information</Link></li>
             </ul>
           </div>
 
@@ -113,6 +117,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
               <li><Link href="/courses" className="hover:text-[#C5A059] transition">Courses</Link></li>
               <li><Link href="/academics/research" className="hover:text-[#C5A059] transition">Research</Link></li>
               <li><Link href="/academics/academic-calendar" className="hover:text-[#C5A059] transition">Academic Calendar</Link></li>
+              <li><Link href="/academics/examinations" className="hover:text-[#C5A059] transition">Examinations & Results</Link></li>
             </ul>
           </div>
 

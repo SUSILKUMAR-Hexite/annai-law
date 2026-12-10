@@ -43,6 +43,7 @@ import {
   ChevronRight,
   Home,
 } from "lucide-react";
+import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
 
 interface SecretCmsModalProps {
   isOpen: boolean;
@@ -68,6 +69,7 @@ export default function SecretCmsModal({
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [uploadingEventIdx, setUploadingEventIdx] = useState<number | null>(null);
 
   const getBackendSection = (secId: string) => {
     if (secId === "pages_about") return "about";
@@ -95,6 +97,14 @@ export default function SecretCmsModal({
       const res = await fetch(`/api/cms?section=${backendSec}`);
       const data = await res.json();
       if (data.success) {
+        // Fill in sections added after the CMS data was first saved (e.g. the Principal's message).
+        if (backendSec === "about" && data.data) {
+          for (const k of ["principalDesk", "faculty"]) {
+            if (!data.data[k] && DEFAULT_CMS_DATA.about?.[k]) {
+              data.data = { ...data.data, [k]: structuredClone(DEFAULT_CMS_DATA.about[k]) };
+            }
+          }
+        }
         setSectionData(data.data);
       } else {
         setMessage({ type: "error", text: data.message || "Failed to load section data" });
@@ -176,6 +186,76 @@ export default function SecretCmsModal({
     }
   };
 
+  // Uploads one or more photos and appends them to an event's image list.
+  const uploadEventImages = async (e: React.ChangeEvent<HTMLInputElement>, eventIdx: number) => {
+    const input = e.target;
+    const files = Array.from(input.files || []);
+    if (files.length === 0) return;
+
+    setUploadingEventIdx(eventIdx);
+    const added: { src: string; caption: string }[] = [];
+    let failed = 0;
+
+    for (const file of files) {
+      const formData = new FormData();
+      formData.append("key", credentials.key);
+      formData.append("pin", credentials.pin);
+      formData.append("file", file);
+      try {
+        const res = await fetch("/api/cms/upload", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.success && data.url) {
+          added.push({ src: data.url, caption: file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") });
+        } else {
+          failed++;
+        }
+      } catch {
+        failed++;
+      }
+    }
+
+    if (added.length > 0) {
+      setSectionData((prev: any[]) =>
+        prev.map((ev, i) =>
+          i === eventIdx ? { ...ev, images: [...(Array.isArray(ev.images) ? ev.images : []), ...added] } : ev
+        )
+      );
+    }
+    setMessage(
+      failed === 0
+        ? { type: "success", text: `${added.length} image${added.length === 1 ? "" : "s"} uploaded. Remember to save.` }
+        : { type: "error", text: `${added.length} uploaded, ${failed} failed.` }
+    );
+    setUploadingEventIdx(null);
+    input.value = "";
+  };
+
+  const updateEventImages = (eventIdx: number, fn: (imgs: { src: string; caption?: string }[]) => { src: string; caption?: string }[]) => {
+    setSectionData((prev: any[]) =>
+      prev.map((ev, i) => (i === eventIdx ? { ...ev, images: fn(Array.isArray(ev.images) ? [...ev.images] : []) } : ev))
+    );
+  };
+
+  const updateEventField = (eventIdx: number, field: string, value: any) => {
+    setSectionData((prev: any[]) => prev.map((ev, i) => (i === eventIdx ? { ...ev, [field]: value } : ev)));
+  };
+
+  const updateEventList = <T,>(eventIdx: number, field: "speakers" | "highlights", fn: (items: T[]) => T[]) => {
+    setSectionData((prev: any[]) =>
+      prev.map((ev, i) => (i === eventIdx ? { ...ev, [field]: fn(Array.isArray(ev[field]) ? [...ev[field]] : []) } : ev))
+    );
+  };
+
+  const moveEvent = (eventIdx: number, dir: -1 | 1) => {
+    setSectionData((prev: any[]) => {
+      const target = eventIdx + dir;
+      if (target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      [next[eventIdx], next[target]] = [next[target], next[eventIdx]];
+      return next;
+    });
+  };
+
   interface CmsSectionItem {
     id: string;
     title: string;
@@ -195,12 +275,14 @@ export default function SecretCmsModal({
       id: "pages_about",
       title: "🏛️ About Us Pages",
       icon: Users,
-      desc: "College Profile, Vision & Mission, Management, Chairman's Message, Recognition.",
+      desc: "College Profile, Vision & Mission, Management, Chairman's & Principal's Messages, Faculty, Recognition.",
       subTabs: [
         { id: "collegeProfile", label: "College Profile" },
         { id: "visionMission", label: "Vision & Mission" },
         { id: "management", label: "Management" },
         { id: "principalMessage", label: "Chairman's Message" },
+        { id: "principalDesk", label: "Principal's Message" },
+        { id: "faculty", label: "Faculty Profiles" },
         { id: "recognition", label: "Recognition & Affiliation" },
       ],
     },
@@ -830,7 +912,7 @@ export default function SecretCmsModal({
                                         const sampleKeys = Object.keys(val[0] || {});
                                         const newObj: Record<string, string> = {};
                                         sampleKeys.forEach((k) => {
-                                          newObj[k] = `New ${k}`;
+                                          newObj[k] = /image|photo/i.test(k) ? "" : `New ${k}`;
                                         });
                                         const newList = [...val, newObj];
                                         setSectionData({
@@ -883,7 +965,51 @@ export default function SecretCmsModal({
                                                 <label className="text-[10px] font-bold text-[#64748B] block mb-0.5">
                                                   {subLabel}
                                                 </label>
-                                                {isLong ? (
+                                                {typeof subVal === "string" && /image|photo/i.test(subKey) ? (
+                                                  <div className="flex items-center gap-2">
+                                                    {subVal && !subVal.startsWith("New ") ? (
+                                                      <img
+                                                        src={subVal}
+                                                        alt=""
+                                                        className="w-10 h-12 object-cover rounded border border-[#E5E0D8] shrink-0 bg-white"
+                                                      />
+                                                    ) : null}
+                                                    <input
+                                                      type="text"
+                                                      value={subVal.startsWith("data:") ? "(embedded image)" : subVal}
+                                                      readOnly={subVal.startsWith("data:")}
+                                                      placeholder="/images/photo.jpg"
+                                                      onChange={(e) => {
+                                                        const newList = [...val];
+                                                        newList[itemIdx] = { ...newList[itemIdx], [subKey]: e.target.value };
+                                                        setSectionData({
+                                                          ...sectionData,
+                                                          [activeSubTab]: { ...sectionData[activeSubTab], [fieldKey]: newList },
+                                                        });
+                                                      }}
+                                                      className="flex-1 p-2 border border-[#E5E0D8] rounded bg-[#FAF8F5] text-xs"
+                                                    />
+                                                    <label className="px-2.5 py-1.5 bg-[#1B315B] text-[#C5A059] rounded text-[10px] font-bold cursor-pointer hover:bg-slate-800 shrink-0 flex items-center gap-1">
+                                                      <Upload className="w-3 h-3" /> Upload
+                                                      <input
+                                                        type="file"
+                                                        accept="image/*"
+                                                        className="hidden"
+                                                        onChange={(e) => {
+                                                          const tab = activeSubTab;
+                                                          handleFileUpload(e, (url) =>
+                                                            setSectionData((prev: any) => {
+                                                              const list = [...(prev?.[tab]?.[fieldKey] || [])];
+                                                              list[itemIdx] = { ...list[itemIdx], [subKey]: url };
+                                                              return { ...prev, [tab]: { ...prev[tab], [fieldKey]: list } };
+                                                            })
+                                                          );
+                                                          e.target.value = "";
+                                                        }}
+                                                      />
+                                                    </label>
+                                                  </div>
+                                                ) : isLong ? (
                                                   <textarea
                                                     rows={2}
                                                     value={Array.isArray(subVal) ? subVal.join(", ") : (subVal || "")}
@@ -2549,20 +2675,32 @@ export default function SecretCmsModal({
               {selectedSection === "events" && Array.isArray(sectionData) && (
                 <div className="space-y-6">
                   <div className="flex justify-between items-center">
-                    <h3 className="font-bold text-sm uppercase text-[#C5A059]">Upcoming Events</h3>
+                    <div>
+                      <h3 className="font-bold text-sm uppercase text-[#C5A059]">Events</h3>
+                      <p className="text-[10px] text-[#64748B]">
+                        Shown in this order on the website (newest first). The top 3 appear on the homepage.
+                      </p>
+                    </div>
                     <button
                       onClick={() =>
                         setSectionData([
-                          ...sectionData,
                           {
                             id: `event-${Date.now()}`,
-                            day: "15",
-                            month: "Sep",
+                            day: "",
+                            month: "",
+                            date: "",
+                            time: "",
                             category: "Seminar",
-                            title: "New College Seminar",
-                            description: "Event agenda and details...",
-                            location: "Annai College of Law campus",
+                            status: "Upcoming",
+                            title: "New Event",
+                            subtitle: "",
+                            description: "",
+                            location: "Annai College of Law, Kumbakonam",
+                            speakers: [],
+                            highlights: [],
+                            images: [],
                           },
+                          ...sectionData,
                         ])
                       }
                       className="gold-btn px-4 py-2 rounded text-xs font-bold inline-flex items-center gap-1"
@@ -2573,72 +2711,373 @@ export default function SecretCmsModal({
 
                   {sectionData.map((ev, idx) => (
                     <div key={ev.id || idx} className="bg-white p-6 rounded-xl border border-[#E5E0D8] space-y-4">
-                      <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-bold text-sm text-[#1B315B]">Event #{idx + 1}</span>
-                        <button
-                          onClick={() => {
-                            const updated = sectionData.filter((_, i) => i !== idx);
-                            setSectionData(updated);
-                          }}
-                          className="text-rose-600 text-xs font-bold inline-flex items-center gap-1"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" /> Delete
-                        </button>
+                      <div className="flex justify-between items-center border-b pb-2 gap-2">
+                        <span className="font-bold text-sm text-[#1B315B] truncate">
+                          Event #{idx + 1}
+                          {ev.title ? <span className="font-normal text-[#64748B]"> · {ev.title}</span> : null}
+                        </span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            title="Move up"
+                            disabled={idx === 0}
+                            onClick={() => moveEvent(idx, -1)}
+                            className="p-1 rounded border bg-white disabled:opacity-30"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            title="Move down"
+                            disabled={idx === sectionData.length - 1}
+                            onClick={() => moveEvent(idx, 1)}
+                            className="p-1 rounded border bg-white disabled:opacity-30"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => {
+                              if (!window.confirm(`Delete "${ev.title || "this event"}"?`)) return;
+                              setSectionData(sectionData.filter((_: any, i: number) => i !== idx));
+                            }}
+                            className="ml-2 text-rose-600 text-xs font-bold inline-flex items-center gap-1"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Delete
+                          </button>
+                        </div>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                        <div>
+                        <div className="md:col-span-2">
                           <label className="font-bold block mb-1">Title</label>
                           <input
                             type="text"
-                            value={ev.title}
-                            onChange={(e) => {
-                              const updated = [...sectionData];
-                              updated[idx].title = e.target.value;
-                              setSectionData(updated);
-                            }}
+                            value={ev.title || ""}
+                            onChange={(e) => updateEventField(idx, "title", e.target.value)}
                             className="w-full p-2 border rounded bg-[#FAF8F5]"
                           />
                         </div>
                         <div>
-                          <label className="font-bold block mb-1">Day Date (e.g. 15)</label>
+                          <label className="font-bold block mb-1">Status</label>
+                          <select
+                            value={ev.status || ""}
+                            onChange={(e) => updateEventField(idx, "status", e.target.value)}
+                            className="w-full p-2 border rounded bg-[#FAF8F5]"
+                          >
+                            <option value="">(none)</option>
+                            <option value="Upcoming">Upcoming</option>
+                            <option value="Ongoing">Ongoing</option>
+                            <option value="Completed">Completed</option>
+                          </select>
+                        </div>
+                        <div className="md:col-span-2">
+                          <label className="font-bold block mb-1">Subtitle</label>
                           <input
                             type="text"
-                            value={ev.day}
-                            onChange={(e) => {
-                              const updated = [...sectionData];
-                              updated[idx].day = e.target.value;
-                              setSectionData(updated);
-                            }}
+                            value={ev.subtitle || ""}
+                            placeholder="e.g. Constitutional law quiz and seminar"
+                            onChange={(e) => updateEventField(idx, "subtitle", e.target.value)}
                             className="w-full p-2 border rounded bg-[#FAF8F5]"
                           />
                         </div>
                         <div>
-                          <label className="font-bold block mb-1">Month Badge (e.g. Jun)</label>
+                          <label className="font-bold block mb-1">Category</label>
                           <input
                             type="text"
-                            value={ev.month}
-                            onChange={(e) => {
-                              const updated = [...sectionData];
-                              updated[idx].month = e.target.value;
-                              setSectionData(updated);
-                            }}
+                            value={ev.category || ""}
+                            placeholder="e.g. Guest Seminar"
+                            onChange={(e) => updateEventField(idx, "category", e.target.value)}
+                            className="w-full p-2 border rounded bg-[#FAF8F5]"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold block mb-1">Badge Day (e.g. 26 or 09–10)</label>
+                          <input
+                            type="text"
+                            value={ev.day || ""}
+                            onChange={(e) => updateEventField(idx, "day", e.target.value)}
+                            className="w-full p-2 border rounded bg-[#FAF8F5]"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold block mb-1">Badge Month (e.g. Nov)</label>
+                          <input
+                            type="text"
+                            value={ev.month || ""}
+                            onChange={(e) => updateEventField(idx, "month", e.target.value)}
+                            className="w-full p-2 border rounded bg-[#FAF8F5]"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold block mb-1">Full Date</label>
+                          <input
+                            type="text"
+                            value={ev.date || ""}
+                            placeholder="e.g. 26 November 2026"
+                            onChange={(e) => updateEventField(idx, "date", e.target.value)}
+                            className="w-full p-2 border rounded bg-[#FAF8F5]"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold block mb-1">Time</label>
+                          <input
+                            type="text"
+                            value={ev.time || ""}
+                            placeholder="e.g. 10:00 AM"
+                            onChange={(e) => updateEventField(idx, "time", e.target.value)}
+                            className="w-full p-2 border rounded bg-[#FAF8F5]"
+                          />
+                        </div>
+                        <div className="md:col-span-2">
+                          <label className="font-bold block mb-1">Venue</label>
+                          <input
+                            type="text"
+                            value={ev.location || ""}
+                            placeholder="e.g. Seminar Hall, Annai College of Law"
+                            onChange={(e) => updateEventField(idx, "location", e.target.value)}
                             className="w-full p-2 border rounded bg-[#FAF8F5]"
                           />
                         </div>
                         <div className="md:col-span-3">
                           <label className="font-bold block mb-1">Description</label>
                           <textarea
-                            rows={2}
-                            value={ev.description}
-                            onChange={(e) => {
-                              const updated = [...sectionData];
-                              updated[idx].description = e.target.value;
-                              setSectionData(updated);
-                            }}
+                            rows={3}
+                            value={ev.description || ""}
+                            onChange={(e) => updateEventField(idx, "description", e.target.value)}
                             className="w-full p-2 border rounded bg-[#FAF8F5]"
                           />
                         </div>
+                        <div className="md:col-span-3">
+                          <label className="font-bold block mb-1">Page address (ID)</label>
+                          <input
+                            type="text"
+                            value={ev.id || ""}
+                            onChange={(e) =>
+                              updateEventField(idx, "id", e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))
+                            }
+                            className="w-full p-2 border rounded bg-[#FAF8F5] font-mono text-[11px]"
+                          />
+                          <p className="text-[10px] text-[#64748B] mt-1">
+                            Details page: /events/{ev.id || "…"} · Changing this breaks links already shared.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Speakers */}
+                      <div className="space-y-2 border-t pt-4 text-xs">
+                        <div className="flex justify-between items-center">
+                          <span className="font-bold text-[#1B315B] flex items-center gap-1">
+                            <Users className="w-3.5 h-3.5 text-[#C5A059]" /> Speakers & Guests (
+                            {Array.isArray(ev.speakers) ? ev.speakers.length : 0})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateEventList<{ name: string; role?: string }>(idx, "speakers", (s) => [...s, { name: "", role: "" }])
+                            }
+                            className="text-[#1B315B] font-bold inline-flex items-center gap-1 hover:text-[#C5A059]"
+                          >
+                            <Plus className="w-3.5 h-3.5" /> Add Speaker
+                          </button>
+                        </div>
+                        {(Array.isArray(ev.speakers) ? ev.speakers : []).map(
+                          (sp: { name: string; role?: string }, spIdx: number) => (
+                            <div key={spIdx} className="flex flex-col sm:flex-row gap-2">
+                              <input
+                                type="text"
+                                value={sp.name || ""}
+                                placeholder="Name, e.g. Ms. Aiswarya Santhosh, LL.M., NET"
+                                onChange={(e) =>
+                                  updateEventList<{ name: string; role?: string }>(idx, "speakers", (s) => {
+                                    s[spIdx] = { ...s[spIdx], name: e.target.value };
+                                    return s;
+                                  })
+                                }
+                                className="flex-1 p-2 border rounded bg-[#FAF8F5]"
+                              />
+                              <input
+                                type="text"
+                                value={sp.role || ""}
+                                placeholder="Role, e.g. Assistant Professor"
+                                onChange={(e) =>
+                                  updateEventList<{ name: string; role?: string }>(idx, "speakers", (s) => {
+                                    s[spIdx] = { ...s[spIdx], role: e.target.value };
+                                    return s;
+                                  })
+                                }
+                                className="flex-1 p-2 border rounded bg-[#FAF8F5]"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateEventList(idx, "speakers", (s) => s.filter((_, i) => i !== spIdx))
+                                }
+                                className="text-rose-600 px-2"
+                                title="Remove speaker"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )
+                        )}
+                      </div>
+
+                      {/* Highlights */}
+                      <div className="space-y-2 border-t pt-4 text-xs">
+                        <div className="flex justify-between items-center">
+                          <span className="font-bold text-[#1B315B] flex items-center gap-1">
+                            <Zap className="w-3.5 h-3.5 text-[#C5A059]" /> Programme Highlights (
+                            {Array.isArray(ev.highlights) ? ev.highlights.length : 0})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateEventList<string>(idx, "highlights", (h) => [...h, ""])}
+                            className="text-[#1B315B] font-bold inline-flex items-center gap-1 hover:text-[#C5A059]"
+                          >
+                            <Plus className="w-3.5 h-3.5" /> Add Highlight
+                          </button>
+                        </div>
+                        {(Array.isArray(ev.highlights) ? ev.highlights : []).map((hl: string, hlIdx: number) => (
+                          <div key={hlIdx} className="flex gap-2">
+                            <textarea
+                              rows={2}
+                              value={hl || ""}
+                              placeholder="One bullet point shown on the details page"
+                              onChange={(e) =>
+                                updateEventList<string>(idx, "highlights", (h) => {
+                                  h[hlIdx] = e.target.value;
+                                  return h;
+                                })
+                              }
+                              className="flex-1 p-2 border rounded bg-[#FAF8F5]"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => updateEventList(idx, "highlights", (h) => h.filter((_, i) => i !== hlIdx))}
+                              className="text-rose-600 px-2"
+                              title="Remove highlight"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                      {/* Event photos */}
+                      <div className="space-y-3 border-t pt-4">
+                        <div className="flex flex-wrap justify-between items-center gap-2">
+                          <div>
+                            <span className="font-bold text-xs text-[#1B315B] flex items-center gap-1">
+                              <ImageIcon className="w-3.5 h-3.5 text-[#C5A059]" /> Photos (
+                              {Array.isArray(ev.images) ? ev.images.length : 0})
+                            </span>
+                            <p className="text-[10px] text-[#64748B]">The first photo is the cover on the events page.</p>
+                          </div>
+                          <label
+                            className={`px-3 py-1.5 bg-[#1B315B] text-[#C5A059] rounded text-xs font-bold flex items-center gap-1 ${
+                              uploadingEventIdx === idx ? "opacity-60 cursor-wait" : "cursor-pointer hover:bg-slate-800"
+                            }`}
+                          >
+                            <Upload className="w-3.5 h-3.5" />
+                            {uploadingEventIdx === idx ? "Uploading..." : "Upload Photos"}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="hidden"
+                              disabled={uploadingEventIdx !== null}
+                              onChange={(e) => uploadEventImages(e, idx)}
+                            />
+                          </label>
+                        </div>
+
+                        {Array.isArray(ev.images) && ev.images.length > 0 ? (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {ev.images.map((img: { src: string; caption?: string }, imgIdx: number) => (
+                              <div key={imgIdx} className="flex gap-3 p-2 border border-[#E5E0D8] rounded-lg bg-[#FAF8F5]">
+                                <div className="relative w-24 h-20 shrink-0 rounded overflow-hidden bg-white border">
+                                  {img.src ? (
+                                    <img src={img.src} alt={img.caption || ""} className="w-full h-full object-cover" />
+                                  ) : (
+                                    <div className="w-full h-full flex items-center justify-center text-[#C5A059]/50">
+                                      <ImageIcon className="w-6 h-6" />
+                                    </div>
+                                  )}
+                                  {imgIdx === 0 && (
+                                    <span className="absolute top-1 left-1 text-[9px] font-bold bg-[#C5A059] text-white px-1.5 rounded">
+                                      COVER
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="flex-1 min-w-0 space-y-1.5 text-xs">
+                                  <input
+                                    type="text"
+                                    value={img.caption || ""}
+                                    placeholder="Caption"
+                                    onChange={(e) =>
+                                      updateEventImages(idx, (imgs) => {
+                                        imgs[imgIdx] = { ...imgs[imgIdx], caption: e.target.value };
+                                        return imgs;
+                                      })
+                                    }
+                                    className="w-full p-1.5 border rounded bg-white"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={img.src.startsWith("data:") ? "(embedded image)" : img.src}
+                                    readOnly={img.src.startsWith("data:")}
+                                    placeholder="/images/events/photo.jpg"
+                                    onChange={(e) =>
+                                      updateEventImages(idx, (imgs) => {
+                                        imgs[imgIdx] = { ...imgs[imgIdx], src: e.target.value };
+                                        return imgs;
+                                      })
+                                    }
+                                    className="w-full p-1.5 border rounded bg-white text-[10px] text-[#64748B]"
+                                  />
+                                  <div className="flex items-center gap-1">
+                                    <button
+                                      type="button"
+                                      title="Move up"
+                                      disabled={imgIdx === 0}
+                                      onClick={() =>
+                                        updateEventImages(idx, (imgs) => {
+                                          [imgs[imgIdx - 1], imgs[imgIdx]] = [imgs[imgIdx], imgs[imgIdx - 1]];
+                                          return imgs;
+                                        })
+                                      }
+                                      className="p-1 rounded border bg-white disabled:opacity-30"
+                                    >
+                                      <ArrowUp className="w-3 h-3" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      title="Move down"
+                                      disabled={imgIdx === ev.images.length - 1}
+                                      onClick={() =>
+                                        updateEventImages(idx, (imgs) => {
+                                          [imgs[imgIdx + 1], imgs[imgIdx]] = [imgs[imgIdx], imgs[imgIdx + 1]];
+                                          return imgs;
+                                        })
+                                      }
+                                      className="p-1 rounded border bg-white disabled:opacity-30"
+                                    >
+                                      <ArrowDown className="w-3 h-3" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => updateEventImages(idx, (imgs) => imgs.filter((_, i) => i !== imgIdx))}
+                                      className="ml-auto text-rose-600 text-[11px] font-bold inline-flex items-center gap-1"
+                                    >
+                                      <Trash2 className="w-3 h-3" /> Remove
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-[11px] text-[#64748B] italic">No photos yet. Upload one or more images.</p>
+                        )}
                       </div>
                     </div>
                   ))}

@@ -174,6 +174,142 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "paragraph2": "Our goal is to provide an environment that encourages learning, critical thinking, advocacy and leadership.",
       "paragraph3": "We welcome you to be a part of our journey towards excellence."
     },
+    "principalDesk": {
+      "heading": "Message from the Principal",
+      "author": "Prof. (Dr.) P. Sangili Kannan",
+      "role": "Principal, Annai College of Law",
+      "image": "/images/principal_dr_p_sangili_kannan.jpg",
+      "salutation": "Dear Students, Parents and Visitors,",
+      "paragraphs": [
+        "It gives me great pleasure to welcome you to Annai College of Law. Legal education is not limited to the study of statutes and judgments; it also calls for critical thinking, ethical awareness, a commitment to justice and an understanding of the responsibilities that come with the legal profession.",
+        "At Annai College of Law, we aim to provide a supportive academic environment in which students can develop sound legal knowledge, analytical abilities, effective communication and professional integrity. We encourage our students to engage actively in classroom learning, legal research, seminars, moot court activities and other academic experiences that strengthen their understanding of law and its role in society.",
+        "Our faculty and staff are committed to guiding students in their academic and personal development. I urge every student to make the best use of the learning opportunities available, cultivate discipline and compassion, and uphold the values of fairness and justice in all their endeavours.",
+        "I extend my best wishes to our students for a meaningful and successful journey in legal education."
+      ],
+      "closing": "With best wishes,"
+    },
+    "faculty": {
+      "badge": "Academic Staff",
+      "title": "Faculty Profiles",
+      "subtitle": "Experienced faculty guiding students in law, the social sciences and languages.",
+      "principalName": "Prof. (Dr.) P. Sangili Kannan",
+      "principalRole": "Principal, Annai College of Law",
+      "principalQualifications": "M.A., M.Phil. (Political Science) | M.L. (International Law and Constitutional Law) | Ph.D. (Law)",
+      "principalImage": "/images/principal_dr_p_sangili_kannan.jpg",
+      "principalProfile": [
+        "Prof. (Dr.) P. Sangili Kannan is the Principal of Annai College of Law and has approximately 25 years of teaching experience in institutions affiliated with Tamil Nadu Dr. Ambedkar Law University (TNDALU), including Madurai Law College. He is an alumnus of the University of Madras and completed his doctoral degree through TNDALU.",
+        "Before entering legal academia, he practised at the Madras High Court for four years. His areas of academic specialisation include Jurisprudence, Judicial Process, International Law and Constitutional Law.",
+        "He has authored two books on Jurisprudence and has published research works and articles in various national and international journals."
+      ],
+      "membersHeading": "Faculty Members",
+      "members": [
+        {
+          "name": "Mr. Gajendhra K",
+          "designation": "Associate Professor in Law",
+          "qualification": "LL.M. – Human Rights and Duties Education",
+          "image": "/images/faculty/gajendhra-k.jpg"
+        },
+        {
+          "name": "Mrs. Krishnaveni K",
+          "designation": "Associate Professor in Law",
+          "qualification": "LL.M. – Business Law",
+          "image": "/images/faculty/krishnaveni-k.jpg"
+        },
+        {
+          "name": "Mrs. K. Ariffa",
+          "designation": "Associate Professor in Law",
+          "qualification": "LL.M. – Constitutional Law and Human Rights",
+          "image": "/images/faculty/k-ariffa.jpg"
+        },
+        {
+          "name": "Ms. Aiswarya Santosh",
+          "designation": "Assistant Professor in Law",
+          "qualification": "LL.M. – International Law and Constitutional Law",
+          "image": "/images/faculty/aiswarya-santosh.jpg"
+        },
+        {
+          "name": "Ms. Menma Merlin Alexander",
+          "designation": "Assistant Professor in Law",
+          "qualification": "LL.M. – International Trade Law",
+          "image": "/images/faculty/menma-merlin-alexander.jpg"
+        },
+        {
+          "name": "Ms. R. Rethiga",
+          "designation": "Assistant Professor in Law",
+          "qualification": "LL.M. – Business Law",
+          "image": "/images/faculty/r-rethiga.jpg"
+        },
+        {
+          "name": "Mr. S. Varun Sriram",
+          "designation": "Assistant Professor in Law",
+          "qualification": "LL.M. – Environmental Law and Legal Order",
+          "image": "/images/faculty/s-varun-sriram.jpg"
+        },
+        {
+          "name": "Mrs. P. Backiyalakshmi",
+          "designation": "Assistant Professor in Law",
+          "qualification": "LL.M. – Criminal Law with Cyber Crime",
+          "image": "/images/faculty/p-backiyalakshmi.jpg"
+        },
+        {
+          "name": "Dr. Arul Kumaran R. O.",
+          "designation": "Assistant Professor (English)",
+          "qualification": "M.A. (English), NET",
+          "image": "/images/faculty/arul-kumaran-r-o.jpg"
+        },
+        {
+          "name": "Dr. Loganathan S",
+          "designation": "Assistant Professor (Political Science)",
+          "qualification": "M.A., M.Phil., Ph.D. – Political Science",
+          "image": "/images/faculty/loganathan-s.jpg"
+        },
+        {
+          "name": "Dr. M. Pugalzhenthi",
+          "designation": "Assistant Professor (Tamil)",
+          "qualification": "M.A., M.Phil., Ph.D. – Tamil",
+          "image": "/images/faculty/m-pugalzhenthi.jpg"
+        },
+        {
+          "name": "Dr. P. Renupriya",
+          "designation": "Assistant Professor (Sociology)",
+          "qualification": "M.A., M.Phil., Ph.D. – Sociology",
+          "image": "/images/faculty/p-renupriya.jpg"
+        },
+        {
+          "name": "Dr. G. Indira",
+          "designation": "Assistant Professor (Economics)",
+          "qualification": "M.A., M.Phil., Ph.D. – Economics",
+          "image": "/images/faculty/g-indira.jpg"
+        }
+      ],
+      "staffHeading": "Librarian & Physical Education",
+      "staff": [
+        {
+          "name": "Dr. Vinotha S",
+          "designation": "Librarian",
+          "qualification": "M.L.I.S., M.Phil., Ph.D. – Library and Information Science",
+          "image": "/images/faculty/vinotha-s.jpg"
+        },
+        {
+          "name": "Mr. Rajavel",
+          "designation": "Assistant Librarian",
+          "qualification": "M.L.I.S., M.Phil. – Library and Information Science",
+          "image": "/images/faculty/rajavel.jpg"
+        },
+        {
+          "name": "Dr. Anbalagan",
+          "designation": "Physical Education Director",
+          "qualification": "M.P.Ed., M.Phil., Ph.D. – Physical Education",
+          "image": "/images/faculty/anbalagan.jpg"
+        },
+        {
+          "name": "Mr. S. Muthu",
+          "designation": "Assistant Physical Education Director",
+          "qualification": "M.P.Ed., M.Phil. – Physical Education",
+          "image": "/images/faculty/s-muthu.jpg"
+        }
+      ]
+    },
     "recognition": {
       "badge": "Statutory Accreditations",
       "title": "Approvals & Affiliations",
@@ -1016,31 +1152,127 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
   ],
   "events": [
     {
-      "id": "event-1",
-      "day": "15",
-      "month": "Jun",
-      "category": "Admissions",
-      "title": "Admission counselling session",
-      "description": "An on-campus counselling session for prospective students and parents covering programmes, eligibility and the admission process.",
-      "location": "Annai College of Law campus, Tamil Nadu"
+      "id": "event-vox-humanitas-2026",
+      "day": "09–10",
+      "month": "Dec",
+      "date": "9–10 December 2026",
+      "category": "Human Rights Day",
+      "status": "Ongoing",
+      "title": "VOX Humanitas – The Voice of Humanity",
+      "subtitle": "Human Rights Day 2026: quiz, speech and debate competitions",
+      "description": "A Human Rights Day programme to promote awareness of human rights and constitutional values. Quiz preliminary on 9 December; quiz final, speech and debate competitions on 10 December 2026.",
+      "location": "Annai College of Law, Kumbakonam",
+      "highlights": [
+        "Quiz: 15-question multiple-choice preliminary (15 marks), open to all students. Syllabus: human rights concepts and the UDHR, Human Rights Day history and significance, Fundamental Rights under the Indian Constitution, ICCPR and ICESCR. The top three students from each class qualify for the final round.",
+        "Speech (Tamil and English categories): any human-rights topic, up to 7 minutes per speaker, with a bell at 5 minutes. Two best speakers from each category receive certificates.",
+        "Debate (English): \"The Right to Dress – Personal Liberty or Social Responsibility?\" Teams of 7 members mixing 3-year and 5-year LL.B. students, 5 minutes per speaker, sides assigned by lot."
+      ],
+      "images": [
+        { "src": "/images/events/vox-humanitas-quiz.jpg", "caption": "Quiz competition – poster and rules" },
+        { "src": "/images/events/vox-humanitas-speech.jpg", "caption": "Speech competition – poster and rules" },
+        { "src": "/images/events/vox-humanitas-debate.jpg", "caption": "Debate competition – poster and rules" }
+      ]
     },
     {
-      "id": "event-2",
-      "day": "20",
-      "month": "Jul",
-      "category": "Seminar",
-      "title": "Seminar on constitutional developments",
-      "description": "A faculty and student seminar discussing recent constitutional developments and their significance for legal practice.",
-      "location": "Seminar hall, Annai College of Law"
+      "id": "event-moot-court-training-2026",
+      "day": "07",
+      "month": "Dec",
+      "date": "7 December 2026",
+      "category": "Moot Court",
+      "status": "Completed",
+      "title": "Moot Court Training Program",
+      "subtitle": "Student session on jurisdiction and locus standi",
+      "description": "A student presentation and courtroom-style exercise in the moot court hall, with students taking on courtroom roles in a practical session.",
+      "location": "Moot Court Hall, Annai College of Law",
+      "images": [
+        { "src": "/images/events/moot-court-felicitation.jpg", "caption": "Felicitation" },
+        { "src": "/images/events/moot-court-roleplay.jpg", "caption": "Courtroom role-play" }
+      ]
     },
     {
-      "id": "event-3",
-      "day": "10",
-      "month": "Aug",
-      "category": "Workshop",
-      "title": "Workshop on drafting and pleading",
-      "description": "A practical workshop on drafting plaints, written statements, notices and agreements for senior-semester students.",
-      "location": "Moot court hall, Annai College of Law"
+      "id": "event-special-lecture-2026",
+      "day": "27",
+      "month": "Nov",
+      "date": "27 November 2026",
+      "time": "10:00 AM",
+      "category": "Special Lecture",
+      "status": "Completed",
+      "title": "Special Lecture on Student Development",
+      "subtitle": "Motivational speech by Dr. R. Baskarasethupathi",
+      "description": "A TNPSC Group-1 officer (first place by merit), Ph.D. in Public Administration (HRD), and author of Public Administration, Administrative Thinkers and HRD & HRM, Dr. Baskarasethupathi shared his experience in administration and education with students and faculty.",
+      "location": "Annai College of Law, Kumbakonam",
+      "speakers": [
+        { "name": "Dr. R. Baskarasethupathi", "role": "Former Joint Director, Department of School Education, Government of Tamil Nadu" }
+      ],
+      "images": [
+        { "src": "/images/events/special-lecture-audience.jpg", "caption": "Students at the special lecture" },
+        { "src": "/images/events/special-lecture-group.jpg", "caption": "Faculty with the guest speaker" },
+        { "src": "/images/events/special-lecture-invitation.png", "caption": "Invitation" }
+      ]
+    },
+    {
+      "id": "event-national-law-day-2026",
+      "day": "26",
+      "month": "Nov",
+      "date": "26 November 2026",
+      "time": "10:00 AM",
+      "category": "National Law Day",
+      "status": "Completed",
+      "title": "National Law Day Program 2026",
+      "subtitle": "Constitutional law quiz and seminar",
+      "description": "The day began with flag hoisting and a reading of the Preamble. A quiz tested students' knowledge of constitutional law, and the seminar was led by Prof. Dr. Sangili Kannan, Principal of Annai College of Law.",
+      "location": "Seminar Hall, Annai College of Law",
+      "speakers": [
+        { "name": "Prof. Dr. Sangili Kannan", "role": "Principal, Annai College of Law" },
+        { "name": "Dr. Anwar Kabir, MBA, LL.B.", "role": "Chairman, Annai Group of Institutions" }
+      ],
+      "images": [
+        { "src": "/images/events/national-law-day-flag.jpg", "caption": "Flag hoisting" },
+        { "src": "/images/events/national-law-day-preamble.jpg", "caption": "Preamble reading" },
+        { "src": "/images/events/national-law-day-poster.jpg", "caption": "Invitation" }
+      ]
+    },
+    {
+      "id": "event-ai-privacy-2026",
+      "day": "18",
+      "month": "Nov",
+      "date": "18 November 2026",
+      "time": "10:00 AM",
+      "category": "Guest Seminar",
+      "status": "Completed",
+      "title": "Artificial Intelligence and the Constitutional Protection of Individual Autonomy in India",
+      "subtitle": "A critical analysis of fundamental rights and emerging legal safeguards",
+      "description": "A discussion on the fundamental right to privacy, digital rights and state power, and the safeguards of individual autonomy in the age of artificial intelligence.",
+      "location": "Seminar Hall, Annai College of Law",
+      "speakers": [
+        { "name": "Ms. Aiswarya Santhosh, LL.M., NET", "role": "Assistant Professor, Annai College of Law" },
+        { "name": "Dr. M. Anwar Kabir", "role": "Chief Guest · Chairman, Annai Group of Institutions" }
+      ],
+      "images": [
+        { "src": "/images/events/ai-privacy-invitation.jpg", "caption": "Seminar invitation" }
+      ]
+    },
+    {
+      "id": "event-healthy-environment-2026",
+      "day": "30",
+      "month": "Oct",
+      "date": "30 October 2026",
+      "time": "10:00 AM",
+      "category": "Guest Seminar",
+      "status": "Completed",
+      "title": "Human Rights to a Healthy Environment",
+      "subtitle": "The ongoing conflict in a globalized world: Pre and Post 2021",
+      "description": "A discussion on the human right to a healthy environment and its place in a globalized world, with guest speakers, student voices and an engaged audience.",
+      "location": "Seminar Hall, Annai College of Law",
+      "speakers": [
+        { "name": "Ms. Menma Merlin Alexander, LL.M., NET", "role": "Guest speaker" }
+      ],
+      "images": [
+        { "src": "/images/events/healthy-environment-1.jpg", "caption": "Seminar in progress" },
+        { "src": "/images/events/healthy-environment-2.jpg", "caption": "Guest speaker address" },
+        { "src": "/images/events/healthy-environment-audience.jpg", "caption": "Students and guests in the audience" },
+        { "src": "/images/events/healthy-environment-certificate.jpg", "caption": "Certificate presentation" }
+      ]
     }
   ],
   "gallery": [

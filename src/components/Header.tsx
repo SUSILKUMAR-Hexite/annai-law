@@ -88,11 +88,39 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
                     Chairman&apos;s Message
                   </Link>
                   <Link
+                    href="/about/principal-message"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Principal&apos;s Message
+                  </Link>
+                  <Link
+                    href="/about/faculty"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Faculty Profiles
+                  </Link>
+                  <Link
                     href="/about/recognition-affiliation"
                     onClick={closeAll}
                     className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
                   >
                     Recognition & Affiliation
+                  </Link>
+                  <Link
+                    href="/governance/committees"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Statutory Committees
+                  </Link>
+                  <Link
+                    href="/public-information/rti"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    RTI & Public Information
                   </Link>
                 </div>
               )}
@@ -129,6 +157,13 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
                     className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
                   >
                     Academic Calendar
+                  </Link>
+                  <Link
+                    href="/academics/examinations"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Examinations & Results
                   </Link>
                 </div>
               )}
@@ -357,7 +392,11 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               <Link href="/about/vision-mission" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Vision & Mission</Link>
               <Link href="/about/management" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Management</Link>
               <Link href="/about/chairman-message" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Chairman&apos;s Message</Link>
+              <Link href="/about/principal-message" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Principal&apos;s Message</Link>
+              <Link href="/about/faculty" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Faculty Profiles</Link>
               <Link href="/about/recognition-affiliation" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Recognition & Affiliation</Link>
+              <Link href="/governance/committees" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Statutory Committees</Link>
+              <Link href="/public-information/rti" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">RTI & Public Information</Link>
             </div>
           </div>
 
@@ -368,6 +407,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               <Link href="/courses" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Courses</Link>
               <Link href="/academics/research" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Research</Link>
               <Link href="/academics/academic-calendar" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Academic Calendar</Link>
+              <Link href="/academics/examinations" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Examinations & Results</Link>
             </div>
           </div>
 

@@ -558,13 +558,14 @@ export default function Home() {
                 <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">
                   Calendar
                 </span>
-                <h3 className="text-2xl font-bold font-serif text-[#1B315B]">Upcoming Events</h3>
+                <h3 className="text-2xl font-bold font-serif text-[#1B315B]">Recent &amp; Upcoming Events</h3>
               </div>
 
               <div className="space-y-4 reveal-stagger">
-                {eventsData.map((ev) => (
-                  <div
-                    key={ev.id}
+                {eventsData.slice(0, 3).map((ev, i) => (
+                  <Link
+                    key={ev.id || i}
+                    href={`/events/${encodeURIComponent(ev.id || String(i))}`}
                     className="bg-white p-5 rounded-xl border border-[#E5E0D8] shadow-sm flex items-start gap-4 hover:border-[#C5A059] hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-fade-up"
                   >
                     <div className="w-12 h-14 rounded-lg bg-[#1B315B] text-white flex flex-col items-center justify-center shrink-0 border border-[#C5A059]/40">
@@ -574,9 +575,9 @@ export default function Home() {
                     <div className="space-y-1 text-xs">
                       <span className="text-[10px] font-bold text-[#C5A059] uppercase">{ev.category}</span>
                       <h4 className="font-bold text-[#1B315B] leading-snug">{ev.title}</h4>
-                      <p className="text-[#64748B] text-[11px] leading-relaxed">{ev.description}</p>
+                      <p className="text-[#64748B] text-[11px] leading-relaxed line-clamp-3">{ev.description}</p>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

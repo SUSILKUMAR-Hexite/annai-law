@@ -17,7 +17,12 @@ const QUICK_SEARCH_ITEMS = [
   { title: "Moot Court Hall & Advocacy Training", category: "Campus", link: "/campus/moot-court" },
   { title: "Law Library & Digital Hub", category: "Campus", link: "/campus/library" },
   { title: "Legal Aid Cell Activities", category: "Community", link: "/legal-aid" },
-  { title: "Admission Counselling Session", category: "Events", link: "/events" },
+  { title: "Examinations, Exam Fee, Condonation & Results", category: "Academics", link: "/academics/examinations" },
+  { title: "Anti-Ragging, ICC (POSH) & Grievance Redressal Committees", category: "Governance", link: "/governance/committees" },
+  { title: "RTI – Public Information Officer & Appellate Authority", category: "Public Information", link: "/public-information/rti" },
+  { title: "VOX Humanitas – Human Rights Day 2026", category: "Events", link: "/events" },
+  { title: "National Law Day Program 2026", category: "Events", link: "/events" },
+  { title: "Moot Court Training Program", category: "Events", link: "/events" },
 ];
 
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {

@@ -9,8 +9,13 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import GovernanceSidebar from "@/components/GovernanceSidebar";
-import { CheckCircle2, Info, Loader2, Send, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Info, Loader2, Send, ShieldCheck, Users } from "lucide-react";
 import { COMMITTEES, GRIEVANCE_CATEGORIES, GRIEVANCE_LIMITS as L } from "@/lib/grievanceCategories";
+
+const GRIEVANCE_CELL = [
+  { name: "Mrs. P. Backiyalakshmi", designation: "Assistant Professor in Law" },
+  { name: "Ms. Aiswarya Santosh", designation: "Assistant Professor in Law" },
+];
 
 type Values = {
   category: string;
@@ -95,6 +100,30 @@ export default function StudentGrievancePage() {
       <section className="py-12 sm:py-16 bg-[#F8F6F0] grow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-[270px_minmax(0,1fr)]">
           <GovernanceSidebar />
+
+          <div className="min-w-0 space-y-6">
+          <div className="bg-[#1B315B] rounded-2xl border border-[#C5A059]/40 shadow-sm p-6 sm:p-8 space-y-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#C5A059]/20 flex items-center justify-center shrink-0">
+                <Users className="w-5 h-5 text-[#C5A059]" />
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#C5A059]">Contact in person</p>
+                <h2 className="text-xl sm:text-2xl font-bold font-serif text-white">Student Grievance Cell</h2>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {GRIEVANCE_CELL.map((m) => (
+                <div key={m.name} className="bg-[#122342] border border-white/10 rounded-xl p-4">
+                  <p className="font-bold text-white">{m.name}</p>
+                  <p className="text-xs text-slate-300">{m.designation}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-slate-300">
+              Students may also meet the members of the Student Grievance Cell in person with any grievance.
+            </p>
+          </div>
 
           <div className="bg-white rounded-2xl border border-[#E5E0D8] shadow-sm p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E0D8] pb-3">
@@ -285,6 +314,7 @@ export default function StudentGrievancePage() {
                 </div>
               </form>
             )}
+          </div>
           </div>
         </div>
       </section>

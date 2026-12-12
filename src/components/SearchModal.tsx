@@ -19,6 +19,7 @@ const QUICK_SEARCH_ITEMS = [
   { title: "Legal Aid Cell Activities", category: "Community", link: "/legal-aid" },
   { title: "Examinations, Exam Fee, Condonation & Results", category: "Academics", link: "/academics/examinations" },
   { title: "Anti-Ragging, ICC (POSH) & Grievance Redressal Committees", category: "Governance", link: "/governance/committees" },
+  { title: "Submit a Student Grievance (online form)", category: "Governance", link: "/governance/student-grievance" },
   { title: "RTI – Public Information Officer & Appellate Authority", category: "Public Information", link: "/public-information/rti" },
   { title: "VOX Humanitas – Human Rights Day 2026", category: "Events", link: "/events" },
   { title: "National Law Day Program 2026", category: "Events", link: "/events" },

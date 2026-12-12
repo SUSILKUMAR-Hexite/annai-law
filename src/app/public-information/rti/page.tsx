@@ -24,7 +24,7 @@ const OFFICERS: Officer[] = [
   {
     designation: "First Appellate Authority",
     short: "FAA",
-    name: "Prof. (Dr.) P. Sangili Kannan, M.L., Ph.D.",
+    name: "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)",
     role: "Principal, Annai College of Law",
     address: "Principal's Chamber, Annai College of Law, Anakudi Road, Kovilacheri, Kumbakonam, Thanjavur Dist.",
     phones: ["+91 99441 44645"],

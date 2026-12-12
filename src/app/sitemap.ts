@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about/faculty",
     "/academics/examinations",
     "/governance/committees",
+    "/governance/student-grievance",
     "/public-information/rti",
     "/about/recognition-affiliation",
     "/academics/research",

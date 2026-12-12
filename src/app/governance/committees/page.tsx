@@ -7,10 +7,12 @@ import ApplyModal from "@/components/ApplyModal";
 import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
+import GovernanceSidebar from "@/components/GovernanceSidebar";
+import Link from "next/link";
 import { AlertTriangle, Mail, Phone, Globe, ShieldCheck, Scale, Users } from "lucide-react";
 import { DisclosureTable, RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
 
-const PRINCIPAL = "Prof. (Dr.) P. Sangili Kannan";
+const PRINCIPAL = "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)";
 
 const ANTI_RAGGING = [
   ["1", PRINCIPAL, "Chairperson", "Principal, Annai College of Law"],
@@ -74,24 +76,9 @@ export default function CommitteesPage() {
       />
 
       <section className="py-14 sm:py-20 bg-[#F8F6F0] grow">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Jump links */}
-          <nav className="flex flex-wrap gap-2 text-xs font-bold">
-            {[
-              ["#anti-ragging", "Anti-Ragging"],
-              ["#icc", "ICC / POSH"],
-              ["#sgrc", "Grievance Redressal"],
-              ["#other", "Other Committees"],
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="px-3 py-1.5 rounded-full bg-white border border-[#E5E0D8] hover:border-[#C5A059] hover:text-[#C5A059] transition"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-[270px_minmax(0,1fr)]">
+          <GovernanceSidebar />
+          <div className="min-w-0 space-y-12">
 
           {/* Anti-Ragging */}
           <div className="space-y-5">
@@ -155,6 +142,18 @@ export default function CommitteesPage() {
               </p>
             </div>
             <DisclosureTable headers={MEMBER_HEADERS("Position in SGRC")} rows={SGRC} firstColBold={false} />
+            <div className="bg-[#1B315B] text-white rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="font-bold font-serif text-lg">Have a grievance?</p>
+                <p className="text-sm text-white/80">Submit it online. It goes straight to the committee that handles it.</p>
+              </div>
+              <Link
+                href="/governance/student-grievance"
+                className="bg-[#C5A059] hover:bg-[#B08D48] text-[#1B315B] font-bold text-sm rounded-lg px-5 py-2.5 transition"
+              >
+                Submit a grievance
+              </Link>
+            </div>
           </div>
 
           {/* Other committees */}
@@ -183,6 +182,7 @@ export default function CommitteesPage() {
               { href: "/about/faculty", label: "Faculty Profiles" },
             ]}
           />
+          </div>
         </div>
       </section>
 

@@ -106,6 +106,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
               <li><Link href="/about/faculty" className="hover:text-[#C5A059] transition">Faculty Profiles</Link></li>
               <li><Link href="/about/recognition-affiliation" className="hover:text-[#C5A059] transition">Recognition & Affiliation</Link></li>
               <li><Link href="/governance/committees" className="hover:text-[#C5A059] transition">Statutory Committees</Link></li>
+              <li><Link href="/governance/student-grievance" className="hover:text-[#C5A059] transition">Student Grievance</Link></li>
               <li><Link href="/public-information/rti" className="hover:text-[#C5A059] transition">RTI & Public Information</Link></li>
             </ul>
           </div>

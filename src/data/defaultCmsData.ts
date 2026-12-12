@@ -176,7 +176,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
     },
     "principalDesk": {
       "heading": "Message from the Principal",
-      "author": "Prof. (Dr.) P. Sangili Kannan",
+      "author": "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)",
       "role": "Principal, Annai College of Law",
       "image": "/images/principal_dr_p_sangili_kannan.jpg",
       "salutation": "Dear Students, Parents and Visitors,",
@@ -192,12 +192,12 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "badge": "Academic Staff",
       "title": "Faculty Profiles",
       "subtitle": "Experienced faculty guiding students in law, the social sciences and languages.",
-      "principalName": "Prof. (Dr.) P. Sangili Kannan",
+      "principalName": "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)",
       "principalRole": "Principal, Annai College of Law",
       "principalQualifications": "M.A., M.Phil. (Political Science) | M.L. (International Law and Constitutional Law) | Ph.D. (Law)",
       "principalImage": "/images/principal_dr_p_sangili_kannan.jpg",
       "principalProfile": [
-        "Prof. (Dr.) P. Sangili Kannan is the Principal of Annai College of Law and has approximately 25 years of teaching experience in institutions affiliated with Tamil Nadu Dr. Ambedkar Law University (TNDALU), including Madurai Law College. He is an alumnus of the University of Madras and completed his doctoral degree through TNDALU.",
+        "Prof. Dr. P. Sangili Kannan is the Principal of Annai College of Law and has approximately 25 years of teaching experience in institutions affiliated with Tamil Nadu Dr. Ambedkar Law University (TNDALU), including Madurai Law College. He is an alumnus of the University of Madras and completed his doctoral degree through TNDALU.",
         "Before entering legal academia, he practised at the Madras High Court for four years. His areas of academic specialisation include Jurisprudence, Judicial Process, International Law and Constitutional Law.",
         "He has authored two books on Jurisprudence and has published research works and articles in various national and international journals."
       ],
@@ -1220,10 +1220,10 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
       "status": "Completed",
       "title": "National Law Day Program 2026",
       "subtitle": "Constitutional law quiz and seminar",
-      "description": "The day began with flag hoisting and a reading of the Preamble. A quiz tested students' knowledge of constitutional law, and the seminar was led by Prof. Dr. Sangili Kannan, Principal of Annai College of Law.",
+      "description": "The day began with flag hoisting and a reading of the Preamble. A quiz tested students' knowledge of constitutional law, and the seminar was led by Prof. Dr. P. Sangili Kannan, Principal of Annai College of Law.",
       "location": "Seminar Hall, Annai College of Law",
       "speakers": [
-        { "name": "Prof. Dr. Sangili Kannan", "role": "Principal, Annai College of Law" },
+        { "name": "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)", "role": "Principal, Annai College of Law" },
         { "name": "Dr. Anwar Kabir, MBA, LL.B.", "role": "Chairman, Annai Group of Institutions" }
       ],
       "images": [

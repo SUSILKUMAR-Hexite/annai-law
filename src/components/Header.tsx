@@ -116,6 +116,13 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
                     Statutory Committees
                   </Link>
                   <Link
+                    href="/governance/student-grievance"
+                    onClick={closeAll}
+                    className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
+                  >
+                    Student Grievance
+                  </Link>
+                  <Link
                     href="/public-information/rti"
                     onClick={closeAll}
                     className="block px-4 py-2 hover:bg-[#FAF8F5] hover:text-[#C5A059] transition text-xs font-semibold"
@@ -396,6 +403,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
               <Link href="/about/faculty" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Faculty Profiles</Link>
               <Link href="/about/recognition-affiliation" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Recognition & Affiliation</Link>
               <Link href="/governance/committees" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Statutory Committees</Link>
+              <Link href="/governance/student-grievance" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">Student Grievance</Link>
               <Link href="/public-information/rti" onClick={closeAll} className="py-1 text-[#1B315B] hover:text-[#C5A059]">RTI & Public Information</Link>
             </div>
           </div>

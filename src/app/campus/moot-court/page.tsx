@@ -15,9 +15,64 @@ import {
   Mic,
   Video,
   CheckCircle2,
-  FileCheck2
+  FileCheck2,
+  ChevronDown
 } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
+import { MOOT_RULES, MOOT_RULES_OBJECTIVES } from "@/data/mootCourtRules";
+
+type AssocPerson = { designation: string; name: string; role?: string };
+type AssocGroup = { heading: string; people: AssocPerson[] };
+
+/** Moot Court Association office-bearers. Can be overridden from the CMS (campus.mootCourt.association). */
+const ASSOCIATION: AssocGroup[] = [
+  {
+    heading: "Patrons",
+    people: [
+      { designation: "Chief Patron", name: "Dr. A. Yahya Naeem", role: "Vice Chairman, Annai Group of Institutions" },
+      {
+        designation: "Patron",
+        name: "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)",
+        role: "Principal, Annai College of Law",
+      },
+    ],
+  },
+  {
+    heading: "Faculty Committee",
+    people: [
+      { designation: "Faculty Coordinator", name: "Mr. S. Varun Sriram" },
+      { designation: "Member", name: "Ms. Aiswarya Santhosh" },
+      { designation: "Member", name: "Mrs. P. Backiyalakshmi" },
+      { designation: "Member", name: "Ms. Menma Merlin Alexander" },
+      { designation: "Member", name: "Ms. R. Rethiga" },
+    ],
+  },
+  {
+    heading: "Student Committee",
+    people: [
+      { designation: "President", name: "Mr. Srikanth J." },
+      { designation: "Vice President", name: "Mr. Hariharan K." },
+      { designation: "Vice President", name: "Ms. Akisthasri G." },
+      { designation: "Member", name: "Navaneethan Kannan C." },
+      { designation: "Member", name: "Thirumaran A.M." },
+      { designation: "Member", name: "Prathiksha C." },
+      { designation: "Member", name: "Srimathi M." },
+      { designation: "Member", name: "Bargavi S." },
+    ],
+  },
+];
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"];
+
+function AssocCard({ person }: { person: AssocPerson }) {
+  return (
+    <div className="bg-white rounded-xl border border-[#E5E0D8] border-t-2 border-t-[#C5A059] shadow-sm p-4 text-center space-y-1 hover:border-[#C5A059] hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+      <p className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wide">{person.designation}</p>
+      <h4 className="font-bold font-serif text-[#1B315B] leading-snug">{person.name}</h4>
+      {person.role && <p className="text-xs text-[#64748B] leading-relaxed">{person.role}</p>}
+    </div>
+  );
+}
 
 export default function MootCourtPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -40,6 +95,8 @@ export default function MootCourtPage() {
     "Spacious gallery seating for over 120 students to observe live trials and national moot court competitions",
     "Regular training sessions presided over by sitting judges, senior advocates, and legal luminaries",
   ];
+
+  const association: AssocGroup[] = Array.isArray(data.association) && data.association.length ? data.association : ASSOCIATION;
 
   const trainingModules = [
     {
@@ -149,6 +206,67 @@ export default function MootCourtPage() {
             </ul>
           </div>
 
+          {/* Moot Court Association */}
+          <div className="space-y-8">
+            <div className="border-b border-[#E5E0D8] pb-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C5A059] block">Office-Bearers</span>
+              <h2 className="text-2xl font-bold font-serif text-[#1B315B]">Moot Court Association</h2>
+            </div>
+            {association.map((g) => (
+              <div key={g.heading} className="space-y-4">
+                <h3 className="text-lg font-bold font-serif text-[#1B315B]">{g.heading}</h3>
+                <div className={`grid gap-4 ${g.people.length <= 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"}`}>
+                  {g.people.map((p, i) => (
+                    <AssocCard key={`${p.name}-${i}`} person={p} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Moot Court Association Rules and Regulations */}
+          <div id="rules" className="space-y-5 scroll-mt-28">
+            <div className="border-b border-[#E5E0D8] pb-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C5A059] block">Moot Court Association</span>
+              <h2 className="text-2xl font-bold font-serif text-[#1B315B]">Rules and Regulations</h2>
+            </div>
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-2">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#1B315B]">Objectives</h3>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{MOOT_RULES_OBJECTIVES}</p>
+            </div>
+            <div className="space-y-3">
+              {MOOT_RULES.map((sec, si) => (
+                <details
+                  key={sec.title}
+                  className="group bg-white rounded-xl border border-[#E5E0D8] shadow-sm open:border-[#C5A059] transition"
+                >
+                  <summary className="cursor-pointer list-none flex items-center gap-3 px-5 py-4 select-none">
+                    <span className="w-8 h-8 rounded-lg bg-[#1B315B] text-[#C5A059] text-[11px] font-bold flex items-center justify-center shrink-0">
+                      {ROMAN[si]}
+                    </span>
+                    <span className="flex-1 font-bold font-serif text-[#1B315B] text-sm sm:text-base">{sec.title}</span>
+                    <ChevronDown className="w-4 h-4 text-[#C5A059] transition group-open:rotate-180" />
+                  </summary>
+                  <ol className="px-5 pb-5 pt-1 space-y-2.5 text-xs sm:text-sm text-[#475569] leading-relaxed list-decimal pl-12 marker:text-[#C5A059] marker:font-bold">
+                    {sec.items.map((it, ii) =>
+                      typeof it === "string" ? (
+                        <li key={ii}>{it}</li>
+                      ) : (
+                        <li key={ii}>
+                          {it.text}
+                          <ol className="mt-1.5 space-y-1 list-[lower-alpha] pl-6">
+                            {it.sub.map((x, xi) => (
+                              <li key={xi}>{x}</li>
+                            ))}
+                          </ol>
+                        </li>
+                      )
+                    )}
+                  </ol>
+                </details>
+              ))}
+            </div>
+          </div>
 
           {/* Related Campus Facilities */}
           <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E5E0D8] space-y-6 shadow-sm">

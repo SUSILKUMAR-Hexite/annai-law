@@ -1273,6 +1273,66 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         { "src": "/images/events/healthy-environment-audience.jpg", "caption": "Students and guests in the audience" },
         { "src": "/images/events/healthy-environment-certificate.jpg", "caption": "Certificate presentation" }
       ]
+    },
+    {
+      "id": "event-inauguration-2026",
+      "day": "03",
+      "month": "Oct",
+      "date": "3 October 2026",
+      "time": "4:30 PM",
+      "category": "Inauguration",
+      "status": "Completed",
+      "title": "Inauguration Ceremony of Annai College of Law",
+      "subtitle": "Chief Guest: Hon’ble Justice R. Rajesh Vivekanandhan, Madras High Court",
+      "description": "Annai College of Law was formally inaugurated by Hon’ble Justice R. Rajesh Vivekanandhan of the Madras High Court. NCC cadets received the Chief Guest with a guard of honour, followed by the ribbon cutting, a visit to the moot court hall and the traditional lamp lighting. The management, the Principal and the first batch of students took part in the ceremony, which closed with the unveiling of the inauguration plaque, addresses by the dignitaries and a cultural programme by the students.",
+      "location": "Annai Group of Institutions Campus, Anakkudi Road, Kovilacheri, Kumbakonam – 612 503",
+      "highlights": [
+        "Guard of honour by NCC cadets and a procession escorting the Chief Guest and the dais party to the venue.",
+        "Ribbon cutting at the entrance, a visit to the moot court hall and the signing of the visitors’ register.",
+        "Traditional lamp lighting by the Chief Guest, the Chairman, dignitaries, the Principal and first-batch students.",
+        "Unveiling of the inauguration plaque dated 03.10.2026.",
+        "Felicitation of the Chief Guest with a book, shawl and memento.",
+        "Cultural programme by students, including yoga and dance performances."
+      ],
+      "speakers": [
+        { "name": "Hon’ble Justice R. Rajesh Vivekanandhan", "role": "Chief Guest · Judge, Madras High Court" },
+        { "name": "Dr. M. Anwar Kabir", "role": "Chairman, Annai Group of Institutions" },
+        { "name": "Dr. A. Yahya Naeem, MD", "role": "Vice Chairman, Annai Group of Institutions · Welcome address" },
+        { "name": "Ms. Samiha Marium, LL.M.", "role": "Chairperson" },
+        { "name": "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)", "role": "Principal, Annai College of Law" }
+      ],
+      "images": [
+        { "src": "/images/events/inauguration-invitation.jpg", "caption": "Invitation" },
+        { "src": "/images/events/inauguration-guard-of-honour.jpg", "caption": "NCC cadets receive the dignitaries on arrival at the campus" },
+        { "src": "/images/events/inauguration-salute.jpg", "caption": "The Chief Guest accepts the guard of honour" },
+        { "src": "/images/events/inauguration-ribbon-cutting.jpg", "caption": "Ribbon cutting at the entrance to mark the start of the programme" },
+        { "src": "/images/events/inauguration-interaction.jpg", "caption": "Informal interaction with the management and staff before the ceremony" },
+        { "src": "/images/events/inauguration-visitors-register.jpg", "caption": "The Chief Guest signs the visitors’ register" },
+        { "src": "/images/events/inauguration-moot-court-visit.jpg", "caption": "Group photograph with faculty and staff in the moot court hall" },
+        { "src": "/images/events/inauguration-procession.jpg", "caption": "NCC cadets escort the Chief Guest and the dais party to the ceremony" },
+        { "src": "/images/events/inauguration-dais.jpg", "caption": "On the dais, beneath the welcome banner for the Chief Guest" },
+        { "src": "/images/events/inauguration-dais-standing.jpg", "caption": "The dais party stands in respect at the start of the programme" },
+        { "src": "/images/events/inauguration-audience-1.jpg", "caption": "Students, staff and guests stand together in the audience" },
+        { "src": "/images/events/inauguration-audience-2.jpg", "caption": "Audience view during the opening of the ceremony" },
+        { "src": "/images/events/inauguration-lamp-chief-guest.jpg", "caption": "The Chief Guest lights the traditional lamp to open the ceremony" },
+        { "src": "/images/events/inauguration-lamp-chairman.jpg", "caption": "Chairman Dr. M. Anwar Kabir and his wife join in the lamp lighting" },
+        { "src": "/images/events/inauguration-lamp-dignitaries.jpg", "caption": "Dignitaries join in the lamp lighting" },
+        { "src": "/images/events/inauguration-lamp-principal.jpg", "caption": "The Principal and first-batch students join in the lamp lighting" },
+        { "src": "/images/events/inauguration-welcome-address.jpg", "caption": "Welcome address by Dr. A. Yahya Naeem, MD, Vice Chairman, Annai Group of Institutions" },
+        { "src": "/images/events/inauguration-chairperson-address.jpg", "caption": "Address by the Chairperson, Ms. Samiha Marium, LL.M." },
+        { "src": "/images/events/inauguration-felicitation-chief-guest.jpg", "caption": "Chairman Dr. M. Anwar Kabir presents a book and shawl to the Chief Guest" },
+        { "src": "/images/events/inauguration-memento.jpg", "caption": "The Vice Chairman presents a memento of Annai College of Law to the Chief Guest" },
+        { "src": "/images/events/inauguration-felicitation-dais.jpg", "caption": "Handshake and felicitation on the dais" },
+        { "src": "/images/events/inauguration-plaque-unveiling.jpg", "caption": "The dignitaries unveil the inauguration plaque" },
+        { "src": "/images/events/inauguration-plaque.jpg", "caption": "Inauguration plaque, dated 03.10.2026" },
+        { "src": "/images/events/inauguration-principal-address.jpg", "caption": "Address by the Principal, Prof. Dr. P. Sangili Kannan" },
+        { "src": "/images/events/inauguration-chief-guest-address-1.jpg", "caption": "Address by the Chief Guest, Hon’ble Justice R. Rajesh Vivekanandhan" },
+        { "src": "/images/events/inauguration-chief-guest-address-2.jpg", "caption": "The Chief Guest addresses students and guests" },
+        { "src": "/images/events/inauguration-yoga.jpg", "caption": "Cultural programme: students present a yoga performance" },
+        { "src": "/images/events/inauguration-dance-1.jpg", "caption": "Cultural programme: students perform a dance" },
+        { "src": "/images/events/inauguration-dance-2.jpg", "caption": "Cultural programme: classical dance performance" },
+        { "src": "/images/events/inauguration-group-photo.jpg", "caption": "Group photograph on the dais at the close of the programme" }
+      ]
     }
   ],
   "gallery": [

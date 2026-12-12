@@ -10,7 +10,7 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Landmark, Scale, ChevronRight, Info } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
-import { AffiliationCardLink, AffiliationDocPill } from "@/components/AffiliationDocLink";
+import { AffiliationCardLink, AffiliationDocPill, BciCardLink, BciDocPill } from "@/components/AffiliationDocLink";
 
 export default function RecognitionAffiliationPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -95,8 +95,8 @@ export default function RecognitionAffiliationPage() {
               <AffiliationCardLink />
             </div>
 
-            {/* 2. Bar Council of India Approval */}
-            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+            {/* 2. Bar Council of India Approval (click: BCI approval letter) */}
+            <div className="relative cursor-pointer bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
               <div className="space-y-5">
                 <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
                   <Scale className="w-8 h-8" />
@@ -121,14 +121,23 @@ export default function RecognitionAffiliationPage() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
                     <span>Legal Practice in High Courts &amp; Supreme Court</span>
                   </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
+                    <span>
+                      Approval for 2026-27, one section of 60 students each in 3-year LL.B. and 5-year B.A. LL.B. (BCI:D 864:2026, dated
+                      05.08.2026)
+                    </span>
+                  </li>
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-[#E5E0D8] flex items-center justify-between">
+              <div className="pt-5 border-t border-[#E5E0D8] flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs sm:text-sm font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
                   Statutory Professional Body
                 </span>
+                <BciDocPill />
               </div>
+              <BciCardLink />
             </div>
 
           </div>

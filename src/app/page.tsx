@@ -24,7 +24,7 @@ import {
   Award,
 } from "lucide-react";
 import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
-import { AffiliationCardLink, AffiliationDocPill } from "@/components/AffiliationDocLink";
+import { AffiliationCardLink, AffiliationDocPill, BciCardLink, BciDocPill } from "@/components/AffiliationDocLink";
 
 export default function Home() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -218,8 +218,8 @@ export default function Home() {
               <AffiliationCardLink />
             </div>
 
-            {/* 2. Approved by Bar Council of India */}
-            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
+            {/* 2. Approved by Bar Council of India (click: BCI approval letter) */}
+            <div className="relative cursor-pointer bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
               <div className="space-y-4 flex flex-col items-center">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
                   <Scale className="w-8 h-8 sm:w-10 sm:h-10" />
@@ -231,11 +231,13 @@ export default function Home() {
                   Apex statutory regulatory council in New Delhi, entitling our graduates to enroll as Advocates across all State Bar Councils throughout India.
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#E5E0D8] w-full flex justify-center">
+              <div className="pt-4 border-t border-[#E5E0D8] w-full flex flex-wrap justify-center gap-2">
                 <span className="text-xs font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
                   Statutory Professional Body
                 </span>
+                <BciDocPill />
               </div>
+              <BciCardLink />
             </div>
           </div>
         </div>

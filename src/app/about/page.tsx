@@ -19,7 +19,7 @@ import {
   ChevronRight,
   CheckCircle2,
 } from "lucide-react";
-import { AffiliationCardLink, AffiliationDocPill } from "@/components/AffiliationDocLink";
+import { AffiliationCardLink, AffiliationDocPill, BciCardLink, BciDocPill } from "@/components/AffiliationDocLink";
 
 export default function AboutPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -208,7 +208,8 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
+              <div className="relative cursor-pointer bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] text-center flex flex-col items-center justify-between space-y-4 hover:border-[#C5A059] hover:shadow-sm transition group">
+                <BciCardLink />
                 <div className="space-y-3 flex flex-col items-center">
                   <div className="w-16 h-16 rounded-2xl bg-white text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition shadow-sm">
                     <Scale className="w-8 h-8" />
@@ -220,9 +221,12 @@ export default function AboutPage() {
                     Apex Statutory Regulatory Body, New Delhi, authorizing pan-India advocate practice.
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
-                  Statutory Body
-                </span>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <span className="text-xs font-bold text-[#1B315B] bg-white px-3 py-1 rounded-lg border border-[#E5E0D8]">
+                    Statutory Body
+                  </span>
+                  <BciDocPill />
+                </div>
               </div>
             </div>
           </div>

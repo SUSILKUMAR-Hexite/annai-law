@@ -353,9 +353,9 @@ export default function SecretCmsModal({
     },
     {
       id: "blogs",
-      title: "📖 Knowledge Center & Blogs",
+      title: "📖 Blog (opens Blog admin)",
       icon: FileText,
-      desc: "Guidance articles with FULL SEO Metadata, Meta titles, Descriptions, Keywords & Quick Answers.",
+      desc: "Articles, categories, the Enquire Now form and enquiries. Opens /admin/blogs in a new tab.",
     },
     {
       id: "gallery",
@@ -465,6 +465,14 @@ export default function SecretCmsModal({
                     <button
                       key={sec.id}
                       onClick={() => {
+                        if (sec.id === "blogs") {
+                          // The blog now has its own admin. Same key + PIN.
+                          try {
+                            sessionStorage.setItem("annai_blog_admin", JSON.stringify({ key: credentials.key, pin: credentials.pin }));
+                          } catch {}
+                          window.open("/admin/blogs", "_blank");
+                          return;
+                        }
                         setSelectedSection(sec.id);
                         if (sec.subTabs && sec.subTabs.length > 0) {
                           setActiveSubTab(sec.subTabs[0].id);

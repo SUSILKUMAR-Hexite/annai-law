@@ -24,6 +24,7 @@ import {
   Award,
 } from "lucide-react";
 import { DEFAULT_CMS_DATA } from "@/data/defaultCmsData";
+import { AffiliationCardLink, AffiliationDocPill } from "@/components/AffiliationDocLink";
 
 export default function Home() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -195,8 +196,8 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* 1. Affiliated to Tamil Nadu Dr. Ambedkar Law University */}
-            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
+            {/* 1. Affiliated to Tamil Nadu Dr. Ambedkar Law University (click: affiliation certificate) */}
+            <div className="relative cursor-pointer bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col items-center text-center justify-between space-y-6 group">
               <div className="space-y-4 flex flex-col items-center">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FAF8F5] text-[#1B315B] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
                   <Landmark className="w-8 h-8 sm:w-10 sm:h-10" />
@@ -208,11 +209,13 @@ export default function Home() {
                   Tamil Nadu&apos;s apex specialized state university governing comprehensive legal education, standardized syllabus, and official degree conferment.
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#E5E0D8] w-full flex justify-center">
+              <div className="pt-4 border-t border-[#E5E0D8] w-full flex flex-wrap justify-center gap-2">
                 <span className="text-xs font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
                   State Government University
                 </span>
+                <AffiliationDocPill />
               </div>
+              <AffiliationCardLink />
             </div>
 
             {/* 2. Approved by Bar Council of India */}

@@ -329,7 +329,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
 
             {/* Blog Direct Link */}
             <Link
-              href="/blog"
+              href="/blogs"
               className="px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-md hover:text-[#C5A059] transition whitespace-nowrap nav-link-animated"
             >
               Blog

@@ -1,27 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRight, FileText } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 /** Shared building blocks for the TNDALU website-disclosure pages. */
-
-export const TNDALU_CIRCULAR_REF = "C.No.3989/Regr/Acad/A4/2026";
-
-export function DisclosureNotice({ item, requirement }: { item: number; requirement: string }) {
-  return (
-    <div className="bg-[#1B315B] text-white rounded-2xl p-5 sm:p-6 flex gap-4 items-start shadow-sm">
-      <FileText className="w-6 h-6 text-[#C5A059] shrink-0 mt-0.5" />
-      <div className="space-y-1 text-xs sm:text-sm">
-        <p className="font-bold text-[#C5A059] uppercase tracking-wider text-[11px]">
-          TNDALU Website Disclosure Mandate — Item [{item}]
-        </p>
-        <p className="text-white/85 leading-relaxed">
-          <span className="font-semibold text-white">Requirement:</span> {requirement}
-        </p>
-        <p className="text-white/60 text-[11px]">Circular Ref: {TNDALU_CIRCULAR_REF}</p>
-      </div>
-    </div>
-  );
-}
 
 export function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
   return (

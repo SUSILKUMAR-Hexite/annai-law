@@ -8,7 +8,7 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Mail, MapPin, Phone, UserCheck } from "lucide-react";
-import { DisclosureNotice, RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
+import { RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
 
 type Officer = {
   designation: string;
@@ -71,11 +71,6 @@ export default function RtiPage() {
 
       <section className="py-14 sm:py-20 bg-[#F8F6F0] grow">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <DisclosureNotice
-            item={13}
-            requirement="PIO for RTI / RTI declarations / Nodal Officer for Mudhalvarin Mugavari Petitions, etc."
-          />
-
           <div className="space-y-5">
             <SectionHeading id="officers">Designated RTI Officers</SectionHeading>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">

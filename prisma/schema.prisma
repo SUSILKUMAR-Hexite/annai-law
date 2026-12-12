@@ -17,3 +17,78 @@ model CmsContent {
   data      String   // JSON payload stored as string
   updatedAt DateTime @updatedAt
 }
+
+// ─── Blog CMS ──────────────────────────────────────────────────────────────
+// Categories, the "Enquire Now" form and legacy redirects live in SiteConfig
+// (keys: blog_categories, blog_enquiry_form, blog_redirects).
+
+model BlogPost {
+  id               String   @id @default(uuid())
+  title            String
+  slug             String   @unique
+  metaTitle        String?
+  metaDescription  String?
+  canonicalUrl     String?
+  ogImage          String?
+  category         String   @default("General") // category NAME, not id
+  tags             String[] @default([])
+  authorName       String   @default("Annai College of Law")
+  authorTitle      String?
+  authorAvatar     String?
+  authorUrl        String?
+  coverImage       String? // 16:9
+  coverImageAlt    String?
+  publishedAt      DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  createdAt        DateTime @default(now())
+  readTime         String   @default("~5 min read")
+  wordCount        Int      @default(0)
+  isPublished      Boolean  @default(false)
+  isFeatured       Boolean  @default(false)
+  excerpt          String?
+  content          String   @db.Text // restricted Markdown
+  faqs             Json? // [{ question, answer }]
+  comparisonTables Json? // [{ title, headers: string[], rows: string[][] }]
+  ctaTitle         String?
+  ctaDescription   String?
+  ctaButtonText    String?
+  ctaButtonUrl     String?
+  showSidebarForm  Boolean  @default(true)
+  location         String?  @default("Kumbakonam, Tamil Nadu")
+  publisherName    String?  @default("Annai College of Law")
+  schemaType       String   @default("Article") // Article | BlogPosting | HowTo | FAQPage
+  views            Int      @default(0)
+
+  @@index([category])
+  @@index([isPublished, publishedAt])
+}
+
+model SiteConfig {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Lead {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  interest  String?
+  source    String   @default("BLOG_SIDEBAR_FORM")
+  blogSlug  String?
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Media {
+  id        String   @id @default(uuid())
+  fileName  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}

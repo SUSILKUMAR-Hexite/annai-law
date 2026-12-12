@@ -8,7 +8,7 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { AlertTriangle, Mail, Phone, Globe, ShieldCheck, Scale, Users } from "lucide-react";
-import { DisclosureNotice, DisclosureTable, RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
+import { DisclosureTable, RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
 
 const PRINCIPAL = "Prof. (Dr.) P. Sangili Kannan";
 
@@ -75,11 +75,6 @@ export default function CommitteesPage() {
 
       <section className="py-14 sm:py-20 bg-[#F8F6F0] grow">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <DisclosureNotice
-            item={9}
-            requirement="Various Committees viz., Anti-Ragging Committee, Sexual Harassment Committee, Internal Complaints Committee, Students Grievance Redressal Committee, etc."
-          />
-
           {/* Jump links */}
           <nav className="flex flex-wrap gap-2 text-xs font-bold">
             {[

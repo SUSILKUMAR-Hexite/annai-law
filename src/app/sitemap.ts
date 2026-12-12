@@ -1,5 +1,8 @@
 import { MetadataRoute } from "next";
 
+// Rebuilt on each request so newly published articles appear without a redeploy.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://annaicollegeoflaw.com";
 
@@ -69,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Priority 0.7: Knowledge Center / Blogs Root & Static Legal Pages
   const staticLegalRoutes = [
-    "/blog",
+    "/blogs",
     "/terms",
     "/privacy-policy",
   ].map((route) => ({
@@ -87,23 +90,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticLegalRoutes,
   ];
 
-  // Dynamically append blog post IDs if available
+  // Blog categories and published articles, read straight from the blog store.
   try {
-    const res = await fetch(`${baseUrl}/api/cms?section=blogs`, { next: { revalidate: 3600 } });
-    if (res.ok) {
-      const result = await res.json();
-      if (result.success && Array.isArray(result.data)) {
-        const blogRoutes = result.data.map((blog: any) => ({
-          url: `${baseUrl}/blog/${blog.slug || blog.id}`,
-          lastModified: blog.lastUpdated ? new Date(blog.lastUpdated) : new Date(),
-          changeFrequency: "monthly" as const,
-          priority: 0.7,
-        }));
-        allRoutes = [...allRoutes, ...blogRoutes];
-      }
-    }
+    const { sitemapEntries } = await import("@/lib/blog/service");
+    const { categories, posts } = await sitemapEntries();
+    allRoutes = [
+      ...allRoutes,
+      ...categories.map((slug) => ({
+        url: `${baseUrl}/blogs/${slug}`,
+        lastModified: new Date(),
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      })),
+      ...posts.map((p) => ({
+        url: `${baseUrl}${p.path}`,
+        lastModified: new Date(p.lastModified),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
+    ];
   } catch (err) {
-    // Fallback if fetch fails during static export/build
+    console.error("Sitemap: could not read blog entries", err);
   }
 
   return allRoutes;

@@ -8,7 +8,7 @@ import SearchModal from "@/components/SearchModal";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { CalendarClock, ExternalLink, FileSearch, GraduationCap, Percent } from "lucide-react";
-import { DisclosureNotice, DisclosureTable, RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
+import { DisclosureTable, RelatedPages, SectionHeading } from "@/components/DisclosureBlocks";
 
 const TNDALU_URL = "https://www.tndalu.ac.in";
 
@@ -74,8 +74,6 @@ export default function ExaminationsPage() {
 
       <section className="py-14 sm:py-20 bg-[#F8F6F0] grow">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <DisclosureNotice item={11} requirement="Examinations, Examination Fee, Condonation, Results etc." />
-
           {/* Quick result / notification buttons */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a

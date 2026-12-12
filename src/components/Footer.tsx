@@ -161,7 +161,7 @@ export default function Footer({ onOpenApplyModal }: FooterProps) {
             <ul className="space-y-2">
               <li><Link href="/news" className="hover:text-[#C5A059] transition">News</Link></li>
               <li><Link href="/events" className="hover:text-[#C5A059] transition">Events</Link></li>
-              <li><Link href="/blog" className="hover:text-[#C5A059] transition">Knowledge Center</Link></li>
+              <li><Link href="/blogs" className="hover:text-[#C5A059] transition">Knowledge Center</Link></li>
             </ul>
           </div>
         </div>

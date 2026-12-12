@@ -10,6 +10,7 @@ import FloatingActionButtons from "@/components/FloatingActionButtons";
 import SubpageHeaderBanner from "@/components/SubpageHeaderBanner";
 import { Landmark, Scale, ChevronRight, Info } from "lucide-react";
 import { useCmsData } from "@/hooks/useCmsData";
+import { AffiliationCardLink, AffiliationDocPill } from "@/components/AffiliationDocLink";
 
 export default function RecognitionAffiliationPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -49,8 +50,8 @@ export default function RecognitionAffiliationPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* 1. University Affiliation */}
-            <div className="bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+            {/* 1. University Affiliation (click: affiliation certificate) */}
+            <div className="relative cursor-pointer bg-white p-8 sm:p-10 rounded-2xl sm:rounded-3xl border border-[#E5E0D8] space-y-6 shadow-sm hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
               <div className="space-y-5">
                 <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] text-[#C5A059] border border-[#E5E0D8] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
                   <Landmark className="w-8 h-8" />
@@ -75,14 +76,23 @@ export default function RecognitionAffiliationPage() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
                     <span>Centralized University Examinations</span>
                   </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] mt-2 shrink-0" />
+                    <span>
+                      Temporary Affiliation for 2026-27 &amp; 2027-28, up to 60 students per course (Certificate No.4578/Regr/Acad/A4/2024, dated
+                      25.05.2026)
+                    </span>
+                  </li>
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-[#E5E0D8] flex items-center justify-between">
+              <div className="pt-5 border-t border-[#E5E0D8] flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs sm:text-sm font-bold text-[#1B315B] bg-[#FAF8F5] px-3.5 py-1.5 rounded-lg border border-[#E5E0D8]">
                   State Government University
                 </span>
+                <AffiliationDocPill />
               </div>
+              <AffiliationCardLink />
             </div>
 
             {/* 2. Bar Council of India Approval */}

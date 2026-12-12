@@ -31,6 +31,13 @@ export default function LegalAidPage() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const fullStudentLife = useCmsData<any>("student_life");
   const data = fullStudentLife?.legalAid || {};
+  const legalAidCoordinator = {
+    name: "Mrs. P. Backiyalakshmi",
+    qualification: "B.Sc., B.L., LL.M.",
+    phone: "+919360392760",
+    phoneDisplay: "+91 93603 92760",
+    ...(data.coordinator || {}),
+  };
 
   // Fallback defaults if CMS data is hydrating
   const title = data.title || "Free Legal Aid Clinic & Community Justice Centre";
@@ -288,6 +295,30 @@ export default function LegalAidPage() {
               >
                 <Phone className="w-3.5 h-3.5" /> Contact Legal Aid Desk
               </Link>
+            </div>
+
+            {/* Legal Aid Cell Coordinator */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#C5A059]/10 border border-[#C5A059]/40 p-5 rounded-xl">
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-full bg-[#C5A059]/20 flex items-center justify-center shrink-0">
+                  <Scale className="w-5 h-5 text-[#C5A059]" />
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest">
+                    Legal Aid Cell · Coordinator
+                  </p>
+                  <p className="text-base sm:text-lg font-bold font-serif text-white">
+                    {legalAidCoordinator.name}
+                  </p>
+                  <p className="text-xs text-slate-300">{legalAidCoordinator.qualification}</p>
+                </div>
+              </div>
+              <a
+                href={`tel:${legalAidCoordinator.phone.replace(/\s/g, "")}`}
+                className="inline-flex items-center gap-2 self-start sm:self-center px-5 py-2.5 rounded-lg bg-white/10 border border-white/20 hover:bg-white/20 transition text-sm font-bold text-white"
+              >
+                <Phone className="w-4 h-4 text-[#C5A059]" /> {legalAidCoordinator.phoneDisplay}
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">

@@ -57,7 +57,6 @@ const ASSOCIATION: AssocGroup[] = [
       { designation: "Member", name: "Thirumaran A.M." },
       { designation: "Member", name: "Prathiksha C." },
       { designation: "Member", name: "Srimathi M." },
-      { designation: "Member", name: "Bargavi S." },
     ],
   },
 ];

@@ -27,7 +27,7 @@ const OFFICERS: Officer[] = [
     name: "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)",
     role: "Principal, Annai College of Law",
     address: "Principal's Chamber, Annai College of Law, Anakudi Road, Kovilacheri, Kumbakonam, Thanjavur Dist.",
-    phones: ["+91 99441 44645"],
+    phones: ["+91 99940 17414"],
     emails: ["law@annaicollege.com"],
   },
   {
@@ -37,7 +37,7 @@ const OFFICERS: Officer[] = [
     role: "Administrative Officer",
     address: "Administrative Office, Annai College of Law, Anakudi Road, Kovilacheri, Kumbakonam, Thanjavur Dist.",
     phones: ["+91 94426 28955"],
-    emails: ["law@annaicollege.com", "admission@annaicollege.com"],
+    emails: ["Ajaysuresh@annaicollege.com"],
   },
   {
     designation: "Assistant Public Information Officer",
@@ -46,7 +46,7 @@ const OFFICERS: Officer[] = [
     role: "Office Superintendent",
     address: "Annai College of Law, Kumbakonam",
     phones: ["+91 99441 44645"],
-    emails: [],
+    emails: ["hrnivas@annaicollege.com"],
   },
 ];
 

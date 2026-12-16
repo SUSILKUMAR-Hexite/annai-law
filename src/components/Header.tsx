@@ -9,11 +9,10 @@ import {
   Handshake,
   Send,
 } from "lucide-react";
-import { AFFILIATION_DOC, BCI_DOC } from "@/components/AffiliationDocLink";
 
 const ACCREDITATIONS = [
-  { href: BCI_DOC, logo: "/images/logos/bci.png", alt: "Bar Council of India logo", short: "BCI", kicker: "Recognized by", name: "Bar Council of India", note: "BCI: D 864:2026" },
-  { href: AFFILIATION_DOC, logo: "/images/logos/tndalu.png", alt: "Tamil Nadu Dr. Ambedkar Law University logo", short: "TNDALU", kicker: "Affiliated to", name: "TNDALU", note: "Dr. Ambedkar Law University, Chennai" },
+  { href: "https://www.barcouncilofindia.org/", logo: "/images/logos/bci.png", alt: "Bar Council of India logo", short: "BCI", kicker: "Recognized by", name: "Bar Council of India", note: "BCI: D 864:2026" },
+  { href: "https://www.tndalu.ac.in/", logo: "/images/logos/tndalu.png", alt: "Tamil Nadu Dr. Ambedkar Law University logo", short: "TNDALU", kicker: "Affiliated to", name: "TNDALU", note: "Dr. Ambedkar Law University, Chennai" },
 ];
 
 interface HeaderProps {
@@ -352,7 +351,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
 
           {/* RIGHT: Action Buttons & Mobile Menu Toggle */}
           <div className="flex items-center gap-1.5 xl:gap-2 2xl:gap-3 ml-auto shrink-0 justify-end">
-            {/* Recognition & Affiliation logos (BCI, TNDALU) — each opens its certificate */}
+            {/* Recognition & Affiliation logos (BCI, TNDALU) — each opens its official website */}
             <div className="hidden md:max-xl:flex min-[1400px]:flex items-center gap-3 min-[1900px]:gap-4 border-r border-[#E5E0D8] pr-3 min-[1900px]:pr-4 mr-1 shrink-0">
               {ACCREDITATIONS.map((a, i) => (
                 <React.Fragment key={a.name}>
@@ -361,7 +360,7 @@ export default function Header({ onOpenApplyModal, onOpenEnquiryModal, onOpenSea
                     href={a.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={`${a.kicker} ${a.name} — view certificate`}
+                    title={`${a.kicker} ${a.name} — visit official website`}
                     className="flex flex-col items-center gap-0.5 group"
                   >
                     <img src={a.logo} alt={a.alt} className="h-9 w-auto object-contain transition-transform group-hover:scale-105" />

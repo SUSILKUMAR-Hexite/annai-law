@@ -1298,7 +1298,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         { "name": "Hon’ble Justice R. Rajesh Vivekanandhan", "role": "Chief Guest · Judge, Madras High Court" },
         { "name": "Dr. M. Anwar Kabir", "role": "Chairman, Annai Group of Institutions" },
         { "name": "Dr. A. Yahya Naeem, MD", "role": "Vice Chairman, Annai Group of Institutions · Welcome address" },
-        { "name": "Ms. Samiha Marium, LL.M.", "role": "Member" },
+        { "name": "Ms. Samiha Marium, LL.M.", "role": "Co-opt Member" },
         { "name": "Prof. Dr. P. Sangili Kannan, M.A., M.Phil., M.L., Ph.D. (Law - ID)", "role": "Principal, Annai College of Law" }
       ],
       "images": [
@@ -1319,7 +1319,7 @@ export const DEFAULT_CMS_DATA: Record<string, any> = {
         { "src": "/images/events/inauguration-lamp-dignitaries.jpg", "caption": "Dignitaries join in the lamp lighting" },
         { "src": "/images/events/inauguration-lamp-principal.jpg", "caption": "The Principal lights the traditional lamp" },
         { "src": "/images/events/inauguration-welcome-address.jpg", "caption": "Welcome address by Dr. A. Yahya Naeem, MD, Vice Chairman, Annai Group of Institutions" },
-        { "src": "/images/events/inauguration-chairperson-address.jpg", "caption": "Address by Member, Ms. Samiha Marium, LL.M." },
+        { "src": "/images/events/inauguration-chairperson-address.jpg", "caption": "Address by Co-opt Member, Ms. Samiha Marium, LL.M." },
         { "src": "/images/events/inauguration-felicitation-chief-guest.jpg", "caption": "Chairman Dr. M. Anwar Kabir presents a book and shawl to the Chief Guest" },
         { "src": "/images/events/inauguration-memento.jpg", "caption": "The Vice Chairman presents a memento of Annai College of Law to the Chief Guest" },
         { "src": "/images/events/inauguration-felicitation-dais.jpg", "caption": "Handshake and felicitation on the dais" },
